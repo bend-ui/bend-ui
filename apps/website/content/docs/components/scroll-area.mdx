@@ -8,6 +8,10 @@ Give a constrained scrollable region an accessible name and keyboard focus when 
 ```tsx
 import { ScrollArea } from '@bend-ui/base-ui';
 
+const items = Array.from({ length: 20 }, (_, i) => (
+  <p key={i}>Activity {i + 1}</p>
+));
+
 <ScrollArea.Root style={{ height: 144 }}>
   <ScrollArea.Viewport tabIndex={0} aria-label="Recent activity">
     <ScrollArea.Content>{items}</ScrollArea.Content>

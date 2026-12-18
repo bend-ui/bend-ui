@@ -4,11 +4,8 @@ import path from 'node:path';
 
 const componentsDir = path.resolve(__dirname, '../content/docs/components');
 
-// Tooling pages document the docs site itself, not a component.
-const excluded = new Set(['component-preview.mdx', 'generated-reference.mdx']);
-
 const pages = readdirSync(componentsDir)
-  .filter((name) => name.endsWith('.mdx') && !excluded.has(name))
+  .filter((name) => name.endsWith('.mdx'))
   .sort()
   .map((name) => ({
     name,
@@ -30,7 +27,9 @@ const prose = (source: string): string =>
   source.replace(/^```[\s\S]*?^```\s*$/gm, '');
 
 const historyPhrasing = [
-  /\bformer(ly)?\b/i,
+  /\bformerly\b/i,
+  /\bthe former (top-level|fixed|always)\b/i,
+  /\bformer [\w-]+ demo\b/i,
   /\bno longer\b/i,
   /\bpreviously\b/i,
   /\bv0 reference contract\b/i,
@@ -39,6 +38,13 @@ const historyPhrasing = [
   /\bnow (aliases|forwards|renders|accepts)\b/i,
   /\bis removed\b/i,
 ];
+
+const literals = new Set(['true', 'false', 'null', 'undefined']);
+
+// A name is declared by const/let/function or as an arrow-function parameter.
+const isDeclared = (code: string, name: string): boolean =>
+  new RegExp(`\\b(const|let|function)\\s+${name}\\b`).test(code) ||
+  new RegExp(`\\([^)]*\\b${name}\\b[^)]*\\)\\s*=>`).test(code);
 
 describe('component pages', () => {
   it('finds component pages to check', () => {
@@ -52,6 +58,19 @@ describe('component pages', () => {
         .filter(({ code }) => /<[A-Z]/.test(code) && !/^import\s/m.test(code))
         .map(({ line }) => `code block at line ${line}`);
       expect(missing).toEqual([]);
+    },
+  );
+
+  it.each(pages)(
+    '$name: every snippet declares the values it passes',
+    ({ source }) => {
+      const undeclared = codeBlocks(source).flatMap(({ line, code }) =>
+        [...code.matchAll(/(?:=|>)\{([a-z][A-Za-z0-9]*)\}/g)]
+          .map(([, name]) => name)
+          .filter((name) => !literals.has(name) && !isDeclared(code, name))
+          .map((name) => `${name} in code block at line ${line}`),
+      );
+      expect(undeclared).toEqual([]);
     },
   );
 

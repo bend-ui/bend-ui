@@ -165,6 +165,8 @@ Keep Base UI's `render` and `nativeButton` model when composing a custom element
 ```tsx
 import { Button } from '@bend-ui/base-ui';
 
+const runAction = () => console.log('Run action');
+
 <Button render={<span />} nativeButton={false} onClick={runAction}>
   Run action
 </Button>;

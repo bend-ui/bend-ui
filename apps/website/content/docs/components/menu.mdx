@@ -8,6 +8,9 @@ Menu follows Base UI's Menu anatomy. Use it for actions, and ordinary links for 
 ```tsx
 import { Menu } from '@bend-ui/base-ui';
 
+const rename = () => console.log('Rename');
+const share = () => console.log('Share');
+
 <Menu.Root>
   <Menu.Trigger>Actions</Menu.Trigger>
   <Menu.Content>
