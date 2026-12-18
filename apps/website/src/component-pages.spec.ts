@@ -1,6 +1,7 @@
 /* Guards the component pages: snippets stay pasteable and prose stays current. */
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 
 const componentsDir = path.resolve(__dirname, '../content/docs/components');
 
@@ -41,10 +42,50 @@ const historyPhrasing = [
 
 const literals = new Set(['true', 'false', 'null', 'undefined']);
 
-// A name is declared by const/let/function or as an arrow-function parameter.
-const isDeclared = (code: string, name: string): boolean =>
-  new RegExp(`\\b(const|let|function)\\s+${name}\\b`).test(code) ||
-  new RegExp(`\\([^)]*\\b${name}\\b[^)]*\\)\\s*=>`).test(code);
+// Names a snippet binds: variables (destructured too), functions, classes,
+// parameters and imports, read from the parsed syntax tree.
+const declaredNames = (code: string): Set<string> => {
+  const names = new Set<string>();
+  const addBinding = (binding: ts.BindingName): void => {
+    if (ts.isIdentifier(binding)) {
+      names.add(binding.text);
+      return;
+    }
+    for (const element of binding.elements) {
+      if (!ts.isOmittedExpression(element)) addBinding(element.name);
+    }
+  };
+  const visit = (node: ts.Node): void => {
+    if (
+      ts.isVariableDeclaration(node) ||
+      ts.isParameter(node) ||
+      ts.isBindingElement(node)
+    ) {
+      addBinding(node.name);
+    } else if (
+      (ts.isFunctionDeclaration(node) ||
+        ts.isFunctionExpression(node) ||
+        ts.isClassDeclaration(node) ||
+        ts.isImportClause(node) ||
+        ts.isImportSpecifier(node) ||
+        ts.isNamespaceImport(node)) &&
+      node.name
+    ) {
+      names.add(node.name.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(
+    ts.createSourceFile(
+      'snippet.tsx',
+      code,
+      ts.ScriptTarget.Latest,
+      false,
+      ts.ScriptKind.TSX,
+    ),
+  );
+  return names;
+};
 
 describe('component pages', () => {
   it('finds component pages to check', () => {
@@ -64,12 +105,13 @@ describe('component pages', () => {
   it.each(pages)(
     '$name: every snippet declares the values it passes',
     ({ source }) => {
-      const undeclared = codeBlocks(source).flatMap(({ line, code }) =>
-        [...code.matchAll(/(?:=|>)\{([a-z][A-Za-z0-9]*)\}/g)]
+      const undeclared = codeBlocks(source).flatMap(({ line, code }) => {
+        const declared = declaredNames(code);
+        return [...code.matchAll(/(?:=|>)\{([a-z][A-Za-z0-9]*)\}/g)]
           .map(([, name]) => name)
-          .filter((name) => !literals.has(name) && !isDeclared(code, name))
-          .map((name) => `${name} in code block at line ${line}`),
-      );
+          .filter((name) => !literals.has(name) && !declared.has(name))
+          .map((name) => `${name} in code block at line ${line}`);
+      });
       expect(undeclared).toEqual([]);
     },
   );
