@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [build, lint, test, typecheck]
+        target: [build, lint, test, typecheck, check-exports]
     env:
       # Nx Cloud org is disabled (free plan exceeded), so use a local cache persisted via actions/cache.
       NX_NO_CLOUD: 'true'
