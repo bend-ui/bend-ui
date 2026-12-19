@@ -8,9 +8,14 @@
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./panda/*": "./dist/panda/*",
     "./css": {
@@ -63,7 +68,7 @@
     "styled-system"
   ],
   "dependencies": {
-    "@base-ui/react": "1.6.0",
+    "@base-ui/react": "1.10.0",
     "@bend-ui/core": "workspace:*",
     "@bend-ui/preset": "workspace:*",
     "@bend-ui/styled-system": "workspace:*",
@@ -73,13 +78,13 @@
     "@bend-ui/storybook": "workspace:*"
   },
   "peerDependencies": {
-    "@pandacss/dev": "^2.2.0",
+    "@pandacss/dev": "^2.7.0",
     "react": "^19",
     "react-dom": "^19"
   },
   "scripts": {
     "prepare": "panda codegen",
-    "check-exports": "attw --pack . --ignore-rules=cjs-resolves-to-esm",
+    "check-exports": "attw --pack . --profile node16 --ignore-rules=cjs-resolves-to-esm",
     "build": "tsup && panda codegen --clean && panda lib --files \"./**/*.{js,mjs}\""
   }
 }

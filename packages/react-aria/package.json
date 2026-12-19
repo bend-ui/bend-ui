@@ -3,7 +3,21 @@
   "version": "0.0.1",
   "type": "module",
   "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
   "sideEffects": false,
   "files": [
     "dist"
@@ -18,7 +32,7 @@
     "@bend-ui/storybook": "workspace:*"
   },
   "peerDependencies": {
-    "@pandacss/dev": "^2.2.0",
+    "@pandacss/dev": "^2.7.0",
     "react": "^19",
     "react-dom": "^19"
   },
@@ -26,14 +40,5 @@
     "prepare": "panda codegen",
     "check-exports": "attw --pack . --ignore-rules=cjs-resolves-to-esm",
     "build": "tsup"
-  },
-  "module": "./dist/index.js",
-  "exports": {
-    ".": {
-      "source": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    }
   }
 }
