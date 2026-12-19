@@ -21,7 +21,13 @@ Generation and ejection should take inspiration from shadcn/ui and Park UI: CLI-
 
 Longer term, Bend UI should include tooling for design-system creation and maintenance: CLI tools, agent skills, prompts, token management, component generation, and upgrade/ejection workflows.
 
-The toolkit should support more than one headless library. Ark UI is wanted as a second library in the long term (it comes from the same team as Panda CSS), though it stays frozen for now (see below), and Bend UI should stay open to newer component SDKs, such as Vercel's UI SDK, rather than fall behind them. Supporting headless libraries that shadcn/ui does not cover is an idea under study, not a decision.
+The toolkit should support more than one headless library, in this order:
+
+1. **Base UI** first, as the proof of concept and to set up the whole system (tokens, recipes, docs, packaging).
+2. **Ark UI** next. It comes from the same team as Panda CSS. It stays frozen (see below) until the Base UI proof of concept is in place.
+3. **Vercel's UI SDK**, possibly, afterwards. It is not a component library like Base UI: it supplies behaviors that can be composed into custom interactions (for example a DJ turntable or a seat picker) without a dedicated component for each.
+
+Supporting headless libraries that shadcn/ui does not cover is an idea under study, not a decision.
 
 Current adapter status:
 
