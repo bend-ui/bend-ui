@@ -18,11 +18,12 @@ marker below. There is no separate drift detector.
 
 Audited from source on **2026-11-15**. Every row was re-checked against the adapter's
 `src/components/` folder, its spec files, and the Docs site pages. Earlier marks were
-not carried over.
+not carried over. Avatar and ScrollArea were moved to `implemented` on 2026-12-18
+after they gained specs.
 
 | Adapter                            | Rows | `implemented` | `partial` |
 | ---------------------------------- | ---: | ------------: | --------: |
-| Base UI (`@bend-ui/base-ui`)       |   53 |            16 |        37 |
+| Base UI (`@bend-ui/base-ui`)       |   53 |            18 |        35 |
 | Ark UI (`@bend-ui/ark-ui`), frozen |   42 |             0 |        42 |
 | React Aria (`@bend-ui/react-aria`) |   52 |             0 |        52 |
 
@@ -94,7 +95,7 @@ and the Panda `styled` factory is re-exported from the package root.
 | AlertDialog      | v0                 | partial     |   ✓    |      ✓      |   ✓   |   —    |     —      |     ✓     |                                                                            |
 | AppShell         | covered-by-pattern | partial     |   ✓    |      ✓      |   —   |   —    |     —      |     ✓     | Props type lives in `@bend-ui/core`; not re-exported.                      |
 | Autocomplete     | v0                 | partial     |   ✓    |      ✓      |   ✓   |   ✓    |     —      |     ✓     |                                                                            |
-| Avatar           | v0                 | partial     |   ✓    |      ✓      |   ✓   |   —    |     ✓      |     ✓     |                                                                            |
+| Avatar           | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
 | Badge            | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
 | Box              | primitive-only     | partial     |   ✓    |      ✓      |   ✓   |   —    |     —      |     —     |                                                                            |
 | Button           | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
@@ -125,7 +126,7 @@ and the Panda `styled` factory is re-exported from the package root.
 | PreviewCard      | v0                 | partial     |   ✓    |      ✓      |   —   |   —    |     —      |     ✓     | Spec only checks `PreviewCard === PreviewCard.Root`.                       |
 | Progress         | v0                 | partial     |   ✓    |      ✓      |   ✓   |   ✓    |     —      |     ✓     |                                                                            |
 | Radio            | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
-| ScrollArea       | v0                 | partial     |   ✓    |      ✓      |   ✓   |   —    |     ✓      |     ✓     |                                                                            |
+| ScrollArea       | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
 | SegmentedControl | v0                 | partial     |   ✓    |      ✓      |   —   |   —    |     —      |     ✓     |                                                                            |
 | Select           | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
 | Separator        | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
@@ -144,12 +145,11 @@ and the Panda `styled` factory is re-exported from the package root.
 | Toolbar          | v0                 | partial     |   ✓    |      ✓      |   ✓   |   ✓    |     —      |     ✓     |                                                                            |
 | Tooltip          | v0                 | implemented |   ✓    |      ✓      |   ✓   |   ✓    |     ✓      |     ✓     |                                                                            |
 
-**Base UI summary:** 16 of 53 components implemented. The rest are `partial`:
+**Base UI summary:** 18 of 53 components implemented. The rest are `partial`:
 
 - Missing only a Docs page: Accordion, Autocomplete, Collapsible, Combobox, Drawer,
   Fieldset, Flex, Heading, NumberField, Patterns, Progress, Sidebar, Slider, Stack,
   Surface, Text, Toggle, Toolbar.
-- Missing only a test: Avatar, ScrollArea.
 - Missing only an exported props type: NavigationMenu, Tabs.
 - Failing more than one criterion: AlertDialog, Box, Grid, Meter, Paragraph, Table
   (test, docs); Menubar, ToggleGroup (props type, docs); AppShell, ContextMenu,
