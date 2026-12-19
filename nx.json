@@ -59,6 +59,11 @@
         }
       }
     ],
+    "check-exports": {
+      "cache": true,
+      "dependsOn": ["build"],
+      "inputs": ["default", "^default"]
+    },
     "preview": [
       {
         "filter": {
