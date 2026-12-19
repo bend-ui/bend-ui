@@ -63,7 +63,7 @@
     "styled-system"
   ],
   "dependencies": {
-    "@base-ui/react": "1.6.0",
+    "@base-ui/react": "1.10.0",
     "@bend-ui/core": "workspace:*",
     "@bend-ui/preset": "workspace:*",
     "@bend-ui/styled-system": "workspace:*",
@@ -73,7 +73,7 @@
     "@bend-ui/storybook": "workspace:*"
   },
   "peerDependencies": {
-    "@pandacss/dev": "^2.2.0",
+    "@pandacss/dev": "^2.7.0",
     "react": "^19",
     "react-dom": "^19"
   },
