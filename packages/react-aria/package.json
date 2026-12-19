@@ -32,7 +32,7 @@
     "@bend-ui/storybook": "workspace:*"
   },
   "peerDependencies": {
-    "@pandacss/dev": "^2.2.0",
+    "@pandacss/dev": "^2.7.0",
     "react": "^19",
     "react-dom": "^19"
   },

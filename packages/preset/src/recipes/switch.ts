@@ -20,15 +20,16 @@ export const switchRecipe = defineSlotRecipe({
       border: '1px solid {colors.stroke.focus}',
       _focusVisible: { layerStyle: 'focus', outlineColor: 'stroke.primary' },
       _disabled: { opacity: 'state.disabled', cursor: 'disabled' },
-      _invalid: {
-        borderColor: 'stroke.danger.strong',
-        _dark: { borderColor: 'stroke.danger' },
-      },
       rounded: 'full',
       transition: 'background {durations.normal} {easings.default}',
       _checked: {
         backgroundColor: 'fill.primary',
         borderColor: 'stroke.primary',
+      },
+      // Keep invalid after checked: Panda applies conditions in the order written.
+      _invalid: {
+        borderColor: 'stroke.danger.strong',
+        _dark: { borderColor: 'stroke.danger' },
       },
     },
     thumb: {

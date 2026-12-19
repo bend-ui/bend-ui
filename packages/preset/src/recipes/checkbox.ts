@@ -14,10 +14,6 @@ export const checkboxRecipe = defineSlotRecipe({
       rounded: 'sm',
       border: '1px solid {colors.stroke.focus}',
       backgroundColor: 'bg.raised',
-      '&:is([data-invalid], [aria-invalid="true"])': {
-        borderColor: 'stroke.danger.strong',
-        _dark: { borderColor: 'stroke.danger' },
-      },
       _focusVisible: {
         layerStyle: 'focus',
         outlineColor: 'stroke.primary',
@@ -33,6 +29,12 @@ export const checkboxRecipe = defineSlotRecipe({
         color: 'text.primary.inverse.strong',
         bgColor: 'fill.primary',
         borderColor: 'stroke.primary',
+      },
+      // Panda applies conditions in the order written: keep invalid after
+      // checked and indeterminate so a checked invalid control shows the danger border.
+      '&:is([data-invalid], [aria-invalid="true"])': {
+        borderColor: 'stroke.danger.strong',
+        _dark: { borderColor: 'stroke.danger' },
       },
     },
     indicator: { _indeterminate: { color: 'text.primary.inverse.strong' } },

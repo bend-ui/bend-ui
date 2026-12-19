@@ -51,11 +51,12 @@ export const buttonRecipe = defineSlotRecipe({
             _hover: {
               backgroundColor: 'fill.primary.hover',
             },
-            _active: {
-              backgroundColor: 'fill.primary.active',
-            },
             _focusVisible: {
               backgroundColor: 'fill.primary.focus',
+            },
+            // Last wins in Panda: pressing shows the active color over focus.
+            _active: {
+              backgroundColor: 'fill.primary.active',
             },
           },
         },

@@ -12,7 +12,7 @@ npm install @bend-ui/base-ui
 
 This package requires the following peer dependencies:
 
-- `@pandacss/dev` (^2.2.0)
+- `@pandacss/dev` (^2.7.0)
 - `react` (^19)
 - `react-dom` (^19)
 
