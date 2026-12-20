@@ -31,8 +31,12 @@ export type DialogTriggerProps = Assign<
   DialogPrimitive.Trigger.Props
 >;
 
-// styled() keeps style props working when a custom `render` replaces Button.
-const StyledDialogTrigger = styled(DialogPrimitive.Trigger);
+// styled() keeps style props working when a custom `render` replaces Button;
+// the state helper keeps Base UI className callbacks.
+const StyledDialogTrigger = withStateClassName(
+  DialogPrimitive.Trigger,
+  (Bridge) => styled(Bridge),
+);
 
 const DialogTrigger = React.forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger({ render, ...props }, ref) {

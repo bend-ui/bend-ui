@@ -266,7 +266,7 @@ const SidebarRoot = (props: SidebarRootProps) => {
     id,
     ...rest
   } = props;
-  const { open, openMobile, setOpenMobile, sidebarId, setRootId } =
+  const { isMobile, open, openMobile, setOpenMobile, sidebarId, setRootId } =
     useSidebar();
 
   // Share a caller-supplied id so the trigger's aria-controls points at it.
@@ -288,7 +288,9 @@ const SidebarRoot = (props: SidebarRootProps) => {
         data-side={side}
         data-variant={variant}
         data-collapsible={collapsible}
-        data-state={open ? 'expanded' : 'collapsed'}
+        // The mobile drawer is always full width; the desktop rail state must
+        // not collapse it.
+        data-state={isMobile || open ? 'expanded' : 'collapsed'}
         data-mobile-open={openMobile ? 'true' : 'false'}
         {...rest}
       >

@@ -4,15 +4,19 @@ import { defineSlotRecipe } from '@pandacss/dev';
 // sidebar root, so it never reaches other components' parts that share a
 // slot name (a Button's `label`, a ScrollArea's `content`).
 const iconCollapsed = '[data-collapsible="icon"][data-state="collapsed"] &';
+const collapsedAway = {
+  opacity: '0',
+  width: '0',
+  overflow: 'hidden',
+  pointerEvents: 'none',
+};
+// Text (labels, group labels, badges) stays in the accessibility tree: a menu
+// button's label is often its only accessible name.
+const fadedWhenIconCollapsed = { [iconCollapsed]: collapsedAway };
+// Controls and regions that may hold controls (MenuAction, Footer) must also
+// leave the tab order.
 const hiddenWhenIconCollapsed = {
-  [iconCollapsed]: {
-    opacity: '0',
-    // Hidden controls (MenuAction is a button) must also leave the tab order.
-    visibility: 'hidden',
-    width: '0',
-    overflow: 'hidden',
-    pointerEvents: 'none',
-  },
+  [iconCollapsed]: { ...collapsedAway, visibility: 'hidden' },
 };
 const paddedWhenIconCollapsed = { [iconCollapsed]: { paddingInline: '2' } };
 
@@ -203,7 +207,7 @@ export const sidebarRecipe = defineSlotRecipe({
       paddingBlock: '1',
     },
     groupLabel: {
-      ...hiddenWhenIconCollapsed,
+      ...fadedWhenIconCollapsed,
       display: 'flex',
       alignItems: 'center',
       minHeight: '8',
@@ -241,7 +245,7 @@ export const sidebarRecipe = defineSlotRecipe({
       gap: '1',
     },
     label: {
-      ...hiddenWhenIconCollapsed,
+      ...fadedWhenIconCollapsed,
       minWidth: '0',
       overflow: 'hidden',
       textOverflow: 'ellipsis',
@@ -322,7 +326,7 @@ export const sidebarRecipe = defineSlotRecipe({
       },
     },
     menuBadge: {
-      ...hiddenWhenIconCollapsed,
+      ...fadedWhenIconCollapsed,
       marginLeft: 'auto',
       minWidth: '6',
       borderRadius: 'full',

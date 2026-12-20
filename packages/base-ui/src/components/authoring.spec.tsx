@@ -325,3 +325,24 @@ describe('ADR-0004 authoring, Sidebar render prop', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 });
+
+describe('ADR-0004 authoring, trigger state callbacks', () => {
+  it('resolves a className callback on Dialog.Trigger against open state', () => {
+    render(
+      <Dialog.Root>
+        <Dialog.Trigger
+          className={(state) =>
+            state.open ? 'trigger-open' : 'trigger-closed'
+          }
+        >
+          Open
+        </Dialog.Trigger>
+      </Dialog.Root>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Open' });
+    expect(trigger.className).toMatch(/trigger-closed/);
+    expect(trigger.className).toMatch(/Button__root/);
+    fireEvent.click(trigger);
+    expect(trigger.className).toMatch(/trigger-open/);
+  });
+});
