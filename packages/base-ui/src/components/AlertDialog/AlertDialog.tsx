@@ -1,7 +1,7 @@
 import { alertDialog } from '@bend-ui/styled-system/recipes';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import * as React from 'react';
-import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
+import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
 import { Button } from '../Button';
 
 export interface AlertDialogRootProps extends AlertDialogPrimitive.Root.Props {
@@ -14,12 +14,15 @@ export interface AlertDialogTriggerProps
   extends AlertDialogPrimitive.Trigger.Props {
   children?: React.ReactNode;
 }
+// styled() keeps style props working when a custom `render` replaces Button.
+const StyledAlertDialogTrigger = styled(AlertDialogPrimitive.Trigger);
+
 const AlertDialogTrigger = React.forwardRef<
   HTMLButtonElement,
   AlertDialogTriggerProps
 >(function AlertDialogTrigger({ render, ...props }, ref) {
   return (
-    <AlertDialogPrimitive.Trigger
+    <StyledAlertDialogTrigger
       render={render ?? <Button />}
       {...props}
       ref={ref}

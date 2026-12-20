@@ -7,6 +7,8 @@ const iconCollapsed = '[data-collapsible="icon"][data-state="collapsed"] &';
 const hiddenWhenIconCollapsed = {
   [iconCollapsed]: {
     opacity: '0',
+    // Hidden controls (MenuAction is a button) must also leave the tab order.
+    visibility: 'hidden',
     width: '0',
     overflow: 'hidden',
     pointerEvents: 'none',

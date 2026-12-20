@@ -290,3 +290,18 @@ describe('ADR-0004 authoring, composition', () => {
     expect(input.current).toBe(screen.getByRole('textbox', { name: 'Name' }));
   });
 });
+
+describe('ADR-0004 authoring, triggers with a custom render', () => {
+  it('turns style props into a class when render replaces Button', () => {
+    render(
+      <Dialog.Root>
+        <Dialog.Trigger render={<button />} padding="4">
+          Custom
+        </Dialog.Trigger>
+      </Dialog.Root>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Custom' });
+    expect(trigger.getAttribute('padding')).toBeNull();
+    expect(trigger.className).toMatch(/p_4/);
+  });
+});
