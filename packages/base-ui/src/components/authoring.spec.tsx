@@ -1,16 +1,28 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 
+import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
+import { Field as FieldPrimitive } from '@base-ui/react/field';
+import { Select as SelectPrimitive } from '@base-ui/react/select';
+import { Toast as ToastPrimitive } from '@base-ui/react/toast';
+
+import { Accordion } from './Accordion';
+import { AlertDialog } from './AlertDialog';
 import { Badge } from './Badge';
 import { Checkbox } from './Checkbox';
 import { Dialog } from './Dialog/Dialog';
 import { Field } from './Field';
 import { Input } from './Input';
+import { Menu } from './Menu';
 import { Popover } from './Popover';
+import { Select } from './Select';
 import { Separator } from './Separator';
 import { Sidebar } from './Sidebar';
 import { SurfaceProvider } from './SurfaceContext/SurfaceContext';
+import { Toast } from './Toast';
 import { Toggle } from './Toggle';
+import { ToggleGroup } from './ToggleGroup';
+import { Tooltip } from './Tooltip';
 
 // ADR-0004: parts author on Panda's generated contexts, carry `data-slot`
 // only, and keep Base UI's state callbacks for `className` and `style`.
@@ -173,5 +185,108 @@ describe('ADR-0004 authoring', () => {
     expect(container.querySelector('[data-part]')).toBeNull();
     expect(screen.getByText('Header').getAttribute('data-slot')).toBe('header');
     expect(screen.getByText('Footer').getAttribute('data-slot')).toBe('footer');
+  });
+});
+
+describe('ADR-0004 authoring, composition', () => {
+  it('passes ToggleGroup.Item state callbacks through both recipes', () => {
+    render(
+      <ToggleGroup.Root>
+        <ToggleGroup.Item
+          value="bold"
+          aria-label="Bold"
+          className={(state) => (state.pressed ? 'on' : 'off')}
+        />
+      </ToggleGroup.Root>,
+    );
+    const item = screen.getByRole('button', { name: 'Bold' });
+    expect(item.className).toMatch(/off/);
+    expect(item.className).toMatch(/Toggle/);
+    expect(item.className).toMatch(/ToggleGroup__item/);
+    expect(item.getAttribute('data-slot')).toBe('item');
+    fireEvent.click(item);
+    expect(item.className).toMatch(/\bon\b/);
+  });
+
+  it('renders AlertDialog.Trigger as a Button and keeps its ref', () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(
+      <AlertDialog.Root>
+        <AlertDialog.Trigger ref={ref}>Delete</AlertDialog.Trigger>
+      </AlertDialog.Root>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Delete' });
+    expect(ref.current).toBe(trigger);
+    expect(trigger.className).toMatch(/Button__root/);
+  });
+
+  it('exports behavior and unstyled parts as the upstream primitive', () => {
+    expect(Select.List).toBe(SelectPrimitive.List);
+    expect(Select.Arrow).toBe(SelectPrimitive.Arrow);
+    expect(Field.Validity).toBe(FieldPrimitive.Validity);
+    expect(Accordion.Header).toBe(AccordionPrimitive.Header);
+    expect(Toast.Action).toBe(ToastPrimitive.Action);
+  });
+
+  it('merges state callbacks on Tooltip and Menu popups', () => {
+    render(
+      <>
+        <Tooltip.Root defaultOpen>
+          <Tooltip.Trigger>Hint</Tooltip.Trigger>
+          <Tooltip.Portal>
+            <Tooltip.Positioner>
+              <Tooltip.Popup className={() => 'tip-state'}>Tip</Tooltip.Popup>
+            </Tooltip.Positioner>
+          </Tooltip.Portal>
+        </Tooltip.Root>
+        <Menu.Root defaultOpen>
+          <Menu.Portal>
+            <Menu.Positioner>
+              <Menu.Popup className={() => 'menu-state'}>
+                <Menu.Item>Copy</Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
+      </>,
+    );
+    const tip = screen.getByText('Tip');
+    expect(tip.className).toMatch(/Tooltip__content/);
+    expect(tip.className).toMatch(/tip-state/);
+    const menu = screen.getByRole('menu');
+    expect(menu.className).toMatch(/Menu__root/);
+    expect(menu.className).toMatch(/menu-state/);
+  });
+
+  it('composes Checkbox.Label, Root and Indicator', () => {
+    render(
+      <Checkbox.Label size="sm">
+        <Checkbox.Root size="sm">
+          <Checkbox.Indicator />
+        </Checkbox.Root>
+        Subscribe
+      </Checkbox.Label>,
+    );
+    const control = screen.getByRole('checkbox', { name: 'Subscribe' });
+    expect(control.className).toMatch(/Checkbox__control--size_sm/);
+    expect(control.closest('label')?.className).toMatch(
+      /Checkbox__root--size_sm/,
+    );
+  });
+
+  it('forwards refs on Toggle, Separator and Input.Control', () => {
+    const toggle = createRef<HTMLButtonElement>();
+    const separator = createRef<HTMLDivElement>();
+    const input = createRef<HTMLInputElement>();
+    render(
+      <>
+        <Toggle aria-label="Italic" ref={toggle} />
+        <Separator ref={separator} />
+        <Input.Control aria-label="Name" ref={input} />
+      </>,
+    );
+    expect(toggle.current).toBe(screen.getByRole('button', { name: 'Italic' }));
+    expect(separator.current).toBe(screen.getByRole('separator'));
+    expect(input.current).toBe(screen.getByRole('textbox', { name: 'Name' }));
   });
 });

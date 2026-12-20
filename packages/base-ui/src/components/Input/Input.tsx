@@ -25,6 +25,8 @@ const InputControl = withStateClassName(InputPrimitive, (Bridge) =>
 );
 
 // Standalone control: styles itself with the `input` slot, no wrapper markup.
+// `size` is the recipe's size variant here, as on `Input`, not the HTML attribute.
+export type InputControlProps = Assign<InputPrimitive.Props, InputVariantProps>;
 const InputStandaloneControl = withStateClassName(InputPrimitive, (Bridge) =>
   withProvider(Bridge, 'input'),
 );

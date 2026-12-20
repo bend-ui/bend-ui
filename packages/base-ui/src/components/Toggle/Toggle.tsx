@@ -5,7 +5,8 @@ import { withStateClassName } from '../../internal/state-class-name';
 
 export type ToggleProps = TogglePrimitive.Props;
 
-// The state helper also keeps ToggleGroup.Item free to add its own slot class.
+// A plain component, not a Panda styled one, so ToggleGroup.Item can add its
+// own slot class on top through withContext.
 const ToggleRoot = withStateClassName(TogglePrimitive, (Bridge) =>
   styled(Bridge, toggle),
 );

@@ -42,7 +42,8 @@ const Popup = withStateClassName(DialogPrimitive.Popup, (Bridge) =>
 
 The helper carries callbacks past the Panda wrapper and resolves them inside the
 primitive after the slot class is known. It is not exported. Dialog, Popover,
-Menu and Tooltip popups, Input's controls and Separator use it.
+Menu and Tooltip popups, Input's controls, Separator, Toggle and ToggleGroup's
+item use it.
 
 ## Prop ownership and composition
 
