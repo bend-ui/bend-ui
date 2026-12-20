@@ -5,6 +5,7 @@ import {
   useSurfaceScope,
   type SurfaceLevel,
 } from '../SurfaceContext/SurfaceContext';
+import { withStateClassName } from '../../internal/state-class-name';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { tooltip } from '@bend-ui/styled-system/recipes';
@@ -23,61 +24,21 @@ const TooltipPositioner = TooltipPrimitive.Positioner;
 export type TooltipPopupProps = TooltipPrimitive.Popup.Props & {
   surfaceLevel?: SurfaceLevel;
 };
-const TooltipPopupBridge = React.forwardRef<
-  HTMLDivElement,
-  TooltipPrimitive.Popup.Props & {
-    surfaceClassName?: TooltipPrimitive.Popup.Props['className'];
-    surfaceStyle?: TooltipPrimitive.Popup.Props['style'];
-  }
->(function TooltipPopupBridge(
-  { surfaceClassName, surfaceStyle, className, ...props },
-  ref,
-) {
-  return (
-    <TooltipPrimitive.Popup
-      {...props}
-      ref={ref}
-      className={
-        typeof surfaceClassName === 'function'
-          ? (state) =>
-              [
-                typeof className === 'function' ? className(state) : className,
-                surfaceClassName(state),
-              ]
-                .filter(Boolean)
-                .join(' ')
-          : className
-      }
-      style={surfaceStyle ?? props.style}
-    />
-  );
-});
-const StyledTooltipPopup = withContext(TooltipPopupBridge, 'content');
+const StyledTooltipPopup = withStateClassName(
+  TooltipPrimitive.Popup,
+  (Bridge) => withContext(Bridge, 'content'),
+);
 const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
   function TooltipPopup({ surfaceLevel, ...props }, ref) {
     const scope = useSurfaceScope(surfaceLevel);
-    const merged = {
-      ...props,
-      ...contextualSurfaceProps<TooltipPrimitive.Popup.State>(scope, props),
-    };
     return (
       <SurfaceScopeProvider scope={scope}>
         <StyledTooltipPopup
-          {...merged}
-          className={
-            typeof merged.className === 'function'
-              ? undefined
-              : merged.className
-          }
-          style={typeof merged.style === 'function' ? undefined : merged.style}
-          surfaceClassName={
-            typeof merged.className === 'function'
-              ? merged.className
-              : undefined
-          }
-          surfaceStyle={
-            typeof merged.style === 'function' ? merged.style : undefined
-          }
+          {...props}
+          {...contextualSurfaceProps<TooltipPrimitive.Popup.State>(
+            scope,
+            props,
+          )}
           ref={ref}
         />
       </SurfaceScopeProvider>

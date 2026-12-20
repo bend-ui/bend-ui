@@ -1,5 +1,5 @@
-import { bend, type HTMLBendUIProps } from '@bend-ui/core';
+import { styled, type HTMLStyledProps } from '@bend-ui/styled-system/jsx';
 
-export type BoxProps = HTMLBendUIProps<'div'>;
+export type BoxProps = HTMLStyledProps<'div'>;
 
-export const Box = bend.div;
+export const Box = styled.div;

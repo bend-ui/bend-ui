@@ -1,36 +1,19 @@
-import type { SlotRecipeComponent } from '@bend-ui/core';
-import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
+import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { table } from '@bend-ui/styled-system/recipes';
 import * as React from 'react';
 import type { ComponentProps } from 'react';
 
 const { withProvider, withContext } = createSlotRecipeContext(table);
 
-const TableRoot: SlotRecipeComponent<'table', (typeof table)['__type']> =
-  withProvider(styled('table'), 'root');
-const TableCaption: SlotRecipeComponent<'caption'> = withContext(
-  styled('caption'),
-  'caption',
-);
-const TableHeader: SlotRecipeComponent<'thead'> = withContext(
-  styled('thead'),
-  'header',
-);
-const TableBody: SlotRecipeComponent<'tbody'> = withContext(
-  styled('tbody'),
-  'body',
-);
-const TableFooter: SlotRecipeComponent<'tfoot'> = withContext(
-  styled('tfoot'),
-  'footer',
-);
-const TableRow: SlotRecipeComponent<'tr'> = withContext(styled('tr'), 'row');
-const TableHead: SlotRecipeComponent<'th'> = withContext(styled('th'), 'head');
-const TableHeaderCell: SlotRecipeComponent<'th'> = withContext(
-  styled('th'),
-  'headerCell',
-);
-const TableCell: SlotRecipeComponent<'td'> = withContext(styled('td'), 'cell');
+const TableRoot = withProvider('table', 'root');
+const TableCaption = withContext('caption', 'caption');
+const TableHeader = withContext('thead', 'header');
+const TableBody = withContext('tbody', 'body');
+const TableFooter = withContext('tfoot', 'footer');
+const TableRow = withContext('tr', 'row');
+const TableHead = withContext('th', 'head');
+const TableHeaderCell = withContext('th', 'headerCell');
+const TableCell = withContext('td', 'cell');
 
 export interface TableProps extends ComponentProps<typeof TableRoot> {
   children?: React.ReactNode;

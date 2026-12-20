@@ -1,9 +1,7 @@
-import type { SlotRecipeComponent } from '@bend-ui/core';
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react';
-import { withParts } from '@bend-ui/core';
 import { selectDropdown, select } from '@bend-ui/styled-system/recipes';
-import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
+import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { Input as StyledInput } from '../Input';
 import { itemKey, itemLabel } from '../../internal/itemLabel';
 
@@ -18,76 +16,52 @@ const ComboboxRoot = withSelectRootProvider(
   ComboboxPrimitive.Root,
 ) as unknown as typeof ComboboxPrimitive.Root;
 
-const ComboboxControl: SlotRecipeComponent<'div'> = withSelectContext(
-  styled('div'),
-  'control',
-);
+const ComboboxControl = withSelectContext('div', 'control');
 
-const ComboboxInput = withParts<ComboboxPrimitive.Input.Props>(
-  ComboboxPrimitive.Input,
-  'input',
-);
+const ComboboxInput = ComboboxPrimitive.Input;
 
-const ComboboxTrigger: SlotRecipeComponent<typeof ComboboxPrimitive.Trigger> =
-  withSelectContext(ComboboxPrimitive.Trigger, 'trigger');
+const ComboboxTrigger = withSelectContext(ComboboxPrimitive.Trigger, 'trigger');
 
-const ComboboxIcon: SlotRecipeComponent<typeof ComboboxPrimitive.Icon> =
-  withSelectContext(ComboboxPrimitive.Icon, 'indicator');
+const ComboboxIcon = withSelectContext(ComboboxPrimitive.Icon, 'indicator');
 
-const ComboboxBackdrop = withParts<ComboboxPrimitive.Backdrop.Props>(
-  ComboboxPrimitive.Backdrop,
-  'backdrop',
-);
+const ComboboxBackdrop = ComboboxPrimitive.Backdrop;
 
 const ComboboxPortal = ComboboxPrimitive.Portal;
 
-const ComboboxPositioner: SlotRecipeComponent<
-  typeof ComboboxPrimitive.Positioner,
-  (typeof selectDropdown)['__type']
-> = withDropdownProvider(ComboboxPrimitive.Positioner, 'positioner');
+const ComboboxPositioner = withDropdownProvider(
+  ComboboxPrimitive.Positioner,
+  'positioner',
+);
 
-const ComboboxPopup: SlotRecipeComponent<typeof ComboboxPrimitive.Popup> =
-  withDropdownContext(ComboboxPrimitive.Popup, 'content', {
-    defaultProps: {
-      style: {
-        width: 'var(--anchor-width)',
-      },
+const ComboboxPopup = withDropdownContext(ComboboxPrimitive.Popup, 'content', {
+  defaultProps: {
+    style: {
+      width: 'var(--anchor-width)',
     },
-  });
+  },
+});
 
-const ComboboxArrow = withParts<ComboboxPrimitive.Arrow.Props>(
-  ComboboxPrimitive.Arrow,
-  'arrow',
+const ComboboxArrow = ComboboxPrimitive.Arrow;
+
+const ComboboxList = ComboboxPrimitive.List;
+
+const ComboboxItem = withDropdownContext(ComboboxPrimitive.Item, 'item');
+
+const ComboboxItemText = withDropdownContext('span', 'itemText');
+
+const ComboboxItemIndicator = withDropdownContext(
+  ComboboxPrimitive.ItemIndicator,
+  'itemIndicator',
 );
 
-const ComboboxList = withParts<ComboboxPrimitive.List.Props>(
-  ComboboxPrimitive.List,
-  'list',
+const ComboboxGroup = withDropdownContext(ComboboxPrimitive.Group, 'itemGroup');
+
+const ComboboxGroupLabel = withDropdownContext(
+  ComboboxPrimitive.GroupLabel,
+  'itemGroupLabel',
 );
 
-const ComboboxItem: SlotRecipeComponent<typeof ComboboxPrimitive.Item> =
-  withDropdownContext(ComboboxPrimitive.Item, 'item');
-
-const ComboboxItemText: SlotRecipeComponent<'span'> = withDropdownContext(
-  styled('span'),
-  'itemText',
-);
-
-const ComboboxItemIndicator: SlotRecipeComponent<
-  typeof ComboboxPrimitive.ItemIndicator
-> = withDropdownContext(ComboboxPrimitive.ItemIndicator, 'itemIndicator');
-
-const ComboboxGroup: SlotRecipeComponent<typeof ComboboxPrimitive.Group> =
-  withDropdownContext(ComboboxPrimitive.Group, 'itemGroup');
-
-const ComboboxGroupLabel: SlotRecipeComponent<
-  typeof ComboboxPrimitive.GroupLabel
-> = withDropdownContext(ComboboxPrimitive.GroupLabel, 'itemGroupLabel');
-
-const ComboboxSeparator = withParts<ComboboxPrimitive.Separator.Props>(
-  ComboboxPrimitive.Separator,
-  'separator',
-);
+const ComboboxSeparator = ComboboxPrimitive.Separator;
 
 export type ComboboxProps<
   Value,

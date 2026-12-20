@@ -1,14 +1,12 @@
-import type { SlotRecipeComponent } from '@bend-ui/core';
 import type { ReactNode, JSX } from 'react';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react';
-import { withParts } from '@bend-ui/core';
 import {
   selectDropdown,
   select,
   type SelectVariantProps,
 } from '@bend-ui/styled-system/recipes';
-import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
+import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 
 const {
   withRootProvider: withSelectRootProvider,
@@ -29,81 +27,59 @@ const SelectRoot = withSelectRootProvider(SelectPrimitive.Root) as unknown as <
   props: SelectRootProps<Value, Multiple>,
 ) => JSX.Element;
 
-const SelectControl: SlotRecipeComponent<'div'> = withSelectContext(
-  styled('div'),
-  'control',
-);
+const SelectControl = withSelectContext('div', 'control');
 
-const SelectTrigger: SlotRecipeComponent<typeof SelectPrimitive.Trigger> =
-  withSelectContext(SelectPrimitive.Trigger, 'trigger');
+const SelectTrigger = withSelectContext(SelectPrimitive.Trigger, 'trigger');
 
-const SelectValue: SlotRecipeComponent<typeof SelectPrimitive.Value> =
-  withSelectContext(SelectPrimitive.Value, 'valueText');
+const SelectValue = withSelectContext(SelectPrimitive.Value, 'valueText');
 
-const SelectIcon: SlotRecipeComponent<typeof SelectPrimitive.Icon> =
-  withSelectContext(SelectPrimitive.Icon, 'indicator');
+const SelectIcon = withSelectContext(SelectPrimitive.Icon, 'indicator');
 
-const SelectBackdrop = withParts<SelectPrimitive.Backdrop.Props>(
-  SelectPrimitive.Backdrop,
-  'backdrop',
-);
+const SelectBackdrop = SelectPrimitive.Backdrop;
 
 const SelectPortal = SelectPrimitive.Portal;
 
-const SelectPositioner: SlotRecipeComponent<
-  typeof SelectPrimitive.Positioner,
-  (typeof selectDropdown)['__type']
-> = withDropdownProvider(SelectPrimitive.Positioner, 'positioner');
+const SelectPositioner = withDropdownProvider(
+  SelectPrimitive.Positioner,
+  'positioner',
+);
 
-const SelectPopup: SlotRecipeComponent<typeof SelectPrimitive.Popup> =
-  withDropdownContext(SelectPrimitive.Popup, 'content', {
-    defaultProps: {
-      style: {
-        width: 'var(--anchor-width)',
-      },
+const SelectPopup = withDropdownContext(SelectPrimitive.Popup, 'content', {
+  defaultProps: {
+    style: {
+      width: 'var(--anchor-width)',
     },
-  });
+  },
+});
 
-const SelectArrow = withParts<SelectPrimitive.Arrow.Props>(
-  SelectPrimitive.Arrow,
-  'arrow',
+const SelectArrow = SelectPrimitive.Arrow;
+
+const SelectList = SelectPrimitive.List;
+
+const SelectItem = withDropdownContext(SelectPrimitive.Item, 'item');
+
+const SelectItemText = withDropdownContext(
+  SelectPrimitive.ItemText,
+  'itemText',
 );
 
-const SelectList = withParts<SelectPrimitive.List.Props>(
-  SelectPrimitive.List,
-  'list',
+const SelectItemIndicator = withDropdownContext(
+  SelectPrimitive.ItemIndicator,
+  'itemIndicator',
 );
 
-const SelectItem: SlotRecipeComponent<typeof SelectPrimitive.Item> =
-  withDropdownContext(SelectPrimitive.Item, 'item');
+const SelectGroup = withDropdownContext(SelectPrimitive.Group, 'itemGroup');
 
-const SelectItemText: SlotRecipeComponent<typeof SelectPrimitive.ItemText> =
-  withDropdownContext(SelectPrimitive.ItemText, 'itemText');
-
-const SelectItemIndicator: SlotRecipeComponent<
-  typeof SelectPrimitive.ItemIndicator
-> = withDropdownContext(SelectPrimitive.ItemIndicator, 'itemIndicator');
-
-const SelectGroup: SlotRecipeComponent<typeof SelectPrimitive.Group> =
-  withDropdownContext(SelectPrimitive.Group, 'itemGroup');
-
-const SelectGroupLabel: SlotRecipeComponent<typeof SelectPrimitive.GroupLabel> =
-  withDropdownContext(SelectPrimitive.GroupLabel, 'itemGroupLabel');
-
-const SelectSeparator = withParts<SelectPrimitive.Separator.Props>(
-  SelectPrimitive.Separator,
-  'separator',
+const SelectGroupLabel = withDropdownContext(
+  SelectPrimitive.GroupLabel,
+  'itemGroupLabel',
 );
 
-const SelectScrollUpArrow = withParts<SelectPrimitive.ScrollUpArrow.Props>(
-  SelectPrimitive.ScrollUpArrow,
-  'scrollUpArrow',
-);
+const SelectSeparator = SelectPrimitive.Separator;
 
-const SelectScrollDownArrow = withParts<SelectPrimitive.ScrollDownArrow.Props>(
-  SelectPrimitive.ScrollDownArrow,
-  'scrollDownArrow',
-);
+const SelectScrollUpArrow = SelectPrimitive.ScrollUpArrow;
+
+const SelectScrollDownArrow = SelectPrimitive.ScrollDownArrow;
 
 export interface SelectOption<Value> {
   value: Value;

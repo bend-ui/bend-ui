@@ -1,27 +1,17 @@
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import { avatar, AvatarVariantProps } from '@bend-ui/styled-system/recipes';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
-import type { ComponentType } from 'react';
 import type { ReactNode } from 'react';
 
 export type AvatarRootProps = AvatarPrimitive.Root.Props & AvatarVariantProps;
 
 const { withProvider, withContext } = createSlotRecipeContext(avatar);
 
-const AvatarRoot = withProvider(
-  AvatarPrimitive.Root,
-  'root',
-) as unknown as ComponentType<AvatarRootProps>;
+const AvatarRoot = withProvider(AvatarPrimitive.Root, 'root');
 
-const AvatarImage = withContext(
-  AvatarPrimitive.Image,
-  'image',
-) as unknown as typeof AvatarPrimitive.Image;
+const AvatarImage = withContext(AvatarPrimitive.Image, 'image');
 
-const AvatarFallback = withContext(
-  AvatarPrimitive.Fallback,
-  'fallback',
-) as unknown as typeof AvatarPrimitive.Fallback;
+const AvatarFallback = withContext(AvatarPrimitive.Fallback, 'fallback');
 
 export interface AvatarProps extends AvatarRootProps {
   alt?: string;

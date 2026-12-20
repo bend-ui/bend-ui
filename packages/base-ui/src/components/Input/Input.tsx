@@ -1,82 +1,39 @@
-import type { SlotRecipeComponent } from '@bend-ui/core';
 import { Input as InputPrimitive } from '@base-ui/react/input';
-import { bend, type HTMLBendUIProps } from '@bend-ui/core';
-import { cx } from '@bend-ui/styled-system/css';
-import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
+import {
+  createSlotRecipeContext,
+  type HTMLStyledProps,
+} from '@bend-ui/styled-system/jsx';
 import { input, type InputVariantProps } from '@bend-ui/styled-system/recipes';
 import type { Assign } from '@bend-ui/styled-system/types';
 import type { ReactNode } from 'react';
+import { withStateClassName } from '../../internal/state-class-name';
 
 const { withProvider, withContext } = createSlotRecipeContext(input);
 
-export type InputRootProps = Assign<HTMLBendUIProps<'div'>, InputVariantProps>;
-const InputRoot: SlotRecipeComponent<
-  typeof bend.div,
-  (typeof input)['__type']
-> = withProvider(bend.div, 'root', {
-  defaultProps: { 'data-part': 'root' },
-});
+export type InputRootProps = Assign<HTMLStyledProps<'div'>, InputVariantProps>;
+const InputRoot = withProvider('div', 'root');
 
-export type InputWrapperProps = HTMLBendUIProps<'label'>;
-const InputWrapper: SlotRecipeComponent<typeof bend.label> = withContext(
-  bend.label,
-  'wrapper',
-  {
-    defaultProps: { 'data-part': 'wrapper' },
-  },
-);
+export type InputWrapperProps = HTMLStyledProps<'label'>;
+const InputWrapper = withContext('label', 'wrapper');
 
-export type InputIconProps = HTMLBendUIProps<'span'>;
-const InputIcon: SlotRecipeComponent<typeof bend.span> = withContext(
-  bend.span,
-  'icon',
-  {
-    defaultProps: { 'data-part': 'icon' },
-  },
-);
+export type InputIconProps = HTMLStyledProps<'span'>;
+const InputIcon = withContext('span', 'icon');
 
 export type InputInputProps = InputPrimitive.Props;
-const InputControl: SlotRecipeComponent<typeof InputPrimitive> = withContext(
-  InputPrimitive,
-  'input',
-  {
-    defaultProps: { 'data-part': 'input' },
-  },
+const InputControl = withStateClassName(InputPrimitive, (Bridge) =>
+  withContext(Bridge, 'input'),
 );
 
-const InputStandaloneControl = (props: InputInputProps) => {
-  const { className, ...rest } = props;
-  return (
-    <InputPrimitive
-      data-part="input"
-      className={(state) =>
-        cx(
-          input().input,
-          typeof className === 'function' ? className(state) : className,
-        )
-      }
-      {...rest}
-    />
-  );
-};
-
-export type InputElementProps = HTMLBendUIProps<'div'>;
-const InputElement: SlotRecipeComponent<typeof bend.div> = withContext(
-  bend.div,
-  'element',
-  {
-    defaultProps: { 'data-part': 'element' },
-  },
+// Standalone control: styles itself with the `input` slot, no wrapper markup.
+const InputStandaloneControl = withStateClassName(InputPrimitive, (Bridge) =>
+  withProvider(Bridge, 'input'),
 );
 
-export type InputAddonProps = HTMLBendUIProps<'div'>;
-const InputAddon: SlotRecipeComponent<typeof bend.div> = withContext(
-  bend.div,
-  'addon',
-  {
-    defaultProps: { 'data-part': 'addon' },
-  },
-);
+export type InputElementProps = HTMLStyledProps<'div'>;
+const InputElement = withContext('div', 'element');
+
+export type InputAddonProps = HTMLStyledProps<'div'>;
+const InputAddon = withContext('div', 'addon');
 
 export interface InputOwnProps {
   icon?: ReactNode;

@@ -59,7 +59,7 @@ criterion column shows `✓`. The same rule applies to `primitive-only` and
 
 | Criterion       | Meets it when                                                                                                                                                                                                                                                                                                                            |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Styled**      | The component applies a Panda recipe or the styled system (`createSlotRecipeContext`, `withRecipe`, a recipe function, or the `bend` JSX factory). A plain re-export or a bare wrapper of the upstream component is not styled.                                                                                                          |
+| **Styled**      | The component applies a Panda recipe or the styled system (`createSlotRecipeContext`, `createRecipeContext`, or `styled(Primitive, recipe)`). A plain re-export or a bare wrapper of the upstream component is not styled.                                                                                                          |
 | **Prop-driven** | It renders only what it is given. No hardcoded demo labels, items, or content, and consumer content such as `children` is not discarded.                                                                                                                                                                                                 |
 | **Typed**       | The adapter exports a props type for it (`<Name>Props` or part props), extending the upstream props where an upstream component exists.                                                                                                                                                                                                  |
 | **Tested**      | A `*.spec.tsx` or `*.test.tsx` renders and asserts on it. Shared specs count (for example `compositions.spec.tsx`, `forms.spec.tsx`, `overlays-navigation.spec.tsx`). An assertion that only checks `Component === Component.Root` does not count. A smoke render counts and is flagged in Notes. See [Testing conventions](testing.md). |
@@ -160,8 +160,8 @@ and the Panda `styled` factory is re-exported from the package root.
 folder name map as follows: `RadioGroup` to Radio, `useSidebar` to Sidebar,
 `useToastManager` to Toast, `SurfaceProvider` to Surface, and `Metric`, `PageHeader`,
 `PanelHeader`, `ResponsiveGrid`, `TimelineItem`, `ActionItem` to Patterns. These
-non-component exports have no row: `styled` (the Panda JSX factory), `withRecipe`,
-`withParts`, `createRecipeContext`, `CSPProvider`, `DirectionProvider`,
+non-component exports have no row: `styled` (the Panda JSX factory), `CSPProvider`,
+`DirectionProvider`,
 `useDirection`, `mergeProps`, `mergePropsN`, and `useRender`. `ChevronIcon` is
 internal to Collapsible and no longer exported.
 
@@ -231,7 +231,9 @@ the upstream component without a recipe.
 **Style-context audit (2026-07-19):** Every Ark UI component that imports a
 generated recipe now uses the generated `createSlotRecipeContext` contract. The
 remaining `withRecipe` uses apply only the regular backdrop recipe, and the
-remaining `withParts` uses are parts that are not generated recipe slots.
+remaining `withParts` uses are parts that are not generated recipe slots. These
+legacy helpers now live in `packages/ark-ui/src/utils/legacy-factory.tsx`, kept only
+for the frozen adapter (ADR-0004).
 
 ## React Aria — `@bend-ui/react-aria` (`packages/react-aria`)
 

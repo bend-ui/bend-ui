@@ -1,4 +1,4 @@
-import { bend, type HTMLBendUIProps } from '@bend-ui/core';
+import { bend, type HTMLBendUIProps } from '../../utils/legacy-factory';
 import { cx } from '@bend-ui/styled-system/css';
 import { input, type InputVariantProps } from '@bend-ui/styled-system/recipes';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';

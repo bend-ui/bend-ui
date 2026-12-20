@@ -1,6 +1,6 @@
 import { alertDialog } from '@bend-ui/styled-system/recipes';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
-import { withParts } from '@bend-ui/core';
+import * as React from 'react';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { Button } from '../Button';
 
@@ -14,13 +14,18 @@ export interface AlertDialogTriggerProps
   extends AlertDialogPrimitive.Trigger.Props {
   children?: React.ReactNode;
 }
-const AlertDialogTrigger = withParts<AlertDialogTriggerProps>(
-  AlertDialogPrimitive.Trigger,
-  'trigger',
-  {
-    render: (props) => <Button {...props} />,
-  },
-);
+const AlertDialogTrigger = React.forwardRef<
+  HTMLButtonElement,
+  AlertDialogTriggerProps
+>(function AlertDialogTrigger({ render, ...props }, ref) {
+  return (
+    <AlertDialogPrimitive.Trigger
+      render={render ?? <Button />}
+      {...props}
+      ref={ref}
+    />
+  );
+});
 
 export interface AlertDialogPortalProps
   extends AlertDialogPrimitive.Portal.Props {

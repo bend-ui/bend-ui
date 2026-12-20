@@ -1,5 +1,9 @@
 'use client';
 
+// Legacy authoring helpers, kept only for the frozen Ark UI adapter.
+// Base UI components author on Panda's generated contexts instead (ADR-0004).
+// Do not use for new work.
+
 import { cx } from '@bend-ui/styled-system/css';
 import { styled } from '@bend-ui/styled-system/jsx';
 import type {

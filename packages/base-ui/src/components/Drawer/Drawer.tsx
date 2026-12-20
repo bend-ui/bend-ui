@@ -1,6 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
-import { bend } from '@bend-ui/core';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { drawer } from '@bend-ui/styled-system/recipes';
 
@@ -20,12 +19,14 @@ const DrawerTitle = withContext(Dialog.Title, 'title');
 
 const DrawerDescription = withContext(Dialog.Description, 'description');
 
-const DrawerContent = withContext(bend.div, 'content');
+const DrawerContent = withContext('div', 'content');
 
 const DrawerClose = withContext(Dialog.Close, 'closeTrigger');
 
-export interface DrawerProps
-  extends Omit<ComponentProps<typeof DrawerRoot>, 'children'> {
+export interface DrawerProps extends Omit<
+  ComponentProps<typeof DrawerRoot>,
+  'children'
+> {
   trigger?: ReactNode;
   title?: ReactNode;
   description?: ReactNode;
@@ -35,8 +36,7 @@ export interface DrawerProps
 }
 
 const Component = (props: DrawerProps) => {
-  const { children, trigger, title, description, closeLabel, ...rest } =
-    props;
+  const { children, trigger, title, description, closeLabel, ...rest } = props;
   return (
     <DrawerRoot {...rest}>
       {trigger != null && <DrawerTrigger>{trigger}</DrawerTrigger>}

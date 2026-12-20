@@ -1,10 +1,3 @@
-export {
-  withRecipe,
-  withParts,
-  createRecipeContext,
-  type ComponentWithRecipe,
-} from '@bend-ui/core';
-
 export { CSPProvider } from '@base-ui/react/csp-provider';
 
 export {

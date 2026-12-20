@@ -61,25 +61,29 @@ export const sidebarRecipe = defineSlotRecipe({
       '&[data-collapsible="icon"][data-state="collapsed"]': {
         width: 'var(--sidebar-width-icon)',
       },
-      '&[data-collapsible="icon"][data-state="collapsed"] [data-part="label"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="footer"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="groupLabel"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="menuBadge"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="menuAction"]': {
-        opacity: '0',
-        width: '0',
-        overflow: 'hidden',
-        pointerEvents: 'none',
-      },
-      '&[data-collapsible="icon"][data-state="collapsed"] [data-part="header"]': {
-        paddingInline: '2',
-      },
-      '&[data-collapsible="icon"][data-state="collapsed"] [data-part="content"]': {
-        paddingInline: '2',
-      },
+      '&[data-collapsible="icon"][data-state="collapsed"] [data-slot="label"], &[data-collapsible="icon"][data-state="collapsed"] [data-slot="footer"], &[data-collapsible="icon"][data-state="collapsed"] [data-slot="groupLabel"], &[data-collapsible="icon"][data-state="collapsed"] [data-slot="menuBadge"], &[data-collapsible="icon"][data-state="collapsed"] [data-slot="menuAction"]':
+        {
+          opacity: '0',
+          width: '0',
+          overflow: 'hidden',
+          pointerEvents: 'none',
+        },
+      '&[data-collapsible="icon"][data-state="collapsed"] [data-slot="header"]':
+        {
+          paddingInline: '2',
+        },
+      '&[data-collapsible="icon"][data-state="collapsed"] [data-slot="content"]':
+        {
+          paddingInline: '2',
+        },
       '&[data-collapsible="offcanvas"][data-state="collapsed"]': {
         width: '0',
         transform: 'translateX(-100%)',
       },
-      '&[data-side="right"][data-collapsible="offcanvas"][data-state="collapsed"]': {
-        transform: 'translateX(100%)',
-      },
+      '&[data-side="right"][data-collapsible="offcanvas"][data-state="collapsed"]':
+        {
+          transform: 'translateX(100%)',
+        },
       '@media (max-width: 767px)': {
         position: 'fixed',
         insetBlock: '0',
@@ -288,7 +292,7 @@ export const sidebarRecipe = defineSlotRecipe({
         height: '4',
         flexShrink: '0',
       },
-      '& [data-part="label"]': {
+      '& [data-slot="label"]': {
         transitionProperty: 'opacity, width',
         transitionDuration: 'fast',
       },

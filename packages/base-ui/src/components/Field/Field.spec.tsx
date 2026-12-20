@@ -12,7 +12,7 @@ describe('Field', () => {
     );
 
     const input = screen.getByRole('textbox', { name: 'Email' });
-    const field = container.querySelector('div[data-part="root"]');
+    const field = container.querySelector('div[data-slot="root"]');
 
     expect(field?.getAttribute('data-invalid')).toBe('');
     expect(input.getAttribute('data-invalid')).toBe('');

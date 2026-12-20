@@ -3,4 +3,4 @@ export {
   withParts,
   createRecipeContext,
   type ComponentWithRecipe,
-} from '@bend-ui/core';
+} from './legacy-factory';

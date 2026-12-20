@@ -2,7 +2,7 @@
 import type { SlotRecipeComponent } from '@bend-ui/core';
 import { Field as ArkField } from '@ark-ui/react';
 import type { HTMLStyledProps } from '@bend-ui/styled-system/types';
-import { withParts } from '@bend-ui/core';
+import { withParts } from '../../utils/legacy-factory';
 import type { InputProps } from '../Input';
 import {
   formField,

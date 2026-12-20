@@ -1,11 +1,18 @@
 import { badge, type BadgeVariantProps } from '@bend-ui/styled-system/recipes';
-import { css, cx } from '@bend-ui/styled-system/css';
-import { splitCssProps } from '@bend-ui/styled-system/jsx';
-import type { ComponentProps } from 'react';
+import {
+  createSlotRecipeContext,
+  type HTMLStyledProps,
+} from '@bend-ui/styled-system/jsx';
+import type { Assign } from '@bend-ui/styled-system/types';
 
-export interface BadgeProps
-  extends ComponentProps<'span'>,
-    BadgeVariantProps {
+const { withProvider } = createSlotRecipeContext(badge);
+
+const BadgeRoot = withProvider('span', 'root');
+
+export interface BadgeProps extends Assign<
+  HTMLStyledProps<'span'>,
+  BadgeVariantProps
+> {
   tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 }
 
@@ -21,16 +28,11 @@ const tonePalette: Record<
 };
 
 const Component = (props: BadgeProps) => {
-  const { tone, palette, className, ...rest } = props;
-  const [variantProps, remainingProps] = badge.splitVariantProps({
-    ...rest,
-    palette: palette ?? (tone ? tonePalette[tone] : undefined),
-  });
-  const [styleProps, elementProps] = splitCssProps(remainingProps);
+  const { tone, palette, ...rest } = props;
   return (
-    <span
-      className={cx(badge(variantProps).root, css(styleProps), className)}
-      {...elementProps}
+    <BadgeRoot
+      {...rest}
+      palette={palette ?? (tone ? tonePalette[tone] : undefined)}
     />
   );
 };
