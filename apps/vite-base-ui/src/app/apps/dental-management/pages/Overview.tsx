@@ -1,5 +1,6 @@
 import {
   Box,
+  styled,
   Button,
   Heading,
   IconButton,
@@ -191,7 +192,10 @@ export const Overview = () => {
 
                 <Stack gap="3">
                   {todaySchedule.map((item) => (
-                    <ScheduleRow key={`${item.time}-${item.patient}`} item={item} />
+                    <ScheduleRow
+                      key={`${item.time}-${item.patient}`}
+                      item={item}
+                    />
                   ))}
                 </Stack>
               </Stack>
@@ -221,9 +225,21 @@ export const Overview = () => {
                     Revenue Snapshot
                   </Heading>
                   <Stack gap="3">
-                    <RevenueRow label="Collected" value={formatCurrency(paidTotal)} tone="success" />
-                    <RevenueRow label="Pending" value={formatCurrency(85)} tone="warning" />
-                    <RevenueRow label="Overdue" value={formatCurrency(1200)} tone="danger" />
+                    <RevenueRow
+                      label="Collected"
+                      value={formatCurrency(paidTotal)}
+                      tone="success"
+                    />
+                    <RevenueRow
+                      label="Pending"
+                      value={formatCurrency(85)}
+                      tone="warning"
+                    />
+                    <RevenueRow
+                      label="Overdue"
+                      value={formatCurrency(1200)}
+                      tone="danger"
+                    />
                   </Stack>
                 </Stack>
               </Surface>
@@ -237,8 +253,14 @@ export const Overview = () => {
                   Quick Actions
                 </Heading>
                 <Stack gap="2">
-                  <ActionButton icon={<UserPlusIcon />} label="Register patient" />
-                  <ActionButton icon={<StethoscopeIcon />} label="Create treatment plan" />
+                  <ActionButton
+                    icon={<UserPlusIcon />}
+                    label="Register patient"
+                  />
+                  <ActionButton
+                    icon={<StethoscopeIcon />}
+                    label="Create treatment plan"
+                  />
                   <ActionButton icon={<FilePlusIcon />} label="Draft invoice" />
                 </Stack>
               </Stack>
@@ -403,7 +425,12 @@ const PipelineRow = (props: PipelineRowProps) => (
         {props.item.value}
       </Text>
     </Stack>
-    <Box h="8px" borderRadius="999px" bg="rgba(255,255,255,0.06)" overflow="hidden">
+    <Box
+      h="8px"
+      borderRadius="999px"
+      bg="rgba(255,255,255,0.06)"
+      overflow="hidden"
+    >
       <Box
         h="100%"
         borderRadius="999px"
@@ -436,30 +463,26 @@ const RevenueRow = (props: { label: string; value: string; tone: Tone }) => (
 );
 
 const ActionButton = (props: { icon: React.ReactNode; label: string }) => (
-  <Box
-    asChild
+  <styled.button
+    type="button"
+    style={{
+      width: '100%',
+      minHeight: 44,
+      paddingInline: 12,
+      borderRadius: 12,
+      background: 'rgba(255,255,255,0.05)',
+      color: 'inherit',
+      transitionProperty: 'background-color',
+      transitionDuration: '150ms',
+    }}
   >
-    <button
-      type="button"
-      style={{
-        width: '100%',
-        minHeight: 44,
-        paddingInline: 12,
-        borderRadius: 12,
-        background: 'rgba(255,255,255,0.05)',
-        color: 'inherit',
-        transitionProperty: 'background-color',
-        transitionDuration: '150ms',
-      }}
-    >
-      <Stack direction="row" align="center" gap="3">
-        <Box color="fg.muted" lineHeight="0">
-          {props.icon}
-        </Box>
-        <span>{props.label}</span>
-      </Stack>
-    </button>
-  </Box>
+    <Stack direction="row" align="center" gap="3">
+      <Box color="fg.muted" lineHeight="0">
+        {props.icon}
+      </Box>
+      <span>{props.label}</span>
+    </Stack>
+  </styled.button>
 );
 
 const StaffRow = (props: { staff: Staff; index: number }) => (
@@ -500,13 +523,12 @@ const Avatar = (props: { staff: Staff }) => {
       outline="1px solid rgba(255,255,255,0.1)"
     >
       {props.staff.avatarUrl ? (
-        <Box
-          asChild
+        <styled.img
           display="block"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        >
-          <img src={props.staff.avatarUrl} alt="" />
-        </Box>
+          src={props.staff.avatarUrl}
+          alt=""
+        />
       ) : (
         <Text as="span" fontSize="sm" fontWeight="semibold">
           {initials}
@@ -517,8 +539,7 @@ const Avatar = (props: { staff: Staff }) => {
 };
 
 const StatusBadge = (props: { tone: Tone; children: React.ReactNode }) => (
-  <Box
-    asChild
+  <styled.span
     fontSize="xs"
     fontWeight="medium"
     style={{
@@ -531,8 +552,8 @@ const StatusBadge = (props: { tone: Tone; children: React.ReactNode }) => (
       color: getToneColor(props.tone),
     }}
   >
-    <span>{props.children}</span>
-  </Box>
+    {props.children}
+  </styled.span>
 );
 
 type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';

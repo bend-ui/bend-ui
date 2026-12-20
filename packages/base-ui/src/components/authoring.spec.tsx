@@ -305,3 +305,23 @@ describe('ADR-0004 authoring, triggers with a custom render', () => {
     expect(trigger.className).toMatch(/p_4/);
   });
 });
+
+describe('ADR-0004 authoring, Sidebar render prop', () => {
+  it('swaps the menu button element through render instead of asChild', () => {
+    render(
+      <Sidebar.Provider>
+        <Sidebar>
+          <Sidebar.MenuButton render={<a href="/home" />} tooltip="Home">
+            <Sidebar.Label>Home</Sidebar.Label>
+          </Sidebar.MenuButton>
+        </Sidebar>
+      </Sidebar.Provider>,
+    );
+    const link = screen.getByRole('link', { name: 'Home' });
+    expect(link.tagName).toBe('A');
+    expect(link.getAttribute('href')).toBe('/home');
+    expect(link.getAttribute('data-slot')).toBe('menuButton');
+    expect(link.className).toMatch(/Sidebar__menuButton/);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+});

@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { PanelLeftIcon } from 'lucide-react';
+import { useRender } from '@base-ui/react/use-render';
 import {
   createSlotRecipeContext,
   type HTMLStyledProps,
@@ -357,9 +358,20 @@ const SidebarRailElement = withContext('button', 'rail');
 export interface SidebarMenuButtonProps extends HTMLStyledProps<'button'> {
   isActive?: boolean;
   tooltip?: string;
+  /** Swap the rendered element, e.g. `render={<NavLink to="/" />}` (Base UI `useRender`). */
+  render?: useRender.RenderProp;
 }
 
-const SidebarMenuButtonElement = withContext('button', 'menuButton');
+// `render` is the only element-swap API (ADR-0004), so the button goes through
+// Base UI's useRender before Panda adds the slot class.
+function MenuButtonElement({
+  render,
+  ...props
+}: useRender.ComponentProps<'button'>) {
+  return useRender({ defaultTagName: 'button', render, props });
+}
+
+const SidebarMenuButtonElement = withContext(MenuButtonElement, 'menuButton');
 
 const SidebarMenuButton = (props: SidebarMenuButtonProps) => {
   const { isActive, tooltip, title, ...rest } = props;

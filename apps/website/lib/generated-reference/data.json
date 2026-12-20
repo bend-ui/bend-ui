@@ -348,14 +348,14 @@
         },
         {
           "name": "variant",
-          "type": "import(\"../../styled-system/types\").ConditionalValue<\"danger\" | \"inverse\" | \"primary\" | \"secondary\" | \"tertiary\" | undefined>",
+          "type": "import(\"../../styled-system/types/system\").ConditionalValue<\"primary\" | \"secondary\" | \"tertiary\" | \"danger\" | \"inverse\" | undefined>",
           "optional": true,
           "description": "",
           "source": "apps/website/styled-system/recipes/button.d.ts"
         },
         {
           "name": "size",
-          "type": "import(\"../../styled-system/types\").ConditionalValue<\"lg\" | \"md\" | \"sm\" | undefined>",
+          "type": "import(\"../../styled-system/types/system\").ConditionalValue<\"lg\" | \"md\" | \"sm\" | undefined>",
           "optional": true,
           "description": "",
           "source": "apps/website/styled-system/recipes/button.d.ts"
@@ -740,67 +740,67 @@
           "type": "string | null | undefined",
           "optional": true,
           "description": "The value of the select. Use when controlled.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "defaultValue",
           "type": "string | null | undefined",
           "optional": true,
           "description": "The uncontrolled value of the select when it's initially rendered.\n\nTo render a controlled select, use the `value` prop instead.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "onValueChange",
           "type": "((value: string | null, eventDetails: import(\"@base-ui/react/select\").SelectRootChangeEventDetails) => void) | undefined",
           "optional": true,
           "description": "Event handler called when the value of the select changes.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "open",
           "type": "boolean | undefined",
           "optional": true,
           "description": "Whether the select popup is currently open.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "defaultOpen",
           "type": "boolean | undefined",
           "optional": true,
           "description": "Whether the select popup is initially open.\n\nTo render a controlled select popup, use the `open` prop instead.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "onOpenChange",
-          "type": "((open: boolean, eventDetails: import(\"@base-ui/react/select\").SelectRootChangeEventDetails) => void) | undefined",
+          "type": "((open: boolean, eventDetails: import(\"@base-ui/react/select\").SelectRootOpenChangeEventDetails) => void) | undefined",
           "optional": true,
           "description": "Event handler called when the select popup is opened or closed.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "disabled",
           "type": "boolean | undefined",
           "optional": true,
           "description": "Whether the component should ignore user interaction.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "name",
           "type": "string | undefined",
           "optional": true,
           "description": "Identifies the field when a form is submitted.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "required",
           "type": "boolean | undefined",
           "optional": true,
           "description": "Whether the user must choose a value before submitting a form.",
-          "source": "node_modules/.pnpm/@base-ui+react@1.6.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+          "source": "node_modules/.pnpm/@base-ui+react@1.10.0_@date-fns+tz@1.4.1_@types+react@19.2.14_date-fns@4.1.0_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
         },
         {
           "name": "size",
-          "type": "import(\"../../styled-system/types\").ConditionalValue<\"lg\" | \"md\" | \"sm\" | undefined>",
+          "type": "import(\"../../styled-system/types/system\").ConditionalValue<\"lg\" | \"md\" | \"sm\" | undefined>",
           "optional": true,
           "description": "",
           "source": "apps/website/styled-system/recipes/select.d.ts"
