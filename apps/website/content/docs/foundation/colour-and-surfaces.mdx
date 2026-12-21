@@ -1,0 +1,79 @@
+---
+title: Colour and surfaces
+description: Review the Bend default colour roles, surfaces, tones, scales and shadows in light and dark
+---
+
+import {
+  ColourRoleCatalog,
+  ScaleCatalog,
+  ShadowCatalog,
+  SurfaceStack,
+  ToneCatalog,
+} from '../../../lib/colour-token-catalog';
+
+Every swatch on this page paints the live token, so it always shows what the preset generates. Each sample shows light on the left and dark on the right, whatever mode the site is in. Hover a chip to see its token name.
+
+The role names follow [HeroUI](https://heroui.com). The values come from twelve-step scales (Radix Colors by default), with solids and soft text adjusted to meet WCAG AA.
+
+## Surface stack
+
+Surfaces nest the same way in both modes. A tinted `surface.secondary` panel holds `surface` cards, which can hold a `surface.tertiary` well. Light mode separates levels by tint, dark mode by lightness. `overlay` is the highest level.
+
+<SurfaceStack />
+
+## Roles
+
+Use these names in recipes and product code. Each row shows the token, what it is for and its resolved value.
+
+<ColourRoleCatalog />
+
+## Tones
+
+Each tone has a solid (`DEFAULT`, `hover`, `active`) with its `foreground`, a soft tint (`soft`, `soft.hover`, `soft.active`) with `soft.foreground`, and a `border`. `default` is the quiet neutral used by secondary buttons, chips and segments.
+
+<ToneCatalog />
+
+```tsx
+import { css } from 'styled-system/css';
+
+const badge = css({
+  background: 'success.soft',
+  color: 'success.soft.foreground',
+});
+const button = css({
+  background: 'accent',
+  color: 'accent.foreground',
+  _hover: { background: 'accent.hover' },
+});
+```
+
+## Scales
+
+Roles read these scales. Each step has one job: 1 and 2 are app backgrounds, 3 to 5 component backgrounds (rest, hover, pressed), 6 to 8 borders, 9 and 10 solids, 11 and 12 text. The alpha row (`a1` to `a12`) is translucent and is used for borders and tints that sit on any surface.
+
+<ScaleCatalog />
+
+## Shadows
+
+Shadows are translucent black. In dark mode they add a top highlight and a hairline so cards still read against a dark canvas.
+
+<ShadowCatalog />
+
+## Contrast
+
+`createColorTokens({ contrast })` defaults to `'AA'`. Solid fills are darkened until their foreground reaches 4.5:1, soft text reaches 4.5:1 on its tint, and field borders and the focus ring reach 3:1 on every surface. `'visual'` keeps the raw scale values from the reference designs. A test checks every role pair in both modes.
+
+## Legacy names
+
+The older `bg`, `fill`, `text`, `stroke` and `icon` names still work and now read the same scales, so existing recipes have light and dark parity. They will be removed once recipes move to the roles above.
+
+| Legacy                       | Role                               |
+| ---------------------------- | ---------------------------------- |
+| `bg`, `bg.page`              | `background`                       |
+| `bg.raised`                  | `surface`                          |
+| `bg.overlay`                 | `overlay`                          |
+| `bg.sunken`                  | `surface.tertiary`                 |
+| `bg.alternate`, `bg.weak`    | `surface.secondary`                |
+| `bg.inverse`                 | `background.inverse`               |
+| `input.fill`, `input.stroke` | `field.background`, `field.border` |
+| `divider.stroke`             | `separator`                        |
