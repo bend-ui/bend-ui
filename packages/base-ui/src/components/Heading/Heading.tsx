@@ -1,19 +1,32 @@
+import { useRender } from '@base-ui/react/use-render';
 import { css, cx } from '@bend-ui/styled-system/css';
 import { splitCssProps } from '@bend-ui/styled-system/jsx';
 import { text, type TextVariantProps } from '@bend-ui/styled-system/recipes';
 import type { HTMLStyledProps } from '@bend-ui/styled-system/types';
-import type { ElementType } from 'react';
 
-export interface HeadingProps extends HTMLStyledProps<'h2'>, TextVariantProps {
-  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+export interface HeadingProps
+  extends Omit<HTMLStyledProps<'h2'>, 'as'>, TextVariantProps {
+  /**
+   * Swap the rendered element, e.g. `render={<h1 />}` for the page title
+   * (Base UI `useRender`). Renders an `<h2>` by default.
+   */
+  render?: useRender.RenderProp;
+  /** Removed: use `render` (ADR-0004 rule 6). */
+  as?: never;
 }
 
 export const Heading = (props: HeadingProps) => {
   const [variantProps, remainingProps] = text.splitVariantProps(props);
   const [styleProps, elementProps] = splitCssProps(remainingProps);
-  const { as: Component = 'h2', className, ...rest } = elementProps;
-  const Element = Component as ElementType;
-  return <Element className={cx(text(variantProps), css(styleProps), className)} {...rest} />;
+  const { render, className, ...rest } = elementProps;
+  return useRender({
+    defaultTagName: 'h2',
+    render,
+    props: {
+      ...rest,
+      className: cx(text(variantProps), css(styleProps), className),
+    },
+  });
 };
 
 Heading.displayName = 'Heading';

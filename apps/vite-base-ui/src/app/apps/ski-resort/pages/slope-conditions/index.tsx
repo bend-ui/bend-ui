@@ -75,7 +75,7 @@ export const SlopeConditions = () => {
                   }}
                 >
                   <Stack gap="1">
-                    <Heading as="h3" fontSize="md">
+                    <Heading render={<h3 />} fontSize="md">
                       {zone.zone}
                     </Heading>
                     <Text color="fg.muted" fontSize="sm">

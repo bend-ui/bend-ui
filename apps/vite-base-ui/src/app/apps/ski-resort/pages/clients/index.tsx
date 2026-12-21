@@ -54,7 +54,7 @@ export const Clients = () => {
                   }}
                 >
                   <Stack gap="1">
-                    <Heading as="h3" fontSize="md">
+                    <Heading render={<h3 />} fontSize="md">
                       {client.name}
                     </Heading>
                     <Text color="fg.muted" fontSize="sm">

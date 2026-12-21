@@ -106,6 +106,9 @@ const SidebarProvider = (props: SidebarProviderElementProps) => {
   const sidebarId = React.useId();
   const [rootIdOverride, setRootId] = React.useState<string | undefined>();
   const returnFocus = React.useRef<HTMLElement | null>(null);
+  // A sidebar nested inside another one leaves the keyboard shortcut to the
+  // outermost provider, so one key press never toggles both.
+  const isNested = React.useContext(SidebarContext) !== null;
   const open = openProp ?? _open;
 
   const setOpen = React.useCallback(
@@ -134,6 +137,10 @@ const SidebarProvider = (props: SidebarProviderElementProps) => {
   }, [isMobile, open, openMobile, setOpen]);
 
   React.useEffect(() => {
+    if (isNested) {
+      return;
+    }
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (
         event.key.toLowerCase() !== SIDEBAR_KEYBOARD_SHORTCUT ||
@@ -149,7 +156,7 @@ const SidebarProvider = (props: SidebarProviderElementProps) => {
     window.addEventListener('keydown', onKeyDown);
 
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [toggleSidebar]);
+  }, [isNested, toggleSidebar]);
 
   React.useEffect(() => {
     if (!isMobile || !openMobile) {

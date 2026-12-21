@@ -88,4 +88,30 @@ describe('Sidebar', () => {
       ),
     );
   });
+
+  it('lets a nested sidebar keep its own state', () => {
+    mockViewport(false);
+    render(
+      <Sidebar.Provider data-testid="outer">
+        <Sidebar.Root aria-label="Outer" collapsible="icon">
+          <Sidebar.Provider data-testid="inner" defaultOpen={false}>
+            <Sidebar.Root aria-label="Inner" collapsible="icon" />
+          </Sidebar.Provider>
+        </Sidebar.Root>
+      </Sidebar.Provider>,
+    );
+    const outer = screen.getByRole('complementary', { name: 'Outer' });
+    const inner = screen.getByRole('complementary', { name: 'Inner' });
+    expect(outer.getAttribute('data-state')).toBe('expanded');
+    expect(inner.getAttribute('data-state')).toBe('collapsed');
+
+    // The shortcut belongs to the outermost sidebar only.
+    fireEvent.keyDown(window, { key: 'b', metaKey: true });
+    expect(outer.getAttribute('data-state')).toBe('collapsed');
+    expect(inner.getAttribute('data-state')).toBe('collapsed');
+
+    fireEvent.keyDown(window, { key: 'b', ctrlKey: true });
+    expect(outer.getAttribute('data-state')).toBe('expanded');
+    expect(inner.getAttribute('data-state')).toBe('collapsed');
+  });
 });

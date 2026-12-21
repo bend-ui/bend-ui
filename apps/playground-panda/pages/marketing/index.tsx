@@ -35,7 +35,7 @@ export default function Marketing() {
       </header>
       <main>
         <div className={container()}>
-          <Heading as="h1" variant="headline">
+          <Heading render={<h1 />} variant="headline">
             Marketing
           </Heading>
           <Paragraph variant="title">Some marketing content</Paragraph>
@@ -45,33 +45,31 @@ export default function Marketing() {
           </Stack>
         </div>
         <div className={container()}>
-          <Heading as="h2" variant="title">
-            More marketing content
-          </Heading>
+          <Heading variant="title">More marketing content</Heading>
           <Paragraph>Some more marketing content</Paragraph>
           <Grid columns={3} gap="md">
             <GridItem>
-              <Heading as="h3">Marketing content</Heading>
+              <Heading render={<h3 />}>Marketing content</Heading>
               <Paragraph>Some marketing content</Paragraph>
             </GridItem>
             <GridItem>
-              <Heading as="h3">Marketing content</Heading>
+              <Heading render={<h3 />}>Marketing content</Heading>
               <Paragraph>Some marketing content</Paragraph>
             </GridItem>
             <GridItem>
-              <Heading as="h3">Marketing content</Heading>
+              <Heading render={<h3 />}>Marketing content</Heading>
               <Paragraph>Some marketing content</Paragraph>
             </GridItem>
             <GridItem>
-              <Heading as="h3">Marketing content</Heading>
+              <Heading render={<h3 />}>Marketing content</Heading>
               <Paragraph>Some marketing content</Paragraph>
             </GridItem>
             <GridItem>
-              <Heading as="h3">Marketing content</Heading>
+              <Heading render={<h3 />}>Marketing content</Heading>
               <Paragraph>Some marketing content</Paragraph>
             </GridItem>
             <GridItem>
-              <Heading as="h3">Marketing content</Heading>
+              <Heading render={<h3 />}>Marketing content</Heading>
               <Paragraph>Some marketing content</Paragraph>
             </GridItem>
           </Grid>

@@ -460,7 +460,7 @@ export const DocsPage = ({
       >
         <header className={css({ marginBottom: '10' })}>
           <Heading
-            as="h1"
+            render={<h1 />}
             fontSize={{ base: '4xl', md: '5xl' }}
             fontWeight="extrabold"
             letterSpacing="tight"
@@ -471,7 +471,7 @@ export const DocsPage = ({
           </Heading>
           {description ? (
             <Text
-              as="p"
+              render={<p />}
               color="text.weak"
               fontSize="lg"
               lineHeight="relaxed"
@@ -530,7 +530,7 @@ export const DocsPage = ({
                 })}
               >
                 <Text
-                  as="p"
+                  render={<p />}
                   fontSize="sm"
                   fontWeight="semibold"
                   marginBottom="3"
