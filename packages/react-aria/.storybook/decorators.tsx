@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DARK_MODE_EVENT_NAME } from '@vueless/storybook-dark-mode';
+import { DARK_MODE_EVENT_NAME } from '@storybook-community/storybook-dark-mode';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { createTheme } from '@bend-ui/storybook';
 import type { ReactNode } from 'react';

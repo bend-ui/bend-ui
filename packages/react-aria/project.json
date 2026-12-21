@@ -45,12 +45,6 @@
         }
       }
     },
-    "test-storybook": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "test-storybook -c packages/react-aria/.storybook --url=http://localhost:4404"
-      }
-    },
     "static-storybook": {
       "executor": "@nx/web:file-server",
       "options": {

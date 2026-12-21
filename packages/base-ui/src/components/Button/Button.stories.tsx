@@ -13,13 +13,11 @@ const meta: Meta<typeof Button> = {
       options: button.variantMap.variant,
       description:
         'Hierarchy (primary/secondary/tertiary) or danger/inverse treatment',
-      defaultValue: 'secondary',
     },
     size: {
       control: 'select',
       options: button.variantMap.size,
       description: 'The button size',
-      defaultValue: 'md',
     },
   },
   args: {

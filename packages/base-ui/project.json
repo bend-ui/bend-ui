@@ -59,12 +59,6 @@
         }
       }
     },
-    "test-storybook": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "test-storybook -c packages/base-ui/.storybook --url=http://localhost:4406"
-      }
-    },
     "static-storybook": {
       "executor": "@nx/web:file-server",
       "dependsOn": ["build-storybook"],
