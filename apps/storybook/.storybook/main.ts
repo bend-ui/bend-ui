@@ -12,7 +12,7 @@ const config: StorybookConfig = {
   staticDirs: ['../public'],
 
   addons: [
-    getAbsolutePath('@vueless/storybook-dark-mode'),
+    getAbsolutePath('@storybook-community/storybook-dark-mode'),
     getAbsolutePath('@storybook/addon-themes'),
     getAbsolutePath('@storybook/addon-a11y'),
     getAbsolutePath('@storybook/addon-docs'),
@@ -43,6 +43,14 @@ const config: StorybookConfig = {
   },
 
   docs: {},
+
+  // Storybook 11 extracts props on the server by default, but that ignores
+  // `propFilter`, so every component lists Panda's style props (`base`,
+  // `@/2xl`, ...). Keep builder docgen until the server path can filter them.
+  // Builder docgen is deprecated and goes away in Storybook 12.
+  features: {
+    docgenServer: false,
+  },
 
   typescript: {
     reactDocgen: 'react-docgen-typescript',

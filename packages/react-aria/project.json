@@ -48,7 +48,8 @@
     "test-storybook": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "test-storybook -c packages/react-aria/.storybook --url=http://localhost:4404"
+        "command": "vitest run --config vitest.storybook.config.ts",
+        "cwd": "packages/react-aria"
       }
     },
     "static-storybook": {

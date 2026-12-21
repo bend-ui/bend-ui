@@ -39,7 +39,8 @@ const findH1Lines = (source: string): number[] => {
     }
 
     const isAtxH1 = /^ {0,3}#(\s|$)/.test(line);
-    const isHtmlH1 = /<h1[\s>]/i.test(line) || /as=["']h1["']/.test(line);
+    // `<h1>`, `<h1 />`, `<h1/>`, including `<Heading render={<h1 />}>`.
+    const isHtmlH1 = /<h1[\s/>]/i.test(line);
     const isSetextH1 =
       /^ {0,3}=+\s*$/.test(line) && i > start && lines[i - 1].trim() !== '';
 
@@ -53,7 +54,12 @@ describe('docs pages have a single h1', () => {
   it('flags level-1 headings in the MDX body', () => {
     expect(findH1Lines('---\ntitle: Button\n---\n\n# Button\n')).toEqual([5]);
     expect(findH1Lines('Intro\n<h1>Button</h1>\n')).toEqual([2]);
-    expect(findH1Lines('<Heading as="h1">Button</Heading>\n')).toEqual([1]);
+    expect(findH1Lines('<Heading render={<h1 />}>Button</Heading>\n')).toEqual([
+      1,
+    ]);
+    expect(findH1Lines('<Heading render={<h1/>}>Button</Heading>\n')).toEqual([
+      1,
+    ]);
     expect(findH1Lines('Button\n======\n')).toEqual([2]);
   });
 
@@ -68,7 +74,7 @@ describe('docs pages have a single h1', () => {
       '<h1>Example</h1>',
       '```',
       '~~~',
-      '<Heading as="h1">Example</Heading>',
+      '<Heading render={<h1 />}>Example</Heading>',
       '~~~',
     ].join('\n');
 

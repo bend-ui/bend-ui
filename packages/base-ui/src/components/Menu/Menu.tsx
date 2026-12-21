@@ -7,24 +7,35 @@ import {
 } from '../SurfaceContext/SurfaceContext';
 import { withStateClassName } from '../../internal/state-class-name';
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
-import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
+import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
 import { menu } from '@bend-ui/styled-system/recipes';
-import { Button } from '../Button';
+import type { ButtonProps } from '../Button';
+import { splitButtonTrigger } from '../../internal/button-trigger';
+import type { Assign } from '@bend-ui/styled-system/types';
 
 const { withRootProvider, withContext } = createSlotRecipeContext(menu);
 const MenuRoot = withRootProvider(MenuPrimitive.Root) as <Payload>(
   props: MenuPrimitive.Root.Props<Payload>,
 ) => React.ReactElement;
 
-export type MenuTriggerProps<Payload = unknown> =
-  MenuPrimitive.Trigger.Props<Payload>;
+export type MenuTriggerProps<Payload = unknown> = Assign<
+  ButtonProps,
+  MenuPrimitive.Trigger.Props<Payload>
+>;
+
+// styled() keeps style props working when a custom `render` replaces Button;
+// the state helper keeps Base UI className callbacks.
+const StyledMenuTrigger = withStateClassName(MenuPrimitive.Trigger, (Bridge) =>
+  styled(Bridge),
+);
 
 const MenuTrigger = React.forwardRef<HTMLButtonElement, MenuTriggerProps>(
   function MenuTrigger({ render, ...props }, ref) {
+    const [element, triggerProps] = splitButtonTrigger(render, props);
     return (
-      <MenuPrimitive.Trigger
-        render={render ?? <Button />}
-        {...props}
+      <StyledMenuTrigger
+        render={element}
+        {...(triggerProps as MenuPrimitive.Trigger.Props)}
         ref={ref}
       />
     );

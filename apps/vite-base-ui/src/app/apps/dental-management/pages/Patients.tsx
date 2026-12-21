@@ -159,7 +159,6 @@ export const Patients = () => {
         >
           <Stack gap="1">
             <Text
-              as="span"
               fontSize="xs"
               fontWeight="semibold"
               color="fg.muted"
@@ -169,7 +168,7 @@ export const Patients = () => {
               Patient workspace
             </Text>
             <Heading
-              as="h1"
+              render={<h1 />}
               fontSize={{ base: '3xl', md: '4xl' }}
               lineHeight="1.1"
               style={{ textWrap: 'balance' }}
@@ -177,7 +176,7 @@ export const Patients = () => {
               Patients
             </Heading>
             <Text
-              as="p"
+              render={<p />}
               color="fg.muted"
               maxW="58ch"
               style={{ textWrap: 'pretty' }}
@@ -232,9 +231,7 @@ const PatientQueue = (props: PatientQueueProps) => {
     <Surface>
       <Stack gap="4">
         <Stack direction="row" justify="space-between" align="center">
-          <Heading as="h2" fontSize="lg">
-            Patient Queue
-          </Heading>
+          <Heading fontSize="lg">Patient Queue</Heading>
           <IconButton icon={<SearchIcon />}>Search patients</IconButton>
         </Stack>
         <Box
@@ -276,10 +273,8 @@ const PatientQueue = (props: PatientQueueProps) => {
                   <Stack direction="row" align="center" gap="3">
                     <Avatar patient={patient} size="40px" />
                     <Stack gap="0">
-                      <Text as="span" fontWeight="medium">
-                        {patient.name}
-                      </Text>
-                      <Text as="span" fontSize="sm" color="fg.muted">
+                      <Text fontWeight="medium">{patient.name}</Text>
+                      <Text fontSize="sm" color="fg.muted">
                         Register: {formatDate(patient.lastVisit)}
                       </Text>
                     </Stack>
@@ -320,9 +315,7 @@ const PatientDashboard = (props: PatientDashboardProps) => {
             <Avatar patient={patient} size="56px" />
             <Stack gap="1">
               <Stack direction="row" align="center" gap="2">
-                <Heading as="h2" fontSize="2xl">
-                  {patient.name}
-                </Heading>
+                <Heading fontSize="2xl">{patient.name}</Heading>
                 <StatusBadge status={patient.status} />
               </Stack>
               <ContactLine icon={<CalendarDaysIcon />}>
@@ -382,7 +375,7 @@ const BasicInformation = (props: PatientDashboardProps) => {
         <InfoLine label="Phone Number" value={patient.phone} />
         <InfoLine label="Email" value={patient.email} />
         <Stack gap="2">
-          <Text as="span" color="fg.muted" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             Sources
           </Text>
           <Stack direction="row" gap="2">
@@ -427,7 +420,7 @@ const AppointmentSchedule = () => {
               ) : null}
             </Stack>
             <Stack gap="2" pb={index < scheduleItems.length - 1 ? '4' : '0'}>
-              <Text as="span" color="fg.muted" fontSize="sm">
+              <Text color="fg.muted" fontSize="sm">
                 {formatDate(item.date)}
               </Text>
               <Box
@@ -436,10 +429,10 @@ const AppointmentSchedule = () => {
                 bg="rgba(255,255,255,0.05)"
                 outline="1px solid rgba(255,255,255,0.08)"
               >
-                <Text as="div" fontWeight="medium">
+                <Text render={<div />} fontWeight="medium">
                   {item.title}
                 </Text>
-                <Text as="div" mt="1" color="fg.muted" fontSize="sm">
+                <Text render={<div />} mt="1" color="fg.muted" fontSize="sm">
                   {item.doctor}
                 </Text>
               </Box>
@@ -466,12 +459,10 @@ const AssuranceCard = () => {
     >
       <Stack justify="space-between" minH="148px">
         <Stack direction="row" justify="space-between">
-          <Text as="span" fontWeight="semibold">
-            Data of assurance
-          </Text>
+          <Text fontWeight="semibold">Data of assurance</Text>
           <Ellipsis size={18} />
         </Stack>
-        <Text as="div" fontSize="2xl" fontWeight="semibold">
+        <Text render={<div />} fontSize="2xl" fontWeight="semibold">
           234-234-232-32
         </Text>
         <Stack direction="row" justify="space-between">
@@ -497,10 +488,10 @@ const MembershipCard = () => {
           boxShadow="inset 0 0 0 10px rgba(59,130,246,0.25)"
         >
           <Stack gap="0" align="center">
-            <Text as="span" fontSize="2xl" fontWeight="semibold">
+            <Text fontSize="2xl" fontWeight="semibold">
               32
             </Text>
-            <Text as="span" fontSize="xs" color="fg.muted">
+            <Text fontSize="xs" color="fg.muted">
               Days
             </Text>
           </Stack>
@@ -579,10 +570,10 @@ const AgreementDocuments = () => {
                     <Icon size={20} />
                   </Box>
                   <Stack gap="0">
-                    <Text as="span" fontSize="sm" fontWeight="medium">
+                    <Text fontSize="sm" fontWeight="medium">
                       {document.name}
                     </Text>
-                    <Text as="span" color="fg.muted" fontSize="xs">
+                    <Text color="fg.muted" fontSize="xs">
                       {document.size}
                     </Text>
                   </Stack>
@@ -609,7 +600,6 @@ const ApprovalQueue = () => {
         >
           <Stack gap="1">
             <Text
-              as="span"
               fontSize="xs"
               fontWeight="semibold"
               color="fg.muted"
@@ -618,9 +608,7 @@ const ApprovalQueue = () => {
             >
               Intake approvals
             </Text>
-            <Heading as="h2" fontSize="2xl">
-              Approval New Patient
-            </Heading>
+            <Heading fontSize="2xl">Approval New Patient</Heading>
           </Stack>
           <Stack direction="row" gap="2" flexWrap="wrap">
             <Button icon={<CalendarDaysIcon />}>January 2024</Button>
@@ -697,7 +685,7 @@ const ApprovalCard = (props: ApprovalCardProps) => {
             >
               <FileTextIcon size={18} />
             </Box>
-            <Text as="span" fontSize="xl" fontWeight="semibold">
+            <Text fontSize="xl" fontWeight="semibold">
               {card.id}
             </Text>
           </Stack>
@@ -795,7 +783,7 @@ const Panel = (props: PanelProps) => (
     outline="1px solid rgba(255,255,255,0.08)"
   >
     <Stack gap="4">
-      <Heading as="h3" fontSize="lg">
+      <Heading render={<h3 />} fontSize="lg">
         {props.title}
       </Heading>
       {props.children}
@@ -827,10 +815,15 @@ const Metric = (props: MetricProps) => {
               : 'rgba(255,255,255,0.05)',
       }}
     >
-      <Text as="div" fontSize="2xl" fontWeight="semibold" lineHeight="1">
+      <Text
+        render={<div />}
+        fontSize="2xl"
+        fontWeight="semibold"
+        lineHeight="1"
+      >
         {value}
       </Text>
-      <Text as="div" mt="1" fontSize="xs" color="fg.muted">
+      <Text render={<div />} mt="1" fontSize="xs" color="fg.muted">
         {label}
       </Text>
     </Box>
@@ -851,15 +844,14 @@ const ApprovalMetric = (props: ApprovalMetricProps) => (
     outline="1px solid rgba(255,255,255,0.08)"
   >
     <Stack gap="2">
-      <Text as="span" color="fg.muted" fontSize="sm">
+      <Text color="fg.muted" fontSize="sm">
         {props.label}
       </Text>
-      <Text as="span" fontSize="2xl" fontWeight="semibold">
+      <Text fontSize="2xl" fontWeight="semibold">
         {props.value} Patient
       </Text>
       <Stack direction="row" gap="2" align="center">
         <Text
-          as="span"
           px="2"
           borderRadius="999px"
           bg="rgba(20,184,166,0.14)"
@@ -869,7 +861,7 @@ const ApprovalMetric = (props: ApprovalMetricProps) => (
         >
           {props.delta}
         </Text>
-        <Text as="span" color="fg.muted" fontSize="sm">
+        <Text color="fg.muted" fontSize="sm">
           In this month
         </Text>
       </Stack>
@@ -1046,7 +1038,7 @@ const ContactLine = (props: {
       >
         {props.icon}
       </Box>
-      <Text as="span" fontSize="sm" color="fg.muted">
+      <Text fontSize="sm" color="fg.muted">
         {props.children}
       </Text>
     </Stack>
@@ -1055,32 +1047,28 @@ const ContactLine = (props: {
 
 const InfoLine = (props: { label: string; value: string }) => (
   <Stack gap="1">
-    <Text as="span" color="fg.muted" fontSize="sm">
+    <Text color="fg.muted" fontSize="sm">
       {props.label}
     </Text>
-    <Text as="span">{props.value}</Text>
+    <Text>{props.value}</Text>
   </Stack>
 );
 
 const InfoMicro = (props: { label: string; value: string }) => (
   <Stack gap="1">
-    <Text as="span" color="rgba(255,255,255,0.72)" fontSize="sm">
+    <Text color="rgba(255,255,255,0.72)" fontSize="sm">
       {props.label}
     </Text>
-    <Text as="span" fontWeight="medium">
-      {props.value}
-    </Text>
+    <Text fontWeight="medium">{props.value}</Text>
   </Stack>
 );
 
 const ApprovalInfo = (props: { label: string; value: string }) => (
   <Stack gap="1">
-    <Text as="span" color="fg.muted" fontSize="sm">
+    <Text color="fg.muted" fontSize="sm">
       {props.label}
     </Text>
-    <Text as="span" fontWeight="medium">
-      {props.value}
-    </Text>
+    <Text fontWeight="medium">{props.value}</Text>
   </Stack>
 );
 

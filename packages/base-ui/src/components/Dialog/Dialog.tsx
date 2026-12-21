@@ -11,13 +11,14 @@ import {
   DialogVariantProps,
   backdrop,
 } from '@bend-ui/styled-system/recipes';
+import { splitButtonTrigger } from '../../internal/button-trigger';
 import { withStateClassName } from '../../internal/state-class-name';
 import {
   createSlotRecipeContext,
   styled,
   type HTMLStyledProps,
 } from '@bend-ui/styled-system/jsx';
-import { Button, type ButtonProps } from '../Button';
+import type { ButtonProps } from '../Button';
 import { Assign } from '@bend-ui/styled-system/types';
 
 export interface DialogRootProps
@@ -40,10 +41,11 @@ const StyledDialogTrigger = withStateClassName(
 
 const DialogTrigger = React.forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger({ render, ...props }, ref) {
+    const [element, triggerProps] = splitButtonTrigger(render, props);
     return (
       <StyledDialogTrigger
-        render={render ?? <Button />}
-        {...(props as DialogPrimitive.Trigger.Props)}
+        render={element}
+        {...(triggerProps as DialogPrimitive.Trigger.Props)}
         ref={ref}
       />
     );

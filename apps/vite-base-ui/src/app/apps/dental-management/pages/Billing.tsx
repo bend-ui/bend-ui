@@ -48,7 +48,6 @@ export const Billing = () => {
         >
           <Stack gap="1">
             <Text
-              as="span"
               fontSize="xs"
               fontWeight="semibold"
               color="fg.muted"
@@ -58,7 +57,7 @@ export const Billing = () => {
               Revenue desk
             </Text>
             <Heading
-              as="h1"
+              render={<h1 />}
               fontSize={{ base: '3xl', md: '4xl' }}
               lineHeight="1.1"
               style={{ textWrap: 'balance' }}
@@ -66,7 +65,7 @@ export const Billing = () => {
               Billing
             </Heading>
             <Text
-              as="p"
+              render={<p />}
               color="fg.muted"
               maxW="56ch"
               style={{ textWrap: 'pretty' }}
@@ -170,7 +169,7 @@ export const Billing = () => {
                         </ContactLine>
                       </Cell>
                       <Cell align="right">
-                        <Text as="span" fontWeight="medium">
+                        <Text fontWeight="medium">
                           {formatCurrency(invoice.amount)}
                         </Text>
                       </Cell>
@@ -262,9 +261,7 @@ const InvoicePanel = (props: InvoicePanelProps) => {
             <FileTextIcon size={34} />
           </Box>
           <Stack gap="1" align="center">
-            <Heading as="h2" fontSize="xl">
-              {invoice.id}
-            </Heading>
+            <Heading fontSize="xl">{invoice.id}</Heading>
             <StatusBadge status={invoice.status} />
           </Stack>
         </Stack>
@@ -280,7 +277,7 @@ const InvoicePanel = (props: InvoicePanelProps) => {
         <Box h="1px" bg="rgba(255,255,255,0.08)" />
 
         <Stack gap="2">
-          <Text as="span" color="fg.muted" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             Line items
           </Text>
           {invoice.items.map((item) => (
@@ -294,10 +291,8 @@ const InvoicePanel = (props: InvoicePanelProps) => {
               borderRadius="10px"
               bg="rgba(255,255,255,0.05)"
             >
-              <Text as="span" fontSize="sm">
-                {item.description}
-              </Text>
-              <Text as="span" fontSize="sm" fontWeight="medium">
+              <Text fontSize="sm">{item.description}</Text>
+              <Text fontSize="sm" fontWeight="medium">
                 {formatCurrency(item.cost)}
               </Text>
             </Stack>
@@ -326,10 +321,15 @@ const Metric = (props: MetricProps) => {
       boxShadow="0 1px 0 rgba(255,255,255,0.08) inset"
       style={{ background: getToneBackground(tone) }}
     >
-      <Text as="div" fontSize="2xl" fontWeight="semibold" lineHeight="1">
+      <Text
+        render={<div />}
+        fontSize="2xl"
+        fontWeight="semibold"
+        lineHeight="1"
+      >
         {value}
       </Text>
-      <Text as="div" mt="1" fontSize="xs" color="fg.muted">
+      <Text render={<div />} mt="1" fontSize="xs" color="fg.muted">
         {label}
       </Text>
     </Box>
@@ -359,10 +359,8 @@ const InvoiceIdentity = (props: InvoiceIdentityProps) => {
         <FileTextIcon size={18} />
       </Box>
       <Stack gap="0">
-        <Text as="span" fontWeight="medium">
-          {invoice.id}
-        </Text>
-        <Text as="span" fontSize="sm" color="fg.muted">
+        <Text fontWeight="medium">{invoice.id}</Text>
+        <Text fontSize="sm" color="fg.muted">
           {invoice.items.length} line item
         </Text>
       </Stack>
@@ -410,7 +408,7 @@ const ContactLine = (props: ContactLineProps) => {
       >
         {props.icon}
       </Box>
-      <Text as="span" fontSize="sm" color="fg.muted">
+      <Text fontSize="sm" color="fg.muted">
         {props.children}
       </Text>
     </Stack>
@@ -466,10 +464,10 @@ interface ProfileRowProps {
 const ProfileRow = (props: ProfileRowProps) => {
   return (
     <Stack direction="row" justify="space-between" gap="3">
-      <Text as="span" color="fg.muted" fontSize="sm">
+      <Text color="fg.muted" fontSize="sm">
         {props.label}
       </Text>
-      <Text as="span" fontSize="sm" textAlign="right">
+      <Text fontSize="sm" textAlign="right">
         {props.value}
       </Text>
     </Stack>

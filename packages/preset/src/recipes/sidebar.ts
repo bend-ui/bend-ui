@@ -1,9 +1,24 @@
-import { defineSlotRecipe } from '@pandacss/dev';
+import { defineSlotRecipe, type SystemStyleObject } from '@pandacss/dev';
 
-// Collapsed icon rail. Each rule sits on its own slot and looks up to the
+// Collapsed icon rail. Each rule sits on its own slot and is scoped to the
 // sidebar root, so it never reaches other components' parts that share a
-// slot name (a Button's `label`, a ScrollArea's `content`).
-const iconCollapsed = '[data-collapsible="icon"][data-state="collapsed"] &';
+// slot name (a Button's `label`, a ScrollArea's `content`). The scope stops at
+// any nested sidebar root, so a sidebar inside a collapsed one keeps its own
+// state: only the nearest root decides.
+const iconCollapsed =
+  '@scope ([data-sidebar-root][data-collapsible="icon"][data-state="collapsed"]) to ([data-sidebar-root])';
+// Browsers without `@scope` drop that block. They get the older descendant
+// rule instead, so a standalone collapsed rail still hides its text (a sidebar
+// nested in a collapsed one then follows the outer one, as before). Chrome
+// 118–147 has `@scope` but not `at-rule()`, so it applies both; accepted.
+// `at-rule()` is unknown to those browsers, so `not at-rule(...)` is true there.
+const withoutScope = '@supports not at-rule(@scope)';
+const iconCollapsedDescendant =
+  '[data-collapsible="icon"][data-state="collapsed"] &';
+const whenIconCollapsed = (styles: SystemStyleObject): SystemStyleObject => ({
+  [iconCollapsed]: styles,
+  [withoutScope]: { [iconCollapsedDescendant]: styles },
+});
 const collapsedAway = {
   opacity: '0',
   width: '0',
@@ -12,13 +27,14 @@ const collapsedAway = {
 };
 // Text (labels, group labels, badges) stays in the accessibility tree: a menu
 // button's label is often its only accessible name.
-const fadedWhenIconCollapsed = { [iconCollapsed]: collapsedAway };
+const fadedWhenIconCollapsed = whenIconCollapsed(collapsedAway);
 // Controls and regions that may hold controls (MenuAction, Footer) must also
 // leave the tab order.
-const hiddenWhenIconCollapsed = {
-  [iconCollapsed]: { ...collapsedAway, visibility: 'hidden' },
-};
-const paddedWhenIconCollapsed = { [iconCollapsed]: { paddingInline: '2' } };
+const hiddenWhenIconCollapsed = whenIconCollapsed({
+  ...collapsedAway,
+  visibility: 'hidden',
+});
+const paddedWhenIconCollapsed = whenIconCollapsed({ paddingInline: '2' });
 
 export const sidebarRecipe = defineSlotRecipe({
   className: 'Sidebar',

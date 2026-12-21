@@ -65,7 +65,6 @@ export const Page = (props: {
         >
           <Stack gap="1">
             <Text
-              as="span"
               fontSize="xs"
               fontWeight="semibold"
               color="fg.muted"
@@ -75,7 +74,7 @@ export const Page = (props: {
               {props.eyebrow}
             </Text>
             <Heading
-              as="h1"
+              render={<h1 />}
               fontSize={{ base: '3xl', md: '4xl' }}
               lineHeight="1.1"
               style={{ textWrap: 'balance' }}
@@ -83,7 +82,7 @@ export const Page = (props: {
               {props.title}
             </Heading>
             <Text
-              as="p"
+              render={<p />}
               color="fg.muted"
               maxW="68ch"
               style={{ textWrap: 'pretty' }}
@@ -124,11 +123,11 @@ export const Metric = (props: {
   return (
     <Surface>
       <Stack gap="2">
-        <Text as="span" color="fg.muted" fontSize="sm" fontWeight="medium">
+        <Text color="fg.muted" fontSize="sm" fontWeight="medium">
           {props.label}
         </Text>
         <Text
-          as="strong"
+          render={<strong />}
           color={tone.text}
           fontSize="3xl"
           lineHeight="1"
@@ -136,7 +135,7 @@ export const Metric = (props: {
         >
           {props.value}
         </Text>
-        <Text as="span" color="fg.muted" fontSize="sm">
+        <Text color="fg.muted" fontSize="sm">
           {props.detail}
         </Text>
       </Stack>
@@ -175,11 +174,11 @@ export const PanelHeader = (props: {
   return (
     <Stack direction="row" justify="space-between" align="start" gap="3">
       <Stack gap="1">
-        <Heading as="h2" fontSize="xl">
+        <Heading fontSize="xl">
           {props.title}
         </Heading>
         {props.description ? (
-          <Text as="p" color="fg.muted" fontSize="sm">
+          <Text render={<p />} color="fg.muted" fontSize="sm">
             {props.description}
           </Text>
         ) : null}
