@@ -30,12 +30,14 @@ describe('semantic token customization contract', () => {
       expect(palette[role].danger).toEqual(colors[role].danger);
       expect(palette.danger[role]).toEqual(colors.danger[role]);
     }
+    // Roles read the twelve-step scale; the Theme bridges steps to its ramp.
     expect(palette.fill.danger).toMatchObject({
-      DEFAULT: { value: '{colors.danger.500}' },
+      DEFAULT: { value: { base: '{colors.danger}' } },
     });
     expect(palette.stroke.danger).toMatchObject({
-      DEFAULT: { value: '{colors.danger.500}' },
+      DEFAULT: { value: { base: '{colors.danger.8}' } },
     });
+    expect(palette.danger['9']).toEqual({ value: '{colors.danger.500}' });
   });
 
   it('makes every tone-first leaf follow its canonical role-first override', () => {
@@ -55,9 +57,12 @@ describe('semantic token customization contract', () => {
         const check = (tree: TokenTree, path: string[]) => {
           for (const [key, token] of Object.entries(tree)) {
             const next = key === 'DEFAULT' ? path : [...path, key];
-            if ('value' in token)
-              expect(token.value).toBe(`{${next.join('.')}}`);
-            else check(token as TokenTree, next);
+            if ('value' in token) {
+              // Reference tokens are re-declared per colour mode.
+              const value = token.value as string | { base: string };
+              const ref = typeof value === 'string' ? value : value.base;
+              expect(ref).toBe(`{${next.join('.')}}`);
+            } else check(token as TokenTree, next);
           }
         };
         check(tokens[tone][role], [

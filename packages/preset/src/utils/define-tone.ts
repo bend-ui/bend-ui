@@ -19,144 +19,99 @@ export interface DefineToneTokens {
 export interface DefineToneOptions {
   scale: string;
   baseShade?: ColorRamp;
+  /** Text and icon colour on the solid (step 9) fill. Defaults to white. */
+  solidForeground?: string;
   overrides?: DeepPartial<DefineToneTokens>;
 }
 
-const generateDefaultTokens = (tone: string) =>
-  defineSemanticTokens.colors({
+/**
+ * Legacy fill/text/stroke/icon roles, mapped onto the tone's twelve-step scale
+ * (`{colors.<tone>.1}` to `{colors.<tone>.12}`). Each step has designed light
+ * and dark values, so these roles hold up in both colour modes without
+ * recipe-level `_dark` patches. Rest, hover and pressed move one way from the
+ * fill: solid → hover → active for solids, 3 → 4 → 5 for weak fills.
+ *
+ * New recipes should use the HeroUI-style roles (`accent`, `accent.soft`,
+ * `surface`, `foreground`, …); these remain until recipes migrate.
+ */
+const generateDefaultTokens = (tone: string, onSolid: string) => {
+  const step = (n: number) => ({ value: `{colors.${tone}.${n}}` });
+  // Coloured tones read their solid roles (contrast-adjusted, see
+  // color-roles.ts); neutral has no solid role and reads its steps.
+  const solid = (role?: 'hover' | 'active') =>
+    tone === 'neutral'
+      ? step(role === 'active' ? 11 : role === 'hover' ? 10 : 9)
+      : { value: `{colors.${tone}${role ? `.${role}` : ''}}` };
+  return defineSemanticTokens.colors({
     fill: {
-      DEFAULT: {
-        value: `{colors.${tone}.500}`,
-      },
-      strong: {
-        value: `{colors.${tone}.400}`,
-      },
+      DEFAULT: solid(),
+      strong: solid('hover'),
       weak: {
-        DEFAULT: {
-          value: `{colors.${tone}.300}`,
-        },
-        hover: {
-          value: `{colors.${tone}.400}`,
-        },
+        DEFAULT: step(3),
+        hover: step(4),
       },
-      weaker: {
-        value: `{colors.${tone}.200}`,
-      },
-      hover: {
-        value: `{colors.${tone}.300}`,
-      },
-      active: {
-        value: `{colors.${tone}.700}`,
-      },
-      focus: {
-        value: `{colors.${tone}.800}`,
-      },
-      disabled: {
-        value: `{colors.${tone}.400}`,
-      },
-      selected: {
-        value: `{colors.${tone}.500}`,
-      },
+      weaker: step(2),
+      hover: solid('hover'),
+      active: solid('active'),
+      focus: solid('hover'),
+      disabled: step(6),
+      selected: solid(),
       inverse: {
-        strong: {
-          value: `{colors.${tone}.50}`,
-        },
-        weak: {
-          value: `{colors.${tone}.100}`,
-        },
+        strong: step(1),
+        weak: step(2),
       },
     },
     text: {
-      DEFAULT: {
-        value: `{colors.${tone}.900}`,
-      },
-      strong: {
-        value: `{colors.${tone}.900}`,
-      },
-      weak: {
-        value: `{colors.${tone}.700}`,
-      },
-      weaker: {
-        value: `{colors.${tone}.600}`,
-      },
+      DEFAULT: step(12),
+      strong: step(12),
+      weak: step(11),
+      weaker: step(11),
       inverse: {
-        strong: {
-          value: `{colors.${tone}.50}`,
-        },
-        weak: {
-          value: `{colors.${tone}.100}`,
-        },
-        disabled: {
-          value: `{colors.${tone}.200}`,
-        },
+        strong: { value: onSolid },
+        weak: { value: onSolid },
+        disabled: step(6),
       },
-      disabled: {
-        value: `{colors.${tone}.400}`,
-      },
-      selected: {
-        value: `{colors.${tone}.500}`,
-      },
+      disabled: step(8),
+      selected: step(11),
     },
     stroke: {
-      DEFAULT: {
-        value: `{colors.${tone}.500}`,
-      },
-      strong: {
-        value: `{colors.${tone}.600}`,
-      },
-      weak: {
-        value: `{colors.${tone}.200}`,
-      },
-      disabled: {
-        value: `{colors.${tone}.400}`,
-      },
-      focus: {
-        value: `{colors.${tone}.800}`,
-      },
-      selected: {
-        value: `{colors.${tone}.500}`,
-      },
+      DEFAULT: step(8),
+      strong: step(9),
+      weak: step(6),
+      disabled: step(6),
+      focus: step(8),
+      selected: step(9),
       inverse: {
-        strong: {
-          value: `{colors.${tone}.900}`,
-        },
-        weak: {
-          value: `{colors.${tone}.800}`,
-        },
-        disabled: {
-          value: `{colors.${tone}.400}`,
-        },
+        strong: step(12),
+        weak: step(11),
+        disabled: step(8),
       },
     },
     icon: {
-      DEFAULT: {
-        value: `{colors.${tone}.950}`,
-      },
-      disabled: {
-        value: `{colors.${tone}.400}`,
-      },
+      DEFAULT: step(11),
+      disabled: step(8),
       inverse: {
-        strong: {
-          value: `{colors.${tone}.50}`,
-        },
-        weak: {
-          value: `{colors.${tone}.100}`,
-        },
-        disabled: {
-          value: `{colors.${tone}.200}`,
-        },
+        strong: { value: onSolid },
+        weak: { value: onSolid },
+        disabled: step(6),
       },
     },
   });
+};
 
 type ToneTokens = ReturnType<typeof generateDefaultTokens>;
 
 export function defineTone(name: string, options: DefineToneOptions) {
-  const { scale, baseShade = '500', overrides = {} } = options;
+  const {
+    scale,
+    baseShade = '500',
+    solidForeground = '{colors.white}',
+    overrides = {},
+  } = options;
 
   const toneRamp = createColorScale(scale, baseShade);
 
-  const defaultTokens = generateDefaultTokens(name);
+  const defaultTokens = generateDefaultTokens(name, solidForeground);
 
   const mergedTokens = merge(defaultTokens, overrides, {
     // Stop merging when we hit a 'value' property (leaf nodes)

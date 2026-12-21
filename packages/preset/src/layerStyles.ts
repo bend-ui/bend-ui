@@ -1,50 +1,70 @@
 import { defineLayerStyles } from '@pandacss/dev';
 
+/**
+ * One layer-style family for surfaces. Each level pairs a background with its
+ * foreground, border and shadow, so a container needs a single
+ * `layerStyle` to sit correctly in light and dark mode.
+ *
+ * Nesting follows the reference look: a tinted `surface.secondary` panel
+ * holds white `surface` cards (inset card on a tinted panel).
+ */
 export const layerStyles = defineLayerStyles({
-  container: {
-    description: 'Container styles',
-    value: {
-      backgroundColor: 'bg.weak',
-    },
-  },
   surface: {
     DEFAULT: {
+      description:
+        'Card or inset content: white in light mode, one step up in dark',
       value: {
-        backgroundColor: 'fill',
-        border: 'base',
-        _focus: {},
-        _focusVisible: {
-          boxShadow: 'inner',
-        },
+        backgroundColor: 'surface',
+        color: 'surface.foreground',
+        boxShadow: 'surface',
+      },
+    },
+    secondary: {
+      description: 'Tinted panel that holds inset surfaces',
+      value: {
+        backgroundColor: 'surface.secondary',
+        color: 'surface.secondary.foreground',
+      },
+    },
+    tertiary: {
+      description: 'Inset well inside a surface',
+      value: {
+        backgroundColor: 'surface.tertiary',
+        color: 'surface.tertiary.foreground',
       },
     },
     raised: {
+      description: 'Legacy name for surface',
       value: {
-        backgroundColor: 'fill.strong',
-        border: 'base',
+        backgroundColor: 'surface',
+        color: 'surface.foreground',
+        boxShadow: 'surface',
         borderRadius: 'md',
-        boxShadow: 'md',
-        _focus: {},
-        _focusVisible: {
-          boxShadow: 'inner',
-        },
       },
     },
     overlay: {
+      description: 'Popover, menu or dialog',
       value: {
-        backgroundColor: 'bg.overlay',
-        border: 'base',
+        backgroundColor: 'overlay',
+        color: 'overlay.foreground',
+        boxShadow: 'overlay',
         borderRadius: 'md',
-        boxShadow: 'md',
       },
     },
     sunken: {
+      description: 'Legacy name for surface.tertiary',
       value: {
-        backgroundColor: 'fill.weak',
-        border: 'base',
-        borderRadius: 'md',
-        boxShadow: 'md',
+        backgroundColor: 'surface.tertiary',
+        color: 'surface.tertiary.foreground',
       },
+    },
+  },
+  /** Quiet, tactile control: surface colour, hairline ring, soft drop. */
+  tactile: {
+    value: {
+      backgroundColor: 'surface',
+      color: 'surface.foreground',
+      boxShadow: 'tactile',
     },
   },
   focus: {
@@ -54,58 +74,32 @@ export const layerStyles = defineLayerStyles({
         outlineOffset: '2px',
         outlineWidth: '4px',
         outlineStyle: 'solid',
-        outlineColor: 'stroke.primary/32',
+        outlineColor: 'focus/32',
       },
     },
   },
-  // interaction: {
-  //   neutral: {
-  //     value: {
-  //       color: 'neutral.fg',
-  //       bgGradient: 'neutral',
-  //       borderColor: 'neutral.200',
-  //       borderWidth: '1px',
-  //       borderStyle: 'solid',
-  //       _hover: {
-  //         bgGradient: 'to-b',
-  //         gradientFrom: 'neutral.50',
-  //         gradientTo: 'white',
-  //       },
-  //     },
-  //   },
-  //   primary: {
-  //     value: {
-  //       color: 'primary.fg',
-  //       bgGradient: 'primary',
-  //       borderColor: 'primary.500',
-  //       borderWidth: '1px',
-  //       borderStyle: 'solid',
-  //       _hover: {
-  //         bgGradient: 'to-b',
-  //         gradientFrom: 'primary.600',
-  //         gradientTo: 'primary.500',
-  //       },
-  //     },
-  //   },
-  // },
+  // Legacy names, kept until recipes move to the `surface.*` family.
+  container: {
+    value: {
+      backgroundColor: 'surface.secondary',
+    },
+  },
   raised: {
     value: {
-      border: 'subtle',
-      backgroundColor: 'bg.raised',
-      boxShadow: 'raised',
+      backgroundColor: 'surface',
+      boxShadow: 'surface',
     },
   },
   overlay: {
     value: {
-      border: 'weak',
-      backgroundColor: 'bg.overlay',
+      backgroundColor: 'overlay',
       boxShadow: 'overlay',
     },
   },
   panel: {
     value: {
+      backgroundColor: 'surface',
       border: 'weak',
-      backgroundColor: 'bg.raised',
     },
   },
 });

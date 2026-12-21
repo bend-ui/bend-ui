@@ -33,6 +33,7 @@ const preview: Preview = {
   decorators: [
     withThemeByDataAttribute({
       themes: {
+        'Bend default': 'default',
         Stratus: 'stratus',
         Solstice: 'solstice',
         Volt: 'volt',
@@ -40,7 +41,7 @@ const preview: Preview = {
         Canopy: 'canopy',
         Aster: 'aster',
       },
-      defaultTheme: 'Stratus',
+      defaultTheme: 'Bend default',
       attributeName: 'data-panda-theme',
     }),
   ],

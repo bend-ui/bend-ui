@@ -8,6 +8,7 @@ import {
   createColorScale,
 } from '../utils/create-color-scale';
 import { createDuotoneNeutralScale } from '../utils/create-duotone-neutral-scale';
+import { rampScaleTokens } from '../utils/create-scale';
 
 interface ThemeTypography {
   heading: string;
@@ -401,10 +402,15 @@ const createPersonalityTheme = (
           personality.secondary,
           personality.secondaryShade,
         ),
-        neutral: createDuotoneNeutralScale(
-          personality.lightColor,
-          personality.darkColor,
-        ),
+        neutral: {
+          ...createDuotoneNeutralScale(
+            personality.lightColor,
+            personality.darkColor,
+          ),
+          ...rampScaleTokens('neutral'),
+        },
+        // Bridge the personality's ramps onto the twelve-step roles (BEN-143).
+        accent: rampScaleTokens('primary'),
         text: {
           primary: {
             inverse: {

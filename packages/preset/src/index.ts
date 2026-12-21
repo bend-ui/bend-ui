@@ -11,6 +11,8 @@ import { keyframes } from './keyframes';
 import { globalCss } from './globalCss';
 import { createTheme, personalityThemes } from './themes';
 import { conditions } from './conditions';
+import { colors } from './semanticTokens/colors';
+import { shadows } from './semanticTokens/shadows';
 
 const bendPreset = definePreset({
   name: 'bend-ui',
@@ -36,7 +38,9 @@ const bendPreset = definePreset({
   },
   globalCss,
   themes: {
-    default: createTheme(),
+    // The Bend default: redeclares the root colour roles and shadows so a
+    // nested `data-panda-theme="default"` resets a personality.
+    default: { semanticTokens: { colors, shadows } },
     proton: createTheme({
       primaryColor: 'indigo',
       neutralColor: 'slate',

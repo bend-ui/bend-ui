@@ -2,25 +2,19 @@ import { defineTone } from '../../utils/define-tone';
 
 export const neutral = defineTone('neutral', {
   scale: 'gray',
+  // Text on the neutral "solid" and on `bg.inverse` (step 12) flips with the
+  // colour mode: step 1 is near-white in light mode and near-black in dark.
+  solidForeground: '{colors.neutral.1}',
   overrides: {
     fill: {
-      DEFAULT: {
-        value: '{colors.neutral.200}',
-      },
-      hover: {
-        value: '{colors.neutral.300}',
-      },
-      active: {
-        value: '{colors.neutral.400}',
-      },
-      disabled: {
-        value: '{colors.neutral.400}',
-      },
+      // Quiet neutral controls: translucent, so they read on any surface.
+      DEFAULT: { value: '{colors.neutral.a3}' },
+      hover: { value: '{colors.neutral.a4}' },
+      active: { value: '{colors.neutral.a5}' },
+      disabled: { value: '{colors.neutral.a3}' },
     },
     stroke: {
-      DEFAULT: {
-        value: '{colors.neutral.300}',
-      },
+      DEFAULT: { value: '{colors.neutral.7}' },
     },
   },
 });

@@ -1,8 +1,8 @@
 import { type ThemeVariant } from '@pandacss/types';
 import { ColorRamp, createColorScale } from '../utils/create-color-scale';
 import { createNeutralScale } from '../utils/create-neutral-scale';
+import { rampScaleTokens } from '../utils/create-scale';
 import { colors } from '../semanticTokens/colors';
-import { danger } from '../semanticTokens/tones';
 import {
   createOklchRamp,
   type OklchRampOptions,
@@ -92,20 +92,25 @@ export const createTheme = (options: ThemeOptions = {}): ThemeVariant => {
         danger: {
           ...colors.danger,
           ...createColorScale(errorColor, defaultErrorColor),
+          ...rampScaleTokens('danger'),
         },
-        fill: { danger: danger.fill },
-        text: { danger: danger.text },
-        stroke: { danger: danger.stroke },
-        icon: { danger: danger.icon },
+        // Bridge this Theme's 50–950 ramps onto the twelve-step roles.
+        accent: rampScaleTokens('primary'),
+        fill: { danger: colors.fill.danger },
+        text: { danger: colors.text.danger },
+        stroke: { danger: colors.stroke.danger },
+        icon: { danger: colors.icon.danger },
         // Retain the legacy ramp while danger owns the status palette.
         error: {
           ...createColorScale('danger', defaultErrorColor),
           DEFAULT: { value: '{colors.danger}' },
         },
         info: createColorScale(infoColor, defaultInfoColor),
-        neutral:
-          generatedNeutral ??
-          createNeutralScale(neutralColor, defaultNeutralColor),
+        neutral: {
+          ...(generatedNeutral ??
+            createNeutralScale(neutralColor, defaultNeutralColor)),
+          ...rampScaleTokens('neutral'),
+        },
       },
     },
   };

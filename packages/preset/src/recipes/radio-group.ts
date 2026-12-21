@@ -31,7 +31,6 @@ export const radioGroupRecipe = defineSlotRecipe({
       _disabled: { opacity: 'state.disabled', cursor: 'disabled' },
       _invalid: {
         borderColor: 'stroke.danger.strong',
-        _dark: { borderColor: 'stroke.danger' },
       },
     },
     indicator: {
