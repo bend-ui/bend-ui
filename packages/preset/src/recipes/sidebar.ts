@@ -7,6 +7,17 @@ import { defineSlotRecipe } from '@pandacss/dev';
 // state: only the nearest root decides.
 const iconCollapsed =
   '@scope ([data-sidebar-root][data-collapsible="icon"][data-state="collapsed"]) to ([data-sidebar-root])';
+// Browsers without `@scope` drop that block. They get the older descendant
+// rule instead, so a standalone collapsed rail still hides its text (a sidebar
+// nested in a collapsed one then follows the outer one, as before).
+// `at-rule()` is unknown to those browsers, so `not at-rule(...)` is true there.
+const withoutScope = '@supports not at-rule(@scope)';
+const iconCollapsedDescendant =
+  '[data-collapsible="icon"][data-state="collapsed"] &';
+const whenIconCollapsed = (styles: Record<string, string>) => ({
+  [iconCollapsed]: styles,
+  [withoutScope]: { [iconCollapsedDescendant]: styles },
+});
 const collapsedAway = {
   opacity: '0',
   width: '0',
@@ -15,13 +26,14 @@ const collapsedAway = {
 };
 // Text (labels, group labels, badges) stays in the accessibility tree: a menu
 // button's label is often its only accessible name.
-const fadedWhenIconCollapsed = { [iconCollapsed]: collapsedAway };
+const fadedWhenIconCollapsed = whenIconCollapsed(collapsedAway);
 // Controls and regions that may hold controls (MenuAction, Footer) must also
 // leave the tab order.
-const hiddenWhenIconCollapsed = {
-  [iconCollapsed]: { ...collapsedAway, visibility: 'hidden' },
-};
-const paddedWhenIconCollapsed = { [iconCollapsed]: { paddingInline: '2' } };
+const hiddenWhenIconCollapsed = whenIconCollapsed({
+  ...collapsedAway,
+  visibility: 'hidden',
+});
+const paddedWhenIconCollapsed = whenIconCollapsed({ paddingInline: '2' });
 
 export const sidebarRecipe = defineSlotRecipe({
   className: 'Sidebar',
