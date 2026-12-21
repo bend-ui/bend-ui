@@ -55,6 +55,7 @@
     "@eslint/compat": "^2.0.0",
     "@eslint/eslintrc": "^3.3.3",
     "@eslint/js": "~9.39.2",
+    "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0",
     "@nx/devkit": "24.0.1",
     "@nx/esbuild": "24.0.1",
     "@nx/eslint": "24.0.1",
