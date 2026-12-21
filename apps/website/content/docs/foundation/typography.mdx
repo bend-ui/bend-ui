@@ -7,7 +7,7 @@ Use semantic HTML first. The Base UI adapter provides `Heading` and `Text` compo
 
 ## Headings
 
-Choose the HTML level with `as`:
+`Heading` renders an `h2` by default. Choose the HTML level with `render`:
 
 ```tsx
 import { Heading, Stack } from '@bend-ui/base-ui';
@@ -15,9 +15,9 @@ import { Heading, Stack } from '@bend-ui/base-ui';
 export function Headings() {
   return (
     <Stack gap="3">
-      <Heading as="h1">Account settings</Heading>
-      <Heading as="h2">Profile</Heading>
-      <Heading as="h3">Contact details</Heading>
+      <Heading render={<h1 />}>Account settings</Heading>
+      <Heading>Profile</Heading>
+      <Heading render={<h3 />}>Contact details</Heading>
     </Stack>
   );
 }
@@ -33,8 +33,8 @@ import { Stack, Text } from '@bend-ui/base-ui';
 export function Description() {
   return (
     <Stack gap="2">
-      <Text as="p">Changes are saved automatically.</Text>
-      <Text as="p" color="text.weak">
+      <Text render={<p />}>Changes are saved automatically.</Text>
+      <Text render={<p />} color="text.weak">
         Last saved a minute ago.
       </Text>
     </Stack>
@@ -42,7 +42,7 @@ export function Description() {
 }
 ```
 
-`Text` renders a `span` by default. Set `as="p"` for a paragraph or choose another element that matches the content's meaning.
+`Text` renders a `span` by default. Use `Paragraph` or `render={<p />}` for a paragraph, or pass another element to `render` that matches the content's meaning. A `Paragraph` rendered as another element loses its paragraph semantics.
 
 ## Style native text
 

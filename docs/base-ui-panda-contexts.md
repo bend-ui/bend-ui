@@ -66,6 +66,12 @@ item use it.
 - Use Base UI's `render` prop and `useRender` for element composition. Refs reach
   the rendered element, including a ref supplied on an element passed to
   `render`. Retain `nativeButton={false}` when composing Button onto an anchor.
+  No Bend component takes `as`; `Text`, `Heading` and `Paragraph` use `render`
+  too (`<Heading render={<h1 />}>`).
+- A trigger that renders a Bend `Button` by default (Dialog, AlertDialog,
+  Popover, Menu) builds its `render` with `splitButtonTrigger` from
+  `src/internal/button-trigger.tsx`, so Button-only props never reach the DOM
+  when a caller passes a custom `render`.
 - React context crosses portals. Select deliberately has separate control and
   dropdown recipes; the dropdown provider lives on Positioner. Dialog shares
   one root context with its portalled Positioner, Popup, Title and Description.

@@ -1,7 +1,10 @@
 import { Text, type TextProps } from '../Text';
 
-export type ParagraphProps = Omit<TextProps, 'as'>;
+export type ParagraphProps = TextProps;
 
-export const Paragraph = (props: ParagraphProps) => <Text as="p" {...props} />;
+/** Text that renders a `<p>`. Pass `render` to swap the element. */
+export const Paragraph = ({ render, ...props }: ParagraphProps) => (
+  <Text render={render ?? <p />} {...props} />
+);
 
 Paragraph.displayName = 'Paragraph';

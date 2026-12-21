@@ -1,9 +1,12 @@
 import { defineSlotRecipe } from '@pandacss/dev';
 
-// Collapsed icon rail. Each rule sits on its own slot and looks up to the
+// Collapsed icon rail. Each rule sits on its own slot and is scoped to the
 // sidebar root, so it never reaches other components' parts that share a
-// slot name (a Button's `label`, a ScrollArea's `content`).
-const iconCollapsed = '[data-collapsible="icon"][data-state="collapsed"] &';
+// slot name (a Button's `label`, a ScrollArea's `content`). The scope stops at
+// any nested sidebar root, so a sidebar inside a collapsed one keeps its own
+// state: only the nearest root decides.
+const iconCollapsed =
+  '@scope ([data-sidebar-root][data-collapsible="icon"][data-state="collapsed"]) to ([data-sidebar-root])';
 const collapsedAway = {
   opacity: '0',
   width: '0',

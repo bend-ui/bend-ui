@@ -57,7 +57,7 @@ export const Incidents = () => {
                     {incident.id}
                   </Text>
                   <Stack gap="1">
-                    <Heading as="h3" fontSize="md">
+                    <Heading render={<h3 />} fontSize="md">
                       {incident.title}
                     </Heading>
                     <Text color="fg.muted" fontSize="sm">

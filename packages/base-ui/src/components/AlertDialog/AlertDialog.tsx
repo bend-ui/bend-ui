@@ -2,7 +2,9 @@ import { alertDialog } from '@bend-ui/styled-system/recipes';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import * as React from 'react';
 import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
-import { Button } from '../Button';
+import type { ButtonProps } from '../Button';
+import type { Assign } from '@bend-ui/styled-system/types';
+import { splitButtonTrigger } from '../../internal/button-trigger';
 import { withStateClassName } from '../../internal/state-class-name';
 
 export interface AlertDialogRootProps extends AlertDialogPrimitive.Root.Props {
@@ -11,10 +13,12 @@ export interface AlertDialogRootProps extends AlertDialogPrimitive.Root.Props {
 const { withRootProvider, withContext } = createSlotRecipeContext(alertDialog);
 const AlertDialogRoot = withRootProvider(AlertDialogPrimitive.Root);
 
-export interface AlertDialogTriggerProps
-  extends AlertDialogPrimitive.Trigger.Props {
+export type AlertDialogTriggerProps = Assign<
+  ButtonProps,
+  AlertDialogPrimitive.Trigger.Props
+> & {
   children?: React.ReactNode;
-}
+};
 // styled() keeps style props working when a custom `render` replaces Button;
 // the state helper keeps Base UI className callbacks.
 const StyledAlertDialogTrigger = withStateClassName(
@@ -26,10 +30,11 @@ const AlertDialogTrigger = React.forwardRef<
   HTMLButtonElement,
   AlertDialogTriggerProps
 >(function AlertDialogTrigger({ render, ...props }, ref) {
+  const [element, triggerProps] = splitButtonTrigger(render, props);
   return (
     <StyledAlertDialogTrigger
-      render={render ?? <Button />}
-      {...props}
+      render={element}
+      {...(triggerProps as AlertDialogPrimitive.Trigger.Props)}
       ref={ref}
     />
   );
