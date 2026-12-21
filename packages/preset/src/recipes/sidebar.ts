@@ -9,7 +9,8 @@ const iconCollapsed =
   '@scope ([data-sidebar-root][data-collapsible="icon"][data-state="collapsed"]) to ([data-sidebar-root])';
 // Browsers without `@scope` drop that block. They get the older descendant
 // rule instead, so a standalone collapsed rail still hides its text (a sidebar
-// nested in a collapsed one then follows the outer one, as before).
+// nested in a collapsed one then follows the outer one, as before). Chrome
+// 118–147 has `@scope` but not `at-rule()`, so it applies both; accepted.
 // `at-rule()` is unknown to those browsers, so `not at-rule(...)` is true there.
 const withoutScope = '@supports not at-rule(@scope)';
 const iconCollapsedDescendant =
