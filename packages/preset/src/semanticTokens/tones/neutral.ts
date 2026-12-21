@@ -15,6 +15,10 @@ export const neutral = defineTone('neutral', {
     },
     stroke: {
       DEFAULT: { value: '{colors.neutral.7}' },
+      // Recipes use stroke.focus as the resting border of inputs, checkboxes
+      // and switches, so it follows the field border (3:1).
+      focus: { value: '{colors.field.border}' },
+      strong: { value: '{colors.field.border.hover}' },
     },
   },
 });

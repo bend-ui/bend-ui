@@ -42,6 +42,15 @@ const generateDefaultTokens = (tone: string, onSolid: string) => {
     tone === 'neutral'
       ? step(role === 'active' ? 11 : role === 'hover' ? 10 : 9)
       : { value: `{colors.${tone}${role ? `.${role}` : ''}}` };
+  // Control boundaries: the solid in light mode, a lighter step in dark mode,
+  // where the darkened solid would sink into dark surfaces.
+  const boundary = (darkStep: number) => ({
+    value: {
+      base: solid().value,
+      _light: solid().value,
+      _dark: `{colors.${tone}.${darkStep}}`,
+    },
+  });
   return defineSemanticTokens.colors({
     fill: {
       DEFAULT: solid(),
@@ -62,7 +71,12 @@ const generateDefaultTokens = (tone: string, onSolid: string) => {
       },
     },
     text: {
-      DEFAULT: step(12),
+      // Coloured text keeps its hue (the contrast-adjusted step 11 the soft
+      // tint uses); neutral text is step 12.
+      DEFAULT:
+        tone === 'neutral'
+          ? step(12)
+          : { value: `{colors.${tone}.soft.foreground}` },
       strong: step(12),
       weak: step(11),
       weaker: step(11),
@@ -75,12 +89,14 @@ const generateDefaultTokens = (tone: string, onSolid: string) => {
       selected: step(11),
     },
     stroke: {
-      DEFAULT: step(8),
-      strong: step(9),
+      // Coloured strokes mark checked and focused controls: use the
+      // contrast-adjusted solid so they reach 3:1.
+      DEFAULT: tone === 'neutral' ? step(8) : boundary(9),
+      strong: tone === 'neutral' ? step(9) : boundary(10),
       weak: step(6),
       disabled: step(6),
-      focus: step(8),
-      selected: step(9),
+      focus: tone === 'neutral' ? step(8) : boundary(9),
+      selected: tone === 'neutral' ? solid() : boundary(9),
       inverse: {
         strong: step(12),
         weak: step(11),

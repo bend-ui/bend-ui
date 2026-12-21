@@ -9,6 +9,7 @@ import {
 } from '../utils/create-color-scale';
 import { createDuotoneNeutralScale } from '../utils/create-duotone-neutral-scale';
 import { rampScaleTokens } from '../utils/create-scale';
+import { bridgedAccentTokens } from '../semanticTokens/color-roles';
 
 interface ThemeTypography {
   heading: string;
@@ -409,8 +410,8 @@ const createPersonalityTheme = (
           ),
           ...rampScaleTokens('neutral'),
         },
-        // Bridge the personality's ramps onto the twelve-step roles (BEN-143).
-        accent: rampScaleTokens('primary'),
+        // Bridge this Theme's 50–950 ramps onto the twelve-step roles (BEN-143).
+        ...bridgedAccentTokens(),
         text: {
           primary: {
             inverse: {

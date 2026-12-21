@@ -10,7 +10,9 @@ import {
 /**
  * Computed WCAG 2 contrast for the default theme (BEN-83). Every text role must
  * reach 4.5:1 on every surface it can sit on, and boundaries the user needs to
- * find a control (field border, focus ring) must reach 3:1. Run in both modes.
+ * find a control (field border, focus ring, checked border) must reach 3:1.
+ * Run in both modes. Fields are expected inside cards or on the canvas; on the
+ * tinted panel use a card.
  */
 
 type Mode = 'light' | 'dark';
@@ -71,11 +73,23 @@ const cases: Array<{ fg: string; bg: string; min: number; on?: string }> = [
       min: 4.5,
     })),
   ),
+  ...surfaces.map((bg) => ({ fg: 'link', bg, min: 4.5 })),
+  ...surfaces.map((bg) => ({ fg: 'focus', bg, min: 3 })),
   ...['background', 'surface'].flatMap((bg) =>
-    ['link', 'text.danger', 'text.primary', 'text.success', 'text.info'].map(
+    ['text.danger', 'text.primary', 'text.success', 'text.info'].map(
       (fg) => ({ fg, bg, min: 4.5 }),
     ),
   ),
+  // Legacy roles recipes use as control boundaries: input, checkbox and switch
+  // borders (stroke.focus), checked and focused borders (stroke.primary).
+  ...['background', 'surface'].flatMap((bg) =>
+    ['field.border', 'stroke.focus', 'stroke.primary', 'stroke.danger.strong'].map(
+      (fg) => ({ fg, bg, min: 3 }),
+    ),
+  ),
+  { fg: 'text.weak', bg: 'bg.alternate', min: 4.5 },
+  { fg: 'text.primary.inverse.strong', bg: 'fill.primary', min: 4.5 },
+  { fg: 'text.primary.inverse.strong', bg: 'fill.primary.hover', min: 4.5 },
   ...solidTones.flatMap((tone) =>
     ['', '.hover', '.active'].map((state) => ({
       fg: `${tone}.foreground`,
@@ -101,10 +115,6 @@ const cases: Array<{ fg: string; bg: string; min: number; on?: string }> = [
   { fg: 'background.inverse.foreground', bg: 'background.inverse', min: 4.5 },
   { fg: 'field.foreground', bg: 'field.background', on: 'surface', min: 4.5 },
   { fg: 'field.placeholder', bg: 'field.background', on: 'surface', min: 4.5 },
-  { fg: 'field.border', bg: 'surface', min: 3 },
-  { fg: 'field.border', bg: 'background', min: 3 },
-  { fg: 'focus', bg: 'background', min: 3 },
-  { fg: 'focus', bg: 'surface', min: 3 },
 ];
 
 describe.each<Mode>(['light', 'dark'])(

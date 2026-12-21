@@ -4,8 +4,8 @@ import { css, cx } from '@bend-ui/styled-system/css';
 
 /**
  * Foundations: the colour roles and surface levels of the Bend default theme,
- * in light and dark side by side. Each pane sets its own colour mode and the
- * `default` Theme, so it renders the same whatever the toolbar says.
+ * in light and dark side by side. The sheet sets the `default` Theme and each
+ * pane its own colour mode, so it renders the same whatever the toolbar says.
  */
 const meta: Meta = {
   title: 'Foundations/Colour and surfaces',
@@ -187,17 +187,19 @@ const swatchColors = {
 };
 
 const Pane = ({ mode, children }: { mode: 'light' | 'dark'; children: ReactNode }) => (
-  <div
-    data-color-mode={mode}
-    data-panda-theme="default"
-    className={cx(mode, pane)}
-  >
+  <div data-color-mode={mode} className={cx(mode, pane)}>
     {children}
   </div>
 );
 
 const Sheet = ({ children }: { children: (mode: 'light' | 'dark') => ReactNode }) => (
-  <div className={css({ display: 'grid', gridTemplateColumns: { base: '1fr', lg: '1fr 1fr' } })}>
+  // The Theme sits on an ancestor of the colour-mode regions: Panda matches
+  // `[theme] :where(mode)`, so a mode set on the Theme element itself would
+  // lose to the page's mode.
+  <div
+    data-panda-theme="default"
+    className={css({ display: 'grid', gridTemplateColumns: { base: '1fr', lg: '1fr 1fr' } })}
+  >
     <Pane mode="light">{children('light')}</Pane>
     <Pane mode="dark">{children('dark')}</Pane>
   </div>

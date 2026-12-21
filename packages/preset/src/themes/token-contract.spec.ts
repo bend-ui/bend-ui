@@ -35,7 +35,7 @@ describe('semantic token customization contract', () => {
       DEFAULT: { value: { base: '{colors.danger}' } },
     });
     expect(palette.stroke.danger).toMatchObject({
-      DEFAULT: { value: { base: '{colors.danger.8}' } },
+      DEFAULT: { value: { base: '{colors.danger}', _dark: '{colors.danger.9}' } },
     });
     expect(palette.danger['9']).toEqual({ value: '{colors.danger.500}' });
   });

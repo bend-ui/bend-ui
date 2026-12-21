@@ -2,6 +2,7 @@ import { type ThemeVariant } from '@pandacss/types';
 import { ColorRamp, createColorScale } from '../utils/create-color-scale';
 import { createNeutralScale } from '../utils/create-neutral-scale';
 import { rampScaleTokens } from '../utils/create-scale';
+import { bridgedAccentTokens } from '../semanticTokens/color-roles';
 import { colors } from '../semanticTokens/colors';
 import {
   createOklchRamp,
@@ -94,8 +95,8 @@ export const createTheme = (options: ThemeOptions = {}): ThemeVariant => {
           ...createColorScale(errorColor, defaultErrorColor),
           ...rampScaleTokens('danger'),
         },
-        // Bridge this Theme's 50–950 ramps onto the twelve-step roles.
-        accent: rampScaleTokens('primary'),
+        // Bridge this Theme's 50–950 ramps onto the twelve-step roles (BEN-143).
+        ...bridgedAccentTokens(),
         fill: { danger: colors.fill.danger },
         text: { danger: colors.text.danger },
         stroke: { danger: colors.stroke.danger },

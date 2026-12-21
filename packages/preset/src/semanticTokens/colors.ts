@@ -89,6 +89,12 @@ const roleTokens = defineSemanticTokens.colors({
     hover: { value: '{colors.accent.hover}' },
     active: { value: '{colors.accent.active}' },
     foreground: { value: '{colors.accent.foreground}' },
+    soft: {
+      DEFAULT: { value: '{colors.accent.soft}' },
+      hover: { value: '{colors.accent.soft.hover}' },
+      active: { value: '{colors.accent.soft.active}' },
+      foreground: { value: '{colors.accent.soft.foreground}' },
+    },
   },
   danger: { ...aliasTone('danger', danger), ...colorRoles.danger },
   warning: { ...aliasTone('warning', warning), ...colorRoles.warning },

@@ -30,7 +30,7 @@ Surfaces nest as in the reference designs: a tinted `surface.secondary` panel ho
 
 ## Colour mode
 
-Reference tokens are re-declared under the dark condition, so a `data-color-mode="dark"` region nested inside a light page resolves its roles correctly.
+Reference tokens are re-declared under both colour-mode conditions, so a `data-color-mode` region nested inside the opposite mode resolves its roles correctly. Put `data-panda-theme` on an ancestor of such a region, not on the same element: Panda scopes themed modes as `[theme] :where(mode)`.
 
 ## Migration
 

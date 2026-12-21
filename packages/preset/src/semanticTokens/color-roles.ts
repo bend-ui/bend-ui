@@ -1,6 +1,11 @@
 import type { SemanticToken } from '@pandacss/types';
 import { defaultScales } from '../tokens/scales';
-import { type ColorScale, scaleSteps } from '../utils/create-scale';
+import {
+  type ColorScale,
+  rampScaleTokens,
+  scaleSteps,
+} from '../utils/create-scale';
+import { scopeToColorMode } from '../utils/scope-to-color-mode';
 import {
   composite,
   darkenForContrast,
@@ -51,7 +56,8 @@ const v = (value: SemanticToken['value']): SemanticToken => ({ value });
 const ref = (path: string) => `{colors.${path}}`;
 const step = (tone: string, n: number | string) => ref(`${tone}.${n}`);
 /** A value that differs by colour mode. */
-const mode = (light: string, dark: string) => v({ base: light, _dark: dark });
+const mode = (light: string, dark: string) =>
+  v({ base: light, _light: light, _dark: dark });
 
 /** Mode-aware tokens `1`–`12` and alpha tokens `a1`–`a12` for one scale. */
 export const createScaleTokens = (scale: ColorScale): Tokens => {
@@ -237,7 +243,18 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
 
     /** Secondary text. Meets 4.5:1 on every surface. */
     muted: v(step('neutral', 11)),
-    link: v(step('accent', 11)),
+    /** Links: 4.5:1 on every surface, including the tinted panel. */
+    link:
+      contrast === 'AA'
+        ? mode(
+            darkenForContrast(
+              scales.accent.light[10],
+              defaultScales.neutral.light[3],
+              4.6,
+            ),
+            scales.accent.dark[10],
+          )
+        : v(step('accent', 11)),
 
     border: {
       DEFAULT: v(step('neutral', 'a5')),
@@ -247,7 +264,8 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
       tertiary: v(step('neutral', 'a4')),
     },
     separator: v(step('neutral', 'a4')),
-    focus: v(step('accent', 9)),
+    /** Focus ring: 3:1 on every surface (adjusted solid light, step 9 dark). */
+    focus: mode('{colors.accent}', step('accent', 9)),
     backdrop: mode('oklch(0 0 0 / 0.4)', 'oklch(0 0 0 / 0.6)'),
 
     field: {
@@ -264,10 +282,30 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
           contrast === 'AA'
             ? mode(step('neutral', 10), step('neutral', 11))
             : v(step('neutral', 9)),
-        focus: v(step('accent', 9)),
+        /** Focus ring: 3:1 on every surface (adjusted solid light, step 9 dark). */
+    focus: mode('{colors.accent}', step('accent', 9)),
       },
     },
   };
 };
 
 export const colorRoles = createColorTokens();
+
+/**
+ * Colour roles for Themes that still define 50–950 ramps (personalities,
+ * `createTheme`): bridge the ramp onto the accent steps and point the solid,
+ * soft-text, link and focus roles at those steps so the Theme's brand colour
+ * reaches every role. Contrast for these Themes is re-validated in BEN-143.
+ */
+export const bridgedAccentTokens = (ramp = 'primary') =>
+  scopeToColorMode({
+    accent: {
+      ...rampScaleTokens(ramp),
+      DEFAULT: v(step('accent', 9)),
+      hover: v(step('accent', 10)),
+      active: v(step('accent', 11)),
+      soft: { foreground: v(step('accent', 11)) },
+    },
+    link: v(step('accent', 11)),
+    focus: v(step('accent', 9)),
+  });
