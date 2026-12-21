@@ -5,6 +5,7 @@ import {
   useSurfaceScope,
   type SurfaceLevel,
 } from '../SurfaceContext/SurfaceContext';
+import { withStateClassName } from '../../internal/state-class-name';
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { menu } from '@bend-ui/styled-system/recipes';
@@ -38,61 +39,17 @@ const MenuBackdrop = MenuPrimitive.Backdrop;
 export type MenuPopupProps = MenuPrimitive.Popup.Props & {
   surfaceLevel?: SurfaceLevel;
 };
-const MenuPopupBridge = React.forwardRef<
-  HTMLDivElement,
-  MenuPrimitive.Popup.Props & {
-    surfaceClassName?: MenuPrimitive.Popup.Props['className'];
-    surfaceStyle?: MenuPrimitive.Popup.Props['style'];
-  }
->(function MenuPopupBridge(
-  { surfaceClassName, surfaceStyle, className, ...props },
-  ref,
-) {
-  return (
-    <MenuPrimitive.Popup
-      {...props}
-      ref={ref}
-      className={
-        typeof surfaceClassName === 'function'
-          ? (state) =>
-              [
-                typeof className === 'function' ? className(state) : className,
-                surfaceClassName(state),
-              ]
-                .filter(Boolean)
-                .join(' ')
-          : className
-      }
-      style={surfaceStyle ?? props.style}
-    />
-  );
-});
-const StyledMenuPopup = withContext(MenuPopupBridge, 'root');
+const StyledMenuPopup = withStateClassName(MenuPrimitive.Popup, (Bridge) =>
+  withContext(Bridge, 'root'),
+);
 const MenuPopup = React.forwardRef<HTMLDivElement, MenuPopupProps>(
   function MenuPopup({ surfaceLevel, ...props }, ref) {
     const scope = useSurfaceScope(surfaceLevel);
-    const merged = {
-      ...props,
-      ...contextualSurfaceProps<MenuPrimitive.Popup.State>(scope, props),
-    };
     return (
       <SurfaceScopeProvider scope={scope}>
         <StyledMenuPopup
-          {...merged}
-          className={
-            typeof merged.className === 'function'
-              ? undefined
-              : merged.className
-          }
-          style={typeof merged.style === 'function' ? undefined : merged.style}
-          surfaceClassName={
-            typeof merged.className === 'function'
-              ? merged.className
-              : undefined
-          }
-          surfaceStyle={
-            typeof merged.style === 'function' ? merged.style : undefined
-          }
+          {...props}
+          {...contextualSurfaceProps<MenuPrimitive.Popup.State>(scope, props)}
           ref={ref}
         />
       </SurfaceScopeProvider>

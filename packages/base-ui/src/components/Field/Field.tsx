@@ -1,50 +1,35 @@
 import * as React from 'react';
 import { Field as FieldPrimitive } from '@base-ui/react/field';
-import { withParts } from '@bend-ui/core';
 import { formField } from '@bend-ui/styled-system/recipes';
 import { Input, type InputProps } from '../Input';
-import { HTMLBendUIProps } from '@bend-ui/core';
-import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
+import {
+  createSlotRecipeContext,
+  type HTMLStyledProps,
+} from '@bend-ui/styled-system/jsx';
 
 export type FieldRootProps = FieldPrimitive.Root.Props;
 const { withProvider, withContext } = createSlotRecipeContext(formField);
 
-const FieldRoot = withProvider(FieldPrimitive.Root, 'root', {
-  defaultProps: { 'data-part': 'root' },
-});
+const FieldRoot = withProvider(FieldPrimitive.Root, 'root');
 
 export type FieldLabelProps = FieldPrimitive.Label.Props;
-const FieldLabel = withContext(FieldPrimitive.Label, 'label', {
-  defaultProps: { 'data-part': 'label' },
-});
+const FieldLabel = withContext(FieldPrimitive.Label, 'label');
 
 export type FieldControlProps = InputProps;
 const FieldControl = (props: FieldControlProps) => <Input {...props} />;
 
 export type FieldErrorProps = FieldPrimitive.Error.Props;
-const FieldError = withContext(FieldPrimitive.Error, 'error', {
-  defaultProps: { 'data-part': 'error' },
-});
+const FieldError = withContext(FieldPrimitive.Error, 'error');
 
 export type FieldDescriptionProps = FieldPrimitive.Description.Props;
-const FieldDescription = withContext(
-  FieldPrimitive.Description,
-  'description',
-  {
-    defaultProps: { 'data-part': 'description' },
-  },
-);
+const FieldDescription = withContext(FieldPrimitive.Description, 'description');
 
-export type FieldHelperProps = HTMLBendUIProps<'div'>;
-const FieldHelper = withContext(styled('div'), 'helper', {
-  defaultProps: { 'data-part': 'helper' },
-});
+export type FieldHelperProps = HTMLStyledProps<'div'>;
+const FieldHelper = withContext('div', 'helper');
 
 export type FieldValidityProps = FieldPrimitive.Validity.Props;
-const FieldValidity = withParts<FieldValidityProps>(
-  FieldPrimitive.Validity,
-  'validity',
-);
+// Behavior part: renders no element of its own, so it is exported unwrapped.
+const FieldValidity = FieldPrimitive.Validity;
 
 const Component = (props: FieldRootProps) => <FieldRoot {...props} />;
 

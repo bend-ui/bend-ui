@@ -15,4 +15,4 @@ import { Checkbox } from '@bend-ui/base-ui';
 
 The convenience component starts unchecked unless `checked` or `defaultChecked` says otherwise. `indeterminate` displays a mixed indicator; the checked value still controls submission. Space toggles the native control; disabled and readOnly prevent changes.
 
-Sizes `sm`, `md` and `lg` scale the labeled row and indicator. The wrapping label is the hit target. For composition, use `Checkbox.Label`, `Root` and `Indicator`, and supply a visible label or accessible name. The convenience indicator is decorative and does not replace checked/mixed semantics.
+Sizes `sm`, `md` and `lg` scale the labeled row and indicator. The wrapping label is the hit target. For composition, use `Checkbox.Label`, `Root` and `Indicator`, and supply a visible label or accessible name. `Checkbox.Label` styles the row, so give it the same `size` as `Checkbox.Root`. The convenience indicator is decorative and does not replace checked/mixed semantics.

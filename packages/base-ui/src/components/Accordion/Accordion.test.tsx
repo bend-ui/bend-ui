@@ -16,7 +16,7 @@ describe('Accordion', () => {
     );
 
     const trigger = screen.getByRole('button', { name: 'Details' });
-    const item = trigger.closest('[data-part="item"]');
+    const item = trigger.closest('[data-slot="item"]');
     expect(item?.getAttribute('data-open')).toBeNull();
 
     fireEvent.click(trigger);

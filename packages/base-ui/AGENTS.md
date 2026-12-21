@@ -7,7 +7,7 @@ Bend UI package adapter over **Base UI** (`@base-ui/react`). This is the v0 focu
 
 ## Where to look
 
-- **How to build components here** (structure, `createSlotRecipeContext` / `withRecipe` patterns,
+- **How to build components here** (structure, ADR-0004 authoring on Panda's generated contexts,
   adding a component, missing-component checks): the `component-libraries` skill.
 - **What's implemented and how complete it is** (product intent, progress, quality
   coverage, verified-against-upstream marker): `docs/component-catalog.md`.

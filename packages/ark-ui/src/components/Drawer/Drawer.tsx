@@ -1,13 +1,13 @@
 import { Dialog as ArkDialog, Portal as ArkPortal } from '@ark-ui/react';
 import { backdrop, drawer } from '@bend-ui/styled-system/recipes';
 import { DismissButton } from '../Button';
-import { withRecipe } from '@bend-ui/core';
+import { withRecipe } from '../../utils/legacy-factory';
 import type {
   BackdropVariantProps,
   DrawerVariantProps,
 } from '@bend-ui/styled-system/recipes';
 import { Button } from '..';
-import { HTMLBendUIProps, bend } from '@bend-ui/core';
+import { HTMLBendUIProps, bend } from '../../utils/legacy-factory';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 
 const { withProvider, withContext } = createSlotRecipeContext(drawer);

@@ -16,22 +16,14 @@ export {
 export {
   createButton,
   createCompoundComponent,
-  createRecipeContext,
-  withParts,
-  withRecipe,
-  bend,
   type ButtonComponent,
   type ButtonOwnProps,
   type ButtonProps,
-  type ComponentWithRecipe,
   type CompoundComponent,
   type CompoundSlotDefinition,
   type CompoundSlotProps,
   type CreateButtonOptions,
   type CreateCompoundComponentOptions,
-  type HTMLBendUIProps,
-  type JsxStyleProps,
-  type PolymorphicProps,
 } from './compound';
 
 export type { SlotRecipeComponent } from './compound/recipe-component';

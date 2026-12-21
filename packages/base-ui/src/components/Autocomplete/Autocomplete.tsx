@@ -1,9 +1,7 @@
-import type { SlotRecipeComponent } from '@bend-ui/core';
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { ChevronsUpDownIcon } from 'lucide-react';
-import { withParts } from '@bend-ui/core';
 import { selectDropdown, select } from '@bend-ui/styled-system/recipes';
-import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
+import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { Input as StyledInput } from '../Input';
 import { itemKey, itemLabel } from '../../internal/itemLabel';
 
@@ -18,70 +16,61 @@ const AutocompleteRoot = withSelectRootProvider(
   AutocompletePrimitive.Root,
 ) as unknown as typeof AutocompletePrimitive.Root;
 
-const AutocompleteControl: SlotRecipeComponent<'div'> = withSelectContext(
-  styled('div'),
-  'control',
+const AutocompleteControl = withSelectContext('div', 'control');
+
+const AutocompleteInput = AutocompletePrimitive.Input;
+
+const AutocompleteTrigger = withSelectContext(
+  AutocompletePrimitive.Trigger,
+  'trigger',
 );
 
-const AutocompleteInput = withParts<AutocompletePrimitive.Input.Props>(
-  AutocompletePrimitive.Input,
-  'input',
+const AutocompleteIcon = withSelectContext(
+  AutocompletePrimitive.Icon,
+  'indicator',
 );
 
-const AutocompleteTrigger: SlotRecipeComponent<
-  typeof AutocompletePrimitive.Trigger
-> = withSelectContext(AutocompletePrimitive.Trigger, 'trigger');
-
-const AutocompleteIcon: SlotRecipeComponent<typeof AutocompletePrimitive.Icon> =
-  withSelectContext(AutocompletePrimitive.Icon, 'indicator');
-
-const AutocompleteBackdrop = withParts<AutocompletePrimitive.Backdrop.Props>(
-  AutocompletePrimitive.Backdrop,
-  'backdrop',
-);
+const AutocompleteBackdrop = AutocompletePrimitive.Backdrop;
 
 const AutocompletePortal = AutocompletePrimitive.Portal;
 
-const AutocompletePositioner: SlotRecipeComponent<
-  typeof AutocompletePrimitive.Positioner,
-  (typeof selectDropdown)['__type']
-> = withDropdownProvider(AutocompletePrimitive.Positioner, 'positioner');
+const AutocompletePositioner = withDropdownProvider(
+  AutocompletePrimitive.Positioner,
+  'positioner',
+);
 
-const AutocompletePopup: SlotRecipeComponent<
-  typeof AutocompletePrimitive.Popup
-> = withDropdownContext(AutocompletePrimitive.Popup, 'content', {
-  defaultProps: {
-    style: {
-      width: 'var(--anchor-width)',
+const AutocompletePopup = withDropdownContext(
+  AutocompletePrimitive.Popup,
+  'content',
+  {
+    defaultProps: {
+      style: {
+        width: 'var(--anchor-width)',
+      },
     },
   },
-});
-
-const AutocompleteArrow = withParts<AutocompletePrimitive.Arrow.Props>(
-  AutocompletePrimitive.Arrow,
-  'arrow',
 );
 
-const AutocompleteList = withParts<AutocompletePrimitive.List.Props>(
-  AutocompletePrimitive.List,
-  'list',
+const AutocompleteArrow = AutocompletePrimitive.Arrow;
+
+const AutocompleteList = AutocompletePrimitive.List;
+
+const AutocompleteItem = withDropdownContext(
+  AutocompletePrimitive.Item,
+  'item',
 );
 
-const AutocompleteItem: SlotRecipeComponent<typeof AutocompletePrimitive.Item> =
-  withDropdownContext(AutocompletePrimitive.Item, 'item');
-
-const AutocompleteGroup: SlotRecipeComponent<
-  typeof AutocompletePrimitive.Group
-> = withDropdownContext(AutocompletePrimitive.Group, 'itemGroup');
-
-const AutocompleteGroupLabel: SlotRecipeComponent<
-  typeof AutocompletePrimitive.GroupLabel
-> = withDropdownContext(AutocompletePrimitive.GroupLabel, 'itemGroupLabel');
-
-const AutocompleteSeparator = withParts<AutocompletePrimitive.Separator.Props>(
-  AutocompletePrimitive.Separator,
-  'separator',
+const AutocompleteGroup = withDropdownContext(
+  AutocompletePrimitive.Group,
+  'itemGroup',
 );
+
+const AutocompleteGroupLabel = withDropdownContext(
+  AutocompletePrimitive.GroupLabel,
+  'itemGroupLabel',
+);
+
+const AutocompleteSeparator = AutocompletePrimitive.Separator;
 
 export type AutocompleteProps<Value = string> = Omit<
   AutocompletePrimitive.Root.Props<Value>,

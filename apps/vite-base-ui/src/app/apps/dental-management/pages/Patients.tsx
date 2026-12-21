@@ -1,5 +1,6 @@
 import {
   Box,
+  styled,
   Button,
   Heading,
   IconButton,
@@ -187,9 +188,20 @@ export const Patients = () => {
           </Stack>
 
           <Stack direction="row" gap="3" flexWrap="wrap">
-            <Metric label="Total patients" value={data.patients.length.toString()} />
-            <Metric label="Active" value={activePatients.toString()} tone="success" />
-            <Metric label="Approvals" value={approvalCards.length.toString()} tone="warning" />
+            <Metric
+              label="Total patients"
+              value={data.patients.length.toString()}
+            />
+            <Metric
+              label="Active"
+              value={activePatients.toString()}
+              tone="success"
+            />
+            <Metric
+              label="Approvals"
+              value={approvalCards.length.toString()}
+              tone="warning"
+            />
           </Stack>
         </Stack>
 
@@ -247,7 +259,11 @@ const PatientQueue = (props: PatientQueueProps) => {
                 key={patient.id}
                 p="3"
                 borderRadius="14px"
-                bg={isSelected ? 'rgba(59,130,246,0.12)' : 'rgba(255,255,255,0.04)'}
+                bg={
+                  isSelected
+                    ? 'rgba(59,130,246,0.12)'
+                    : 'rgba(255,255,255,0.04)'
+                }
                 outline={
                   isSelected
                     ? '1px solid rgba(96,165,250,0.7)'
@@ -270,7 +286,9 @@ const PatientQueue = (props: PatientQueueProps) => {
                   </Stack>
                   <Stack direction="row" align="center" gap="2">
                     <IconButton icon={<Ellipsis />}>More</IconButton>
-                    <IconButton icon={<ChevronRightIcon />}>Open profile</IconButton>
+                    <IconButton icon={<ChevronRightIcon />}>
+                      Open profile
+                    </IconButton>
                   </Stack>
                 </Stack>
               </Box>
@@ -500,42 +518,37 @@ const DentalHistory = () => {
   return (
     <Panel title="Dental History">
       <Box overflowX="auto">
-        <Box
-          asChild
+        <styled.table
           width="100%"
           minW="640px"
           borderCollapse="collapse"
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
-          <table>
-            <thead>
-              <Box asChild color="fg.muted">
-                <tr>
-                  <HeaderCell>ID</HeaderCell>
-                  <HeaderCell>Treatment</HeaderCell>
-                  <HeaderCell>Date</HeaderCell>
-                  <HeaderCell>Result</HeaderCell>
-                  <HeaderCell>Payment</HeaderCell>
-                </tr>
-              </Box>
-            </thead>
-            <tbody>
-              {dentalHistory.map((item) => (
-                <tr key={item.id}>
-                  <Cell>{item.id}</Cell>
-                  <Cell>{item.treatment}</Cell>
-                  <Cell>{formatDate(item.date)}</Cell>
-                  <Cell>
-                    <ResultBadge>{item.result}</ResultBadge>
-                  </Cell>
-                  <Cell>
-                    <PaymentBadge status={item.payment} />
-                  </Cell>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
+          <thead>
+            <styled.tr color="fg.muted">
+              <HeaderCell>ID</HeaderCell>
+              <HeaderCell>Treatment</HeaderCell>
+              <HeaderCell>Date</HeaderCell>
+              <HeaderCell>Result</HeaderCell>
+              <HeaderCell>Payment</HeaderCell>
+            </styled.tr>
+          </thead>
+          <tbody>
+            {dentalHistory.map((item) => (
+              <tr key={item.id}>
+                <Cell>{item.id}</Cell>
+                <Cell>{item.treatment}</Cell>
+                <Cell>{formatDate(item.date)}</Cell>
+                <Cell>
+                  <ResultBadge>{item.result}</ResultBadge>
+                </Cell>
+                <Cell>
+                  <PaymentBadge status={item.payment} />
+                </Cell>
+              </tr>
+            ))}
+          </tbody>
+        </styled.table>
       </Box>
     </Panel>
   );
@@ -555,7 +568,12 @@ const AgreementDocuments = () => {
               bg="rgba(255,255,255,0.05)"
               outline="1px solid rgba(255,255,255,0.08)"
             >
-              <Stack direction="row" justify="space-between" align="center" gap="3">
+              <Stack
+                direction="row"
+                justify="space-between"
+                align="center"
+                gap="3"
+              >
                 <Stack direction="row" align="center" gap="3">
                   <Box color="fg.muted" lineHeight="0">
                     <Icon size={20} />
@@ -620,7 +638,11 @@ const ApprovalQueue = () => {
           <ApprovalMetric label="All apply queue" value="1432" delta="+4" />
           <ApprovalMetric label="New patient regular" value="432" delta="+16" />
           <ApprovalMetric label="New patient member" value="500" delta="+2" />
-          <ApprovalMetric label="New patient assurance" value="500" delta="+5" />
+          <ApprovalMetric
+            label="New patient assurance"
+            value="500"
+            delta="+5"
+          />
         </Box>
 
         <Stack direction="row" gap="2" flexWrap="wrap">
@@ -881,13 +903,12 @@ const Avatar = (props: AvatarProps) => {
       style={{ width: size, height: size }}
     >
       {patient.avatarUrl ? (
-        <Box
-          asChild
+        <styled.img
           display="block"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        >
-          <img src={patient.avatarUrl} alt="" />
-        </Box>
+          src={patient.avatarUrl}
+          alt=""
+        />
       ) : (
         initials
       )}
@@ -902,8 +923,7 @@ interface StatusBadgeProps {
 const StatusBadge = (props: StatusBadgeProps) => {
   const isActive = props.status === 'Active';
   return (
-    <Box
-      asChild
+    <styled.span
       fontSize="xs"
       fontWeight="medium"
       style={{
@@ -918,8 +938,8 @@ const StatusBadge = (props: StatusBadgeProps) => {
         color: isActive ? '#86efac' : 'rgba(226,232,240,0.72)',
       }}
     >
-      <span>{isActive ? 'Member' : props.status}</span>
-    </Box>
+      {isActive ? 'Member' : props.status}
+    </styled.span>
   );
 };
 
@@ -932,8 +952,7 @@ const TypeBadge = (props: { type: string }) => {
         : ['rgba(14,165,233,0.14)', '#7dd3fc'];
 
   return (
-    <Box
-      asChild
+    <styled.span
       fontSize="xs"
       fontWeight="medium"
       style={{
@@ -946,16 +965,15 @@ const TypeBadge = (props: { type: string }) => {
         color: tone[1],
       }}
     >
-      <span>{props.type}</span>
-    </Box>
+      {props.type}
+    </styled.span>
   );
 };
 
 const PaymentBadge = (props: { status: string }) => {
   const isPaid = props.status === 'Paid';
   return (
-    <Box
-      asChild
+    <styled.span
       fontSize="xs"
       fontWeight="medium"
       style={{
@@ -968,14 +986,13 @@ const PaymentBadge = (props: { status: string }) => {
         color: isPaid ? '#86efac' : '#fcd34d',
       }}
     >
-      <span>{props.status}</span>
-    </Box>
+      {props.status}
+    </styled.span>
   );
 };
 
 const ResultBadge = (props: { children: React.ReactNode }) => (
-  <Box
-    asChild
+  <styled.span
     fontSize="xs"
     fontWeight="medium"
     style={{
@@ -988,13 +1005,15 @@ const ResultBadge = (props: { children: React.ReactNode }) => (
       color: '#5eead4',
     }}
   >
-    <span>{props.children}</span>
-  </Box>
+    {props.children}
+  </styled.span>
 );
 
-const FilterButton = (props: { active?: boolean; children: React.ReactNode }) => (
-  <Box
-    asChild
+const FilterButton = (props: {
+  active?: boolean;
+  children: React.ReactNode;
+}) => (
+  <styled.button
     color={props.active ? 'fg.default' : 'fg.muted'}
     fontSize="sm"
     fontWeight="medium"
@@ -1007,12 +1026,16 @@ const FilterButton = (props: { active?: boolean; children: React.ReactNode }) =>
       borderRadius: 9,
       background: props.active ? 'rgba(255,255,255,0.1)' : 'transparent',
     }}
+    type="button"
   >
-    <button type="button">{props.children}</button>
-  </Box>
+    {props.children}
+  </styled.button>
 );
 
-const ContactLine = (props: { icon: React.ReactNode; children: React.ReactNode }) => {
+const ContactLine = (props: {
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) => {
   return (
     <Stack direction="row" align="center" gap="2">
       <Box
@@ -1068,8 +1091,7 @@ interface HeaderCellProps {
 
 const HeaderCell = (props: HeaderCellProps) => {
   return (
-    <Box
-      asChild
+    <styled.th
       px="4"
       py="3"
       textAlign={props.align ?? 'left'}
@@ -1079,8 +1101,8 @@ const HeaderCell = (props: HeaderCellProps) => {
       letterSpacing="0"
       borderBottom="1px solid rgba(255,255,255,0.08)"
     >
-      <th>{props.children}</th>
-    </Box>
+      {props.children}
+    </styled.th>
   );
 };
 
@@ -1091,16 +1113,15 @@ interface CellProps {
 
 const Cell = (props: CellProps) => {
   return (
-    <Box
-      asChild
+    <styled.td
       px="4"
       py="3"
       textAlign={props.align ?? 'left'}
       borderBottom="1px solid rgba(255,255,255,0.06)"
       verticalAlign="middle"
     >
-      <td>{props.children}</td>
-    </Box>
+      {props.children}
+    </styled.td>
   );
 };
 

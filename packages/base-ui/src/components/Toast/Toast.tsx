@@ -1,7 +1,6 @@
 'use client';
 import React from 'react';
 import { Toast as ToastPrimitive } from '@base-ui/react/toast';
-import { withParts } from '@bend-ui/core';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { toast } from '@bend-ui/styled-system/recipes';
 
@@ -16,10 +15,8 @@ const ToastTitle = withContext(ToastPrimitive.Title, 'title');
 
 const ToastDescription = withContext(ToastPrimitive.Description, 'description');
 
-const ToastAction = withParts<ToastPrimitive.Action.Props>(
-  ToastPrimitive.Action,
-  'action',
-);
+// Unstyled part: the toast recipe has no action slot.
+const ToastAction = ToastPrimitive.Action;
 
 const ToastClose = withContext(ToastPrimitive.Close, 'closeTrigger');
 

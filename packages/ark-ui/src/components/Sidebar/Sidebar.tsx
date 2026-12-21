@@ -1,5 +1,5 @@
 import type { SlotRecipeComponent } from '@bend-ui/core';
-import { bend } from '@bend-ui/core';
+import { bend } from '../../utils/legacy-factory';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { sidebar } from '@bend-ui/styled-system/recipes';
 import type { ComponentProps } from 'react';

@@ -1,5 +1,8 @@
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
-import { checkbox, CheckboxVariantProps } from '@bend-ui/styled-system/recipes';
+import {
+  checkbox,
+  type CheckboxVariantProps,
+} from '@bend-ui/styled-system/recipes';
 import { CheckIcon, MinusIcon } from 'lucide-react';
 import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 
@@ -7,32 +10,33 @@ export type CheckboxRootProps = CheckboxPrimitive.Root.Props;
 
 const { withProvider, withContext } = createSlotRecipeContext(checkbox);
 
+// Composition entry point: the control provides the recipe on its own, so it
+// can be used without a wrapping label.
 const CheckboxRoot = withProvider(CheckboxPrimitive.Root, 'control');
 
 export type CheckboxIndicatorProps = CheckboxPrimitive.Indicator.Props;
 
-const CheckboxIndicator = withContext(
-  CheckboxPrimitive.Indicator,
-  'indicator',
-) as unknown as typeof CheckboxPrimitive.Indicator;
+const CheckboxIndicator = withContext(CheckboxPrimitive.Indicator, 'indicator');
 
-const CheckboxLabel = (props: React.LabelHTMLAttributes<HTMLLabelElement>) => {
-  return <label {...props} data-part="root" />;
-};
+// The wrapping label is the hit target and owns the row layout (`root` slot).
+const CheckboxLabel = withProvider('label', 'root');
+
+// Parts used by the convenience component, under the label's provider.
+const CheckboxControl = withContext(CheckboxPrimitive.Root, 'control');
+const CheckboxText = withContext('span', 'label');
 
 export type CheckboxProps = CheckboxRootProps & CheckboxVariantProps;
 
 const Component = (props: CheckboxProps) => {
-  const { children, size = 'md', ...rest } = props;
-  const classes = checkbox({ size });
+  const { children, size, ...rest } = props;
   return (
-    <CheckboxLabel className={classes.root}>
-      <CheckboxRoot size={size} {...rest}>
+    <CheckboxLabel size={size}>
+      <CheckboxControl {...rest}>
         <CheckboxIndicator aria-hidden="true">
           {rest.indeterminate ? <MinusIcon /> : <CheckIcon />}
         </CheckboxIndicator>
-      </CheckboxRoot>
-      <span className={classes.label}>{children}</span>
+      </CheckboxControl>
+      <CheckboxText>{children}</CheckboxText>
     </CheckboxLabel>
   );
 };

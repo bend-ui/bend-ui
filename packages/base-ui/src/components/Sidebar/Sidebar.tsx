@@ -2,8 +2,11 @@
 
 import * as React from 'react';
 import { PanelLeftIcon } from 'lucide-react';
-import { HTMLBendUIProps, bend } from '@bend-ui/core';
-import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
+import { useRender } from '@base-ui/react/use-render';
+import {
+  createSlotRecipeContext,
+  type HTMLStyledProps,
+} from '@bend-ui/styled-system/jsx';
 import { sidebar } from '@bend-ui/styled-system/recipes';
 import { ScrollArea } from '../ScrollArea';
 
@@ -80,13 +83,13 @@ const useIsMobile = () => {
   return isMobile;
 };
 
-type SidebarProviderElementProps = HTMLBendUIProps<'div'> & {
+type SidebarProviderElementProps = HTMLStyledProps<'div'> & {
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
 
-const SidebarProviderElement = withProvider(bend.div, 'provider');
+const SidebarProviderElement = withProvider('div', 'provider');
 
 const SidebarProvider = (props: SidebarProviderElementProps) => {
   const {
@@ -244,15 +247,15 @@ const SidebarProvider = (props: SidebarProviderElementProps) => {
   );
 };
 
-export interface SidebarRootProps extends HTMLBendUIProps<'aside'> {
+export interface SidebarRootProps extends HTMLStyledProps<'aside'> {
   children?: React.ReactNode;
   side?: 'left' | 'right';
   variant?: 'sidebar' | 'floating' | 'inset';
   collapsible?: 'offcanvas' | 'icon' | 'none';
 }
 
-const SidebarRootElement = withContext(bend.aside, 'root');
-const SidebarOverlay = withContext(bend.div, 'overlay');
+const SidebarRootElement = withContext('aside', 'root');
+const SidebarOverlay = withContext('div', 'overlay');
 
 const SidebarRoot = (props: SidebarRootProps) => {
   const {
@@ -263,7 +266,7 @@ const SidebarRoot = (props: SidebarRootProps) => {
     id,
     ...rest
   } = props;
-  const { open, openMobile, setOpenMobile, sidebarId, setRootId } =
+  const { isMobile, open, openMobile, setOpenMobile, sidebarId, setRootId } =
     useSidebar();
 
   // Share a caller-supplied id so the trigger's aria-controls points at it.
@@ -285,7 +288,9 @@ const SidebarRoot = (props: SidebarRootProps) => {
         data-side={side}
         data-variant={variant}
         data-collapsible={collapsible}
-        data-state={open ? 'expanded' : 'collapsed'}
+        // The mobile drawer is always full width; the desktop rail state must
+        // not collapse it.
+        data-state={isMobile || open ? 'expanded' : 'collapsed'}
         data-mobile-open={openMobile ? 'true' : 'false'}
         {...rest}
       >
@@ -295,11 +300,11 @@ const SidebarRoot = (props: SidebarRootProps) => {
   );
 };
 
-export interface SidebarInsetProps extends HTMLBendUIProps<'main'> {
+export interface SidebarInsetProps extends HTMLStyledProps<'main'> {
   children?: React.ReactNode;
 }
 
-const SidebarInsetElement = withContext(bend.main, 'inset');
+const SidebarInsetElement = withContext('main', 'inset');
 
 const SidebarInset = (props: SidebarInsetProps) => {
   const { isMobile, openMobile } = useSidebar();
@@ -308,11 +313,11 @@ const SidebarInset = (props: SidebarInsetProps) => {
   return <SidebarInsetElement inert={isMobile && openMobile} {...props} />;
 };
 
-export interface SidebarTriggerProps extends HTMLBendUIProps<'button'> {
+export interface SidebarTriggerProps extends HTMLStyledProps<'button'> {
   children?: React.ReactNode;
 }
 
-const SidebarTriggerElement = withContext(bend.button, 'trigger');
+const SidebarTriggerElement = withContext('button', 'trigger');
 
 const SidebarTrigger = (props: SidebarTriggerProps) => {
   const { children, type = 'button', onClick, ...rest } = props;
@@ -335,29 +340,40 @@ const SidebarTrigger = (props: SidebarTriggerProps) => {
   );
 };
 
-const SidebarHeader = withContext(bend.div, 'header');
+const SidebarHeader = withContext('div', 'header');
 const SidebarContent = withContext(ScrollArea, 'content');
-const SidebarFooter = withContext(bend.div, 'footer');
-const SidebarLabel = withContext(bend.span, 'label');
-const SidebarGroup = withContext(bend.div, 'group');
-const SidebarGroupLabel = withContext(bend.div, 'groupLabel');
-const SidebarGroupAction = withContext(bend.button, 'groupAction');
-const SidebarGroupContent = withContext(bend.div, 'groupContent');
-const SidebarMenu = withContext(bend.ul, 'menu');
-const SidebarMenuItem = withContext(bend.li, 'menuItem');
-const SidebarMenuAction = withContext(bend.button, 'menuAction');
-const SidebarMenuBadge = withContext(bend.div, 'menuBadge');
-const SidebarMenuSub = withContext(bend.ul, 'menuSub');
-const SidebarMenuSubItem = withContext(bend.li, 'menuSubItem');
-const SidebarMenuSubButton = withContext(bend.a, 'menuSubButton');
-const SidebarRailElement = withContext(bend.button, 'rail');
+const SidebarFooter = withContext('div', 'footer');
+const SidebarLabel = withContext('span', 'label');
+const SidebarGroup = withContext('div', 'group');
+const SidebarGroupLabel = withContext('div', 'groupLabel');
+const SidebarGroupAction = withContext('button', 'groupAction');
+const SidebarGroupContent = withContext('div', 'groupContent');
+const SidebarMenu = withContext('ul', 'menu');
+const SidebarMenuItem = withContext('li', 'menuItem');
+const SidebarMenuAction = withContext('button', 'menuAction');
+const SidebarMenuBadge = withContext('div', 'menuBadge');
+const SidebarMenuSub = withContext('ul', 'menuSub');
+const SidebarMenuSubItem = withContext('li', 'menuSubItem');
+const SidebarMenuSubButton = withContext('a', 'menuSubButton');
+const SidebarRailElement = withContext('button', 'rail');
 
-export interface SidebarMenuButtonProps extends HTMLBendUIProps<'button'> {
+export interface SidebarMenuButtonProps extends HTMLStyledProps<'button'> {
   isActive?: boolean;
   tooltip?: string;
+  /** Swap the rendered element, e.g. `render={<NavLink to="/" />}` (Base UI `useRender`). */
+  render?: useRender.RenderProp;
 }
 
-const SidebarMenuButtonElement = withContext(bend.button, 'menuButton');
+// `render` is the only element-swap API (ADR-0004), so the button goes through
+// Base UI's useRender before Panda adds the slot class.
+function MenuButtonElement({
+  render,
+  ...props
+}: useRender.ComponentProps<'button'>) {
+  return useRender({ defaultTagName: 'button', render, props });
+}
+
+const SidebarMenuButtonElement = withContext(MenuButtonElement, 'menuButton');
 
 const SidebarMenuButton = (props: SidebarMenuButtonProps) => {
   const { isActive, tooltip, title, ...rest } = props;
@@ -371,7 +387,7 @@ const SidebarMenuButton = (props: SidebarMenuButtonProps) => {
   );
 };
 
-export interface SidebarRailProps extends HTMLBendUIProps<'button'> {
+export interface SidebarRailProps extends HTMLStyledProps<'button'> {
   children?: React.ReactNode;
 }
 

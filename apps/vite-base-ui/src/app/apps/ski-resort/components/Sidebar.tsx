@@ -48,11 +48,14 @@ export const Sidebar = () => {
               <SidebarPrimitive.Menu>
                 {navItems.map((item) => (
                   <SidebarPrimitive.MenuItem key={item.to}>
-                    <SidebarPrimitive.MenuButton asChild tooltip={item.label}>
-                      <NavLink to={item.to}>
-                        {item.icon}
-                        <SidebarPrimitive.Label>{item.label}</SidebarPrimitive.Label>
-                      </NavLink>
+                    <SidebarPrimitive.MenuButton
+                      render={<NavLink to={item.to} />}
+                      tooltip={item.label}
+                    >
+                      {item.icon}
+                      <SidebarPrimitive.Label>
+                        {item.label}
+                      </SidebarPrimitive.Label>
                     </SidebarPrimitive.MenuButton>
                   </SidebarPrimitive.MenuItem>
                 ))}

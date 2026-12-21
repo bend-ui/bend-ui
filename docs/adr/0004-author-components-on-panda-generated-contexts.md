@@ -39,13 +39,15 @@ export const Root = withRootProvider(Primitive.Root); // provider, no DOM
 export const Portal = Primitive.Portal; // behavior part, unwrapped
 export const Backdrop = styled(Primitive.Backdrop, backdrop); // recipe part
 export const Positioner = withContext('div', 'positioner');
-export const Popup = withStateClassName(withContext(Primitive.Popup, 'content'));
+export const Popup = withStateClassName(Primitive.Popup, (Bridge) =>
+  withContext(Bridge, 'content'),
+);
 export const Title = withContext(Primitive.Title, 'title');
 export const Description = withContext(Primitive.Description, 'description');
 export const Close = withContext(Primitive.Close, 'closeTrigger');
 ```
 
-`withStateClassName` and its path are placeholders until the helper is written. The real Dialog also keeps its Button-styled Trigger and its surface scope.
+`withStateClassName` lives in `packages/base-ui/src/internal/state-class-name.tsx`. It takes the primitive and a function that wraps it with a Panda context, because the state callback has to bypass Panda's `cx()` on the way in and be resolved inside the primitive. The real Dialog also keeps its Button-styled Trigger and its surface scope.
 
 ## Considered options
 

@@ -28,11 +28,9 @@ export const Sidebar = () => {
         <nav aria-label="Dental management">
           {navItems.map((item) => (
             <SidebarPrimitive.Item key={item.to}>
-              <SidebarPrimitive.Link asChild>
-                <NavLink to={item.to}>
-                  {item.icon}
-                  <SidebarPrimitive.Label>{item.label}</SidebarPrimitive.Label>
-                </NavLink>
+              <SidebarPrimitive.Link render={<NavLink to={item.to} />}>
+                {item.icon}
+                <SidebarPrimitive.Label>{item.label}</SidebarPrimitive.Label>
               </SidebarPrimitive.Link>
             </SidebarPrimitive.Item>
           ))}

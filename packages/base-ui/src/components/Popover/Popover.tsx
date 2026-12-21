@@ -5,6 +5,7 @@ import {
   useSurfaceScope,
   type SurfaceLevel,
 } from '../SurfaceContext/SurfaceContext';
+import { withStateClassName } from '../../internal/state-class-name';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import { popover } from '@bend-ui/styled-system/recipes';
 import {
@@ -46,63 +47,21 @@ export type PopoverPopupProps = Assign<
   surfaceLevel?: SurfaceLevel;
 };
 
-// Keep state callbacks outside Panda's string-based class merging.
-const PopoverPopupBridge = React.forwardRef<
-  HTMLDivElement,
-  PopoverPopupProps & {
-    surfaceClassName?: PopoverPrimitive.Popup.Props['className'];
-    surfaceStyle?: PopoverPrimitive.Popup.Props['style'];
-  }
->(function PopoverPopupBridge(
-  { surfaceClassName, surfaceStyle, className, ...props },
-  ref,
-) {
-  return (
-    <PopoverPrimitive.Popup
-      {...props}
-      ref={ref}
-      className={
-        typeof surfaceClassName === 'function'
-          ? (state) =>
-              [
-                typeof className === 'function' ? className(state) : className,
-                surfaceClassName(state),
-              ]
-                .filter(Boolean)
-                .join(' ')
-          : className
-      }
-      style={surfaceStyle ?? props.style}
-    />
-  );
-});
-const StyledPopoverPopup = withContext(PopoverPopupBridge, 'content');
-
+const StyledPopoverPopup = withStateClassName(
+  PopoverPrimitive.Popup,
+  (Bridge) => withContext(Bridge, 'content'),
+);
 const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
   function PopoverPopup({ surfaceLevel, ...props }, ref) {
     const scope = useSurfaceScope(surfaceLevel);
-    const merged = {
-      ...props,
-      ...contextualSurfaceProps<PopoverPrimitive.Popup.State>(scope, props),
-    };
     return (
       <SurfaceScopeProvider scope={scope}>
         <StyledPopoverPopup
-          {...merged}
-          className={
-            typeof merged.className === 'function'
-              ? undefined
-              : merged.className
-          }
-          style={typeof merged.style === 'function' ? undefined : merged.style}
-          surfaceClassName={
-            typeof merged.className === 'function'
-              ? merged.className
-              : undefined
-          }
-          surfaceStyle={
-            typeof merged.style === 'function' ? merged.style : undefined
-          }
+          {...props}
+          {...contextualSurfaceProps<PopoverPrimitive.Popup.State>(
+            scope,
+            props,
+          )}
           ref={ref}
         />
       </SurfaceScopeProvider>

@@ -1,31 +1,49 @@
 # Base UI composition with Panda v2
 
-BEN-33 validates the existing factory against Panda CSS 2.2.0 and Base UI
-1.6.0. Keep the generated Panda contexts and Base UI's native composition model
-(ADR-0001); a replacement universal factory is unnecessary for this slice.
+BEN-33 validated the generated Panda contexts against Panda CSS 2.2.0 and Base
+UI 1.6.0. ADR-0004 makes them the only authoring layer (Panda 2.6 or later): keep
+the generated contexts and Base UI's native composition model (ADR-0001), with no
+Bend wrapper on top.
 
 ## Context choices
 
 | Boundary              | Context                                                         | Responsibility                                                                                                              |
 | --------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Single recipe         | `createRecipeContext(recipe).withContext(Component)`            | Apply one recipe, merge `PropsProvider` defaults and forward refs.                                                          |
+| Single recipe         | `styled(Component, recipe)`, or `createRecipeContext(recipe).withContext(Component)` when a group sets defaults | Apply one recipe and forward refs. The context adds `PropsProvider` defaults.                                 |
 | Styled compound root  | `createSlotRecipeContext(recipe).withProvider(Component, slot)` | Consume variant props, style the root and provide styles to descendants. Button uses this.                                  |
 | Non-DOM compound root | `createSlotRecipeContext(recipe).withRootProvider(Component)`   | Preserve upstream state/control props while providing slot styles without adding a DOM wrapper. Select and Dialog use this. |
 | Compound part         | `withContext(Component, slot)`                                  | Read the nearest provider, apply its slot classes and forward the ref.                                                      |
 
-Import both native context factories from `@bend-ui/styled-system/jsx`.
-The `createRecipeContext` exported by `@bend-ui/core` and re-exported by
-`@bend-ui/base-ui` is a legacy helper with a different `withProvider`/`withPart`
-API. It is not Panda's single-recipe context. Existing attribute-only parts and
-Dialog's Backdrop still use legacy `withParts`/`withRecipe`; BEN-33 does not
-require a migration of every adapter.
+Import both native context factories from `@bend-ui/styled-system/jsx`. Plain
+layout parts pass a tag name (`withContext('div', 'positioner')`). Behavior and
+unstyled parts (Portal, Select's List and Arrow, Field's Validity) are exported as
+the upstream primitive, unwrapped. Every slot part emits `data-slot`, the only
+part attribute; nothing sets `data-part` by hand.
 
-The internal `createCompoundComponent`/`createButton` helpers also remain for
-existing callers. Their slot definitions select `withProvider` or `withContext`
-and accept default props; they do not expose non-DOM root providers or
-`forwardProps`. Button, Select and Dialog already call Panda's native contexts
-directly, which provide those capabilities. Keep that adapter pattern for these
-components; no extension of the internal runtime factory is needed here.
+The legacy `withRecipe` / `withParts` / `bend` / `createRecipeContext` helpers are
+no longer exported from `@bend-ui/core` or `@bend-ui/base-ui/utils`. They live only
+in `packages/ark-ui/src/utils/legacy-factory.tsx` for the frozen Ark adapter. The
+`createCompoundComponent` / `createButton` helpers in `@bend-ui/core` are likewise
+kept only for Ark and are not used for new work.
+
+### State callbacks
+
+Base UI lets `className` and `style` be functions of component state, while
+Panda merges `className` with `cx()`, which keeps only strings. Wrap such a part
+with the internal helper:
+
+```tsx
+import { withStateClassName } from '../../internal/state-class-name';
+
+const Popup = withStateClassName(DialogPrimitive.Popup, (Bridge) =>
+  withContext(Bridge, 'content'),
+);
+```
+
+The helper carries callbacks past the Panda wrapper and resolves them inside the
+primitive after the slot class is known. It is not exported. Dialog, Popover,
+Menu and Tooltip popups, Input's controls, Separator, Toggle and ToggleGroup's
+item use it.
 
 ## Prop ownership and composition
 
@@ -40,6 +58,11 @@ components; no extension of the internal runtime factory is needed here.
   `css={{ translate: '1px' }}`. A slot provider with a boolean `disabled` variant
   uses `forwardProps: ['disabled']` to retain Base UI's disabled behavior as well
   as its slot styles.
+- `forwardProps` behaves differently on `styled(Component, recipe)` and
+  `createRecipeContext`: a forwarded key is passed to the component **instead of**
+  being read as a variant. Slot providers (`withProvider`) read the variant and
+  then forward it. Separator therefore passes Base UI its `orientation` under a
+  private prop instead of using `forwardProps`.
 - Use Base UI's `render` prop and `useRender` for element composition. Refs reach
   the rendered element, including a ref supplied on an element passed to
   `render`. Retain `nativeButton={false}` when composing Button onto an anchor.

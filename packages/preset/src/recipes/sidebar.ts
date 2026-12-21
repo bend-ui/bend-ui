@@ -1,5 +1,25 @@
 import { defineSlotRecipe } from '@pandacss/dev';
 
+// Collapsed icon rail. Each rule sits on its own slot and looks up to the
+// sidebar root, so it never reaches other components' parts that share a
+// slot name (a Button's `label`, a ScrollArea's `content`).
+const iconCollapsed = '[data-collapsible="icon"][data-state="collapsed"] &';
+const collapsedAway = {
+  opacity: '0',
+  width: '0',
+  overflow: 'hidden',
+  pointerEvents: 'none',
+};
+// Text (labels, group labels, badges) stays in the accessibility tree: a menu
+// button's label is often its only accessible name.
+const fadedWhenIconCollapsed = { [iconCollapsed]: collapsedAway };
+// Controls and regions that may hold controls (MenuAction, Footer) must also
+// leave the tab order.
+const hiddenWhenIconCollapsed = {
+  [iconCollapsed]: { ...collapsedAway, visibility: 'hidden' },
+};
+const paddedWhenIconCollapsed = { [iconCollapsed]: { paddingInline: '2' } };
+
 export const sidebarRecipe = defineSlotRecipe({
   className: 'Sidebar',
   slots: [
@@ -61,25 +81,14 @@ export const sidebarRecipe = defineSlotRecipe({
       '&[data-collapsible="icon"][data-state="collapsed"]': {
         width: 'var(--sidebar-width-icon)',
       },
-      '&[data-collapsible="icon"][data-state="collapsed"] [data-part="label"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="footer"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="groupLabel"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="menuBadge"], &[data-collapsible="icon"][data-state="collapsed"] [data-part="menuAction"]': {
-        opacity: '0',
-        width: '0',
-        overflow: 'hidden',
-        pointerEvents: 'none',
-      },
-      '&[data-collapsible="icon"][data-state="collapsed"] [data-part="header"]': {
-        paddingInline: '2',
-      },
-      '&[data-collapsible="icon"][data-state="collapsed"] [data-part="content"]': {
-        paddingInline: '2',
-      },
       '&[data-collapsible="offcanvas"][data-state="collapsed"]': {
         width: '0',
         transform: 'translateX(-100%)',
       },
-      '&[data-side="right"][data-collapsible="offcanvas"][data-state="collapsed"]': {
-        transform: 'translateX(100%)',
-      },
+      '&[data-side="right"][data-collapsible="offcanvas"][data-state="collapsed"]':
+        {
+          transform: 'translateX(100%)',
+        },
       '@media (max-width: 767px)': {
         position: 'fixed',
         insetBlock: '0',
@@ -165,6 +174,7 @@ export const sidebarRecipe = defineSlotRecipe({
       },
     },
     header: {
+      ...paddedWhenIconCollapsed,
       display: 'flex',
       alignItems: 'center',
       minHeight: '12',
@@ -174,11 +184,13 @@ export const sidebarRecipe = defineSlotRecipe({
       whiteSpace: 'nowrap',
     },
     content: {
+      ...paddedWhenIconCollapsed,
       flex: '1',
       minHeight: '0',
       padding: 'md',
     },
     footer: {
+      ...hiddenWhenIconCollapsed,
       flexShrink: '0',
       padding: 'md',
       color: 'text.weak',
@@ -195,6 +207,7 @@ export const sidebarRecipe = defineSlotRecipe({
       paddingBlock: '1',
     },
     groupLabel: {
+      ...fadedWhenIconCollapsed,
       display: 'flex',
       alignItems: 'center',
       minHeight: '8',
@@ -232,6 +245,7 @@ export const sidebarRecipe = defineSlotRecipe({
       gap: '1',
     },
     label: {
+      ...fadedWhenIconCollapsed,
       minWidth: '0',
       overflow: 'hidden',
       textOverflow: 'ellipsis',
@@ -288,12 +302,9 @@ export const sidebarRecipe = defineSlotRecipe({
         height: '4',
         flexShrink: '0',
       },
-      '& [data-part="label"]': {
-        transitionProperty: 'opacity, width',
-        transitionDuration: 'fast',
-      },
     },
     menuAction: {
+      ...hiddenWhenIconCollapsed,
       position: 'absolute',
       top: '1',
       right: '1',
@@ -315,6 +326,7 @@ export const sidebarRecipe = defineSlotRecipe({
       },
     },
     menuBadge: {
+      ...fadedWhenIconCollapsed,
       marginLeft: 'auto',
       minWidth: '6',
       borderRadius: 'full',

@@ -1,8 +1,7 @@
 'use client';
 import * as React from 'react';
-import type { SlotRecipeComponent } from '@bend-ui/core';
 
-import { createSlotRecipeContext, styled } from '@bend-ui/styled-system/jsx';
+import { createSlotRecipeContext } from '@bend-ui/styled-system/jsx';
 import { card } from '@bend-ui/styled-system/recipes';
 import {
   contextualSurfaceProps,
@@ -13,8 +12,7 @@ import {
 
 const { withProvider, withContext } = createSlotRecipeContext(card);
 
-const StyledRoot: SlotRecipeComponent<'div', (typeof card)['__type']> =
-  withProvider(styled('div'), 'root');
+const StyledRoot = withProvider('div', 'root');
 export type CardProps = React.ComponentProps<typeof StyledRoot> & {
   contextual?: boolean;
   surfaceLevel?: SurfaceLevel;
@@ -42,18 +40,12 @@ const Root = React.forwardRef<HTMLDivElement, CardProps>(function CardRoot(
     </SurfaceScopeProvider>
   );
 });
-const Header: SlotRecipeComponent<'div'> = withContext(styled('div'), 'header');
-const Body: SlotRecipeComponent<'div'> = withContext(styled('div'), 'body');
-const Footer: SlotRecipeComponent<'div'> = withContext(styled('div'), 'footer');
-const Title: SlotRecipeComponent<'h3'> = withContext(styled('h3'), 'title');
-const Description: SlotRecipeComponent<'div'> = withContext(
-  styled('div'),
-  'description',
-);
-const Section: SlotRecipeComponent<'div'> = withContext(
-  styled('div'),
-  'section',
-);
+const Header = withContext('div', 'header');
+const Body = withContext('div', 'body');
+const Footer = withContext('div', 'footer');
+const Title = withContext('h3', 'title');
+const Description = withContext('div', 'description');
+const Section = withContext('div', 'section');
 
 export const Card = Object.assign(Root, {
   Root,

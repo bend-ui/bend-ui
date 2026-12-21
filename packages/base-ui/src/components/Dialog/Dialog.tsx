@@ -11,13 +11,13 @@ import {
   DialogVariantProps,
   backdrop,
 } from '@bend-ui/styled-system/recipes';
-import { withParts, withRecipe } from '@bend-ui/core';
+import { withStateClassName } from '../../internal/state-class-name';
 import {
   createSlotRecipeContext,
+  styled,
   type HTMLStyledProps,
 } from '@bend-ui/styled-system/jsx';
 import { Button, type ButtonProps } from '../Button';
-import type { HTMLBendUIProps } from '@bend-ui/core';
 import { Assign } from '@bend-ui/styled-system/types';
 
 export interface DialogRootProps
@@ -31,11 +31,22 @@ export type DialogTriggerProps = Assign<
   DialogPrimitive.Trigger.Props
 >;
 
-const DialogTrigger = withParts<DialogTriggerProps>(
+// styled() keeps style props working when a custom `render` replaces Button;
+// the state helper keeps Base UI className callbacks.
+const StyledDialogTrigger = withStateClassName(
   DialogPrimitive.Trigger,
-  'trigger',
-  {
-    render: (props) => <Button {...props} />,
+  (Bridge) => styled(Bridge),
+);
+
+const DialogTrigger = React.forwardRef<HTMLButtonElement, DialogTriggerProps>(
+  function DialogTrigger({ render, ...props }, ref) {
+    return (
+      <StyledDialogTrigger
+        render={render ?? <Button />}
+        {...(props as DialogPrimitive.Trigger.Props)}
+        ref={ref}
+      />
+    );
   },
 );
 
@@ -45,13 +56,9 @@ const DialogPortal = DialogPrimitive.Portal;
 
 export type DialogBackdropProps = DialogPrimitive.Backdrop.Props;
 
-const DialogBackdrop = withRecipe<DialogBackdropProps>(
-  DialogPrimitive.Backdrop,
-  backdrop,
-  'backdrop',
-);
+const DialogBackdrop = styled(DialogPrimitive.Backdrop, backdrop);
 
-export type DialogPositionerProps = HTMLBendUIProps<'div'>;
+export type DialogPositionerProps = HTMLStyledProps<'div'>;
 
 const DialogPositioner = withContext('div', 'positioner');
 
@@ -62,63 +69,18 @@ export type DialogPopupProps = Assign<
   surfaceLevel?: SurfaceLevel;
 };
 
-// Keep state callbacks outside Panda's string-based class merging.
-const DialogPopupBridge = React.forwardRef<
-  HTMLDivElement,
-  DialogPopupProps & {
-    surfaceClassName?: DialogPrimitive.Popup.Props['className'];
-    surfaceStyle?: DialogPrimitive.Popup.Props['style'];
-  }
->(function DialogPopupBridge(
-  { surfaceClassName, surfaceStyle, className, ...props },
-  ref,
-) {
-  return (
-    <DialogPrimitive.Popup
-      {...props}
-      ref={ref}
-      className={
-        typeof surfaceClassName === 'function'
-          ? (state) =>
-              [
-                typeof className === 'function' ? className(state) : className,
-                surfaceClassName(state),
-              ]
-                .filter(Boolean)
-                .join(' ')
-          : className
-      }
-      style={surfaceStyle ?? props.style}
-    />
-  );
-});
-const StyledDialogPopup = withContext(DialogPopupBridge, 'content');
+const StyledDialogPopup = withStateClassName(DialogPrimitive.Popup, (Bridge) =>
+  withContext(Bridge, 'content'),
+);
 
 const DialogPopup = React.forwardRef<HTMLDivElement, DialogPopupProps>(
   function DialogPopup({ surfaceLevel, ...props }, ref) {
     const scope = useSurfaceScope(surfaceLevel);
-    const merged = {
-      ...props,
-      ...contextualSurfaceProps<DialogPrimitive.Popup.State>(scope, props),
-    };
     return (
       <SurfaceScopeProvider scope={scope}>
         <StyledDialogPopup
-          {...merged}
-          className={
-            typeof merged.className === 'function'
-              ? undefined
-              : merged.className
-          }
-          style={typeof merged.style === 'function' ? undefined : merged.style}
-          surfaceClassName={
-            typeof merged.className === 'function'
-              ? merged.className
-              : undefined
-          }
-          surfaceStyle={
-            typeof merged.style === 'function' ? merged.style : undefined
-          }
+          {...props}
+          {...contextualSurfaceProps<DialogPrimitive.Popup.State>(scope, props)}
           ref={ref}
         />
       </SurfaceScopeProvider>

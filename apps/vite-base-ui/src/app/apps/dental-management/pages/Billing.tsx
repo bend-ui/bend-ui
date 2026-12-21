@@ -1,5 +1,6 @@
 import {
   Box,
+  styled,
   Button,
   Heading,
   IconButton,
@@ -76,9 +77,21 @@ export const Billing = () => {
           </Stack>
 
           <Stack direction="row" gap="3" flexWrap="wrap">
-            <Metric label="Collected" value={formatCurrency(paidTotal)} tone="success" />
-            <Metric label="Outstanding" value={formatCurrency(openTotal)} tone="warning" />
-            <Metric label="Overdue" value={overdueCount.toString()} tone="danger" />
+            <Metric
+              label="Collected"
+              value={formatCurrency(paidTotal)}
+              tone="success"
+            />
+            <Metric
+              label="Outstanding"
+              value={formatCurrency(openTotal)}
+              tone="warning"
+            />
+            <Metric
+              label="Overdue"
+              value={overdueCount.toString()}
+              tone="danger"
+            />
           </Stack>
         </Stack>
 
@@ -105,7 +118,13 @@ export const Billing = () => {
               <Box maxW={{ base: '100%', lg: '320px' }}>
                 <Input icon={<SearchIcon />} placeholder="Search invoice #" />
               </Box>
-              <Stack direction="row" align="center" gap="2" justify="flex-end" flexWrap="wrap">
+              <Stack
+                direction="row"
+                align="center"
+                gap="2"
+                justify="flex-end"
+                flexWrap="wrap"
+              >
                 <InvoiceFilters />
                 <Button icon={<DownloadIcon />}>Export</Button>
                 <Button icon={<PlusIcon />}>New Invoice</Button>
@@ -113,66 +132,58 @@ export const Billing = () => {
             </Stack>
 
             <Box overflowX="auto">
-              <Box
-                asChild
+              <styled.table
                 width="100%"
                 minW="780px"
                 borderCollapse="collapse"
                 style={{ fontVariantNumeric: 'tabular-nums' }}
               >
-                <table>
-                  <thead>
-                    <Box asChild color="fg.muted">
-                      <tr>
-                        <HeaderCell>Invoice</HeaderCell>
-                        <HeaderCell>Patient</HeaderCell>
-                        <HeaderCell>Date</HeaderCell>
-                        <HeaderCell align="right">Amount</HeaderCell>
-                        <HeaderCell>Status</HeaderCell>
-                        <HeaderCell align="right">Actions</HeaderCell>
-                      </tr>
-                    </Box>
-                  </thead>
-                  <tbody>
-                    {data.invoices.map((invoice) => (
-                      <Box
-                        asChild
-                        key={invoice.id}
-                        transitionProperty="background-color"
-                        transitionDuration="150ms"
-                        _hover={{ bg: 'rgba(255,255,255,0.04)' }}
-                      >
-                        <tr>
-                          <Cell>
-                            <InvoiceIdentity invoice={invoice} />
-                          </Cell>
-                          <Cell>
-                            <ContactLine icon={<UserIcon />}>
-                              {invoice.patientName}
-                            </ContactLine>
-                          </Cell>
-                          <Cell>
-                            <ContactLine icon={<CalendarDaysIcon />}>
-                              {formatDate(invoice.date)}
-                            </ContactLine>
-                          </Cell>
-                          <Cell align="right">
-                            <Text as="span" fontWeight="medium">
-                              {formatCurrency(invoice.amount)}
-                            </Text>
-                          </Cell>
-                          <Cell>
-                            <StatusBadge status={invoice.status} />
-                          </Cell>
-                          <Cell align="right">
-                            <IconButton icon={<Ellipsis />}>More</IconButton>
-                          </Cell>
-                        </tr>
-                      </Box>
-                    ))}
-                  </tbody>
-                </table>
-              </Box>
+                <thead>
+                  <styled.tr color="fg.muted">
+                    <HeaderCell>Invoice</HeaderCell>
+                    <HeaderCell>Patient</HeaderCell>
+                    <HeaderCell>Date</HeaderCell>
+                    <HeaderCell align="right">Amount</HeaderCell>
+                    <HeaderCell>Status</HeaderCell>
+                    <HeaderCell align="right">Actions</HeaderCell>
+                  </styled.tr>
+                </thead>
+                <tbody>
+                  {data.invoices.map((invoice) => (
+                    <styled.tr
+                      key={invoice.id}
+                      transitionProperty="background-color"
+                      transitionDuration="150ms"
+                      _hover={{ bg: 'rgba(255,255,255,0.04)' }}
+                    >
+                      <Cell>
+                        <InvoiceIdentity invoice={invoice} />
+                      </Cell>
+                      <Cell>
+                        <ContactLine icon={<UserIcon />}>
+                          {invoice.patientName}
+                        </ContactLine>
+                      </Cell>
+                      <Cell>
+                        <ContactLine icon={<CalendarDaysIcon />}>
+                          {formatDate(invoice.date)}
+                        </ContactLine>
+                      </Cell>
+                      <Cell align="right">
+                        <Text as="span" fontWeight="medium">
+                          {formatCurrency(invoice.amount)}
+                        </Text>
+                      </Cell>
+                      <Cell>
+                        <StatusBadge status={invoice.status} />
+                      </Cell>
+                      <Cell align="right">
+                        <IconButton icon={<Ellipsis />}>More</IconButton>
+                      </Cell>
+                    </styled.tr>
+                  ))}
+                </tbody>
+              </styled.table>
             </Box>
           </Box>
 
@@ -198,8 +209,7 @@ const InvoiceFilters = () => {
       {filters.map((filter) => {
         const isActive = filter === 'All';
         return (
-          <Box
-            asChild
+          <styled.button
             key={filter}
             color={isActive ? 'fg.default' : 'fg.muted'}
             fontSize="sm"
@@ -213,9 +223,10 @@ const InvoiceFilters = () => {
               borderRadius: 9,
               background: isActive ? 'rgba(255,255,255,0.1)' : 'transparent',
             }}
+            type="button"
           >
-            <button type="button">{filter}</button>
-          </Box>
+            {filter}
+          </styled.button>
         );
       })}
     </Box>
@@ -365,8 +376,7 @@ interface StatusBadgeProps {
 
 const StatusBadge = (props: StatusBadgeProps) => {
   return (
-    <Box
-      asChild
+    <styled.span
       fontSize="xs"
       fontWeight="medium"
       style={{
@@ -379,8 +389,8 @@ const StatusBadge = (props: StatusBadgeProps) => {
         color: getStatusColor(props.status),
       }}
     >
-      <span>{props.status}</span>
-    </Box>
+      {props.status}
+    </styled.span>
   );
 };
 
@@ -414,8 +424,7 @@ interface HeaderCellProps {
 
 const HeaderCell = (props: HeaderCellProps) => {
   return (
-    <Box
-      asChild
+    <styled.th
       px="4"
       py="3"
       textAlign={props.align ?? 'left'}
@@ -425,8 +434,8 @@ const HeaderCell = (props: HeaderCellProps) => {
       letterSpacing="0"
       borderBottom="1px solid rgba(255,255,255,0.08)"
     >
-      <th>{props.children}</th>
-    </Box>
+      {props.children}
+    </styled.th>
   );
 };
 
@@ -437,16 +446,15 @@ interface CellProps {
 
 const Cell = (props: CellProps) => {
   return (
-    <Box
-      asChild
+    <styled.td
       px="4"
       py="3"
       textAlign={props.align ?? 'left'}
       borderBottom="1px solid rgba(255,255,255,0.06)"
       verticalAlign="middle"
     >
-      <td>{props.children}</td>
-    </Box>
+      {props.children}
+    </styled.td>
   );
 };
 
