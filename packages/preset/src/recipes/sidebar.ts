@@ -1,4 +1,4 @@
-import { defineSlotRecipe } from '@pandacss/dev';
+import { defineSlotRecipe, type SystemStyleObject } from '@pandacss/dev';
 
 // Collapsed icon rail. Each rule sits on its own slot and is scoped to the
 // sidebar root, so it never reaches other components' parts that share a
@@ -14,7 +14,7 @@ const iconCollapsed =
 const withoutScope = '@supports not at-rule(@scope)';
 const iconCollapsedDescendant =
   '[data-collapsible="icon"][data-state="collapsed"] &';
-const whenIconCollapsed = (styles: Record<string, string>) => ({
+const whenIconCollapsed = (styles: SystemStyleObject): SystemStyleObject => ({
   [iconCollapsed]: styles,
   [withoutScope]: { [iconCollapsedDescendant]: styles },
 });
