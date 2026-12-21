@@ -96,7 +96,6 @@ export const Overview = () => {
         >
           <Stack gap="1">
             <Text
-              as="span"
               fontSize="xs"
               fontWeight="semibold"
               color="fg.muted"
@@ -106,7 +105,7 @@ export const Overview = () => {
               Clinic command center
             </Text>
             <Heading
-              as="h1"
+              render={<h1 />}
               fontSize={{ base: '3xl', md: '4xl' }}
               lineHeight="1.1"
               style={{ textWrap: 'balance' }}
@@ -114,7 +113,7 @@ export const Overview = () => {
               Dental Management Overview
             </Heading>
             <Text
-              as="p"
+              render={<p />}
               color="fg.muted"
               maxW="62ch"
               style={{ textWrap: 'pretty' }}
@@ -180,10 +179,8 @@ export const Overview = () => {
               <Stack gap="4">
                 <Stack direction="row" justify="space-between" align="center">
                   <Stack gap="1">
-                    <Heading as="h2" fontSize="xl">
-                      Today&apos;s Schedule
-                    </Heading>
-                    <Text as="p" color="fg.muted" fontSize="sm">
+                    <Heading fontSize="xl">Today&apos;s Schedule</Heading>
+                    <Text render={<p />} color="fg.muted" fontSize="sm">
                       Live chair flow and appointment readiness.
                     </Text>
                   </Stack>
@@ -208,9 +205,7 @@ export const Overview = () => {
             >
               <Surface>
                 <Stack gap="4">
-                  <Heading as="h2" fontSize="xl">
-                    Care Pipeline
-                  </Heading>
+                  <Heading fontSize="xl">Care Pipeline</Heading>
                   <Stack gap="3">
                     {carePipeline.map((item) => (
                       <PipelineRow key={item.label} item={item} />
@@ -221,9 +216,7 @@ export const Overview = () => {
 
               <Surface>
                 <Stack gap="4">
-                  <Heading as="h2" fontSize="xl">
-                    Revenue Snapshot
-                  </Heading>
+                  <Heading fontSize="xl">Revenue Snapshot</Heading>
                   <Stack gap="3">
                     <RevenueRow
                       label="Collected"
@@ -249,9 +242,7 @@ export const Overview = () => {
           <Stack gap="5">
             <Surface>
               <Stack gap="4">
-                <Heading as="h2" fontSize="xl">
-                  Quick Actions
-                </Heading>
+                <Heading fontSize="xl">Quick Actions</Heading>
                 <Stack gap="2">
                   <ActionButton
                     icon={<UserPlusIcon />}
@@ -268,9 +259,7 @@ export const Overview = () => {
 
             <Surface>
               <Stack gap="4">
-                <Heading as="h2" fontSize="xl">
-                  Staff Capacity
-                </Heading>
+                <Heading fontSize="xl">Staff Capacity</Heading>
                 <Stack gap="3">
                   {data.staff.map((staff, index) => (
                     <StaffRow key={staff.id} staff={staff} index={index} />
@@ -281,9 +270,7 @@ export const Overview = () => {
 
             <Surface>
               <Stack gap="4">
-                <Heading as="h2" fontSize="xl">
-                  Attention Queue
-                </Heading>
+                <Heading fontSize="xl">Attention Queue</Heading>
                 <Stack gap="3">
                   {alerts.map((alert) => (
                     <Stack key={alert} direction="row" gap="3" align="start">
@@ -295,7 +282,7 @@ export const Overview = () => {
                         bg="#fcd34d"
                         flexShrink="0"
                       />
-                      <Text as="p" color="fg.muted" fontSize="sm">
+                      <Text render={<p />} color="fg.muted" fontSize="sm">
                         {alert}
                       </Text>
                     </Stack>
@@ -345,18 +332,18 @@ const Metric = (props: MetricProps) => (
         <Box color={getToneColor(props.tone)} lineHeight="0">
           {props.icon}
         </Box>
-        <Text as="span" color="fg.muted" fontSize="xs">
+        <Text color="fg.muted" fontSize="xs">
           Live
         </Text>
       </Stack>
       <Stack gap="1">
-        <Text as="span" fontSize="2xl" fontWeight="semibold" lineHeight="1">
+        <Text fontSize="2xl" fontWeight="semibold" lineHeight="1">
           {props.value}
         </Text>
-        <Text as="span" color="fg.muted" fontSize="sm">
+        <Text color="fg.muted" fontSize="sm">
           {props.label}
         </Text>
-        <Text as="span" color="fg.muted" fontSize="xs">
+        <Text color="fg.muted" fontSize="xs">
           {props.detail}
         </Text>
       </Stack>
@@ -387,21 +374,19 @@ const ScheduleRow = (props: ScheduleRowProps) => {
             bg="rgba(255,255,255,0.06)"
             style={{ fontVariantNumeric: 'tabular-nums' }}
           >
-            <Text as="span" fontWeight="semibold" fontSize="sm">
+            <Text fontWeight="semibold" fontSize="sm">
               {item.time}
             </Text>
           </Box>
           <Stack gap="0">
-            <Text as="span" fontWeight="medium">
-              {item.patient}
-            </Text>
-            <Text as="span" color="fg.muted" fontSize="sm">
+            <Text fontWeight="medium">{item.patient}</Text>
+            <Text color="fg.muted" fontSize="sm">
               {item.treatment}
             </Text>
           </Stack>
         </Stack>
         <Stack direction="row" align="center" gap="3">
-          <Text as="span" color="fg.muted" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             {item.chair}
           </Text>
           <StatusBadge tone={item.tone}>{item.status}</StatusBadge>
@@ -418,12 +403,10 @@ interface PipelineRowProps {
 const PipelineRow = (props: PipelineRowProps) => (
   <Stack gap="2">
     <Stack direction="row" justify="space-between" align="center">
-      <Text as="span" fontSize="sm" color="fg.muted">
+      <Text fontSize="sm" color="fg.muted">
         {props.item.label}
       </Text>
-      <Text as="span" fontWeight="semibold">
-        {props.item.value}
-      </Text>
+      <Text fontWeight="semibold">{props.item.value}</Text>
     </Stack>
     <Box
       h="8px"
@@ -452,13 +435,11 @@ const RevenueRow = (props: { label: string; value: string; tone: Tone }) => (
         borderRadius="999px"
         style={{ background: getToneColor(props.tone) }}
       />
-      <Text as="span" color="fg.muted" fontSize="sm">
+      <Text color="fg.muted" fontSize="sm">
         {props.label}
       </Text>
     </Stack>
-    <Text as="span" fontWeight="semibold">
-      {props.value}
-    </Text>
+    <Text fontWeight="semibold">{props.value}</Text>
   </Stack>
 );
 
@@ -490,10 +471,8 @@ const StaffRow = (props: { staff: Staff; index: number }) => (
     <Stack direction="row" align="center" gap="3">
       <Avatar staff={props.staff} />
       <Stack gap="0">
-        <Text as="span" fontWeight="medium">
-          {props.staff.name}
-        </Text>
-        <Text as="span" color="fg.muted" fontSize="sm">
+        <Text fontWeight="medium">{props.staff.name}</Text>
+        <Text color="fg.muted" fontSize="sm">
           {props.staff.role}
         </Text>
       </Stack>
@@ -530,7 +509,7 @@ const Avatar = (props: { staff: Staff }) => {
           alt=""
         />
       ) : (
-        <Text as="span" fontSize="sm" fontWeight="semibold">
+        <Text fontSize="sm" fontWeight="semibold">
           {initials}
         </Text>
       )}

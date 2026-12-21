@@ -304,6 +304,92 @@ describe('ADR-0004 authoring, triggers with a custom render', () => {
     expect(trigger.getAttribute('padding')).toBeNull();
     expect(trigger.className).toMatch(/p_4/);
   });
+
+  it('turns style props into a class on Popover and Menu triggers too', () => {
+    render(
+      <>
+        <Popover.Root>
+          <Popover.Trigger render={<button />} marginTop="2">
+            Popover
+          </Popover.Trigger>
+        </Popover.Root>
+        <Menu.Root>
+          <Menu.Trigger render={<button />} marginTop="2">
+            Menu
+          </Menu.Trigger>
+        </Menu.Root>
+      </>,
+    );
+    for (const name of ['Popover', 'Menu']) {
+      const trigger = screen.getByRole('button', { name });
+      expect(trigger.getAttribute('margintop')).toBeNull();
+      expect(trigger.className).toMatch(/mt_2/);
+    }
+  });
+});
+
+describe('ADR-0004 authoring, Button props on triggers', () => {
+  const buttonOnly = {
+    variant: 'primary',
+    size: 'sm',
+    isRounded: true,
+    isLoading: false,
+  } as const;
+  const leaked = ['variant', 'size', 'isrounded', 'isloading', 'isdisabled'];
+
+  it.each([
+    [
+      'Dialog',
+      (props: object) => (
+        <Dialog.Root>
+          <Dialog.Trigger {...props}>Open</Dialog.Trigger>
+        </Dialog.Root>
+      ),
+    ],
+    [
+      'AlertDialog',
+      (props: object) => (
+        <AlertDialog.Root>
+          <AlertDialog.Trigger {...props}>Open</AlertDialog.Trigger>
+        </AlertDialog.Root>
+      ),
+    ],
+    [
+      'Popover',
+      (props: object) => (
+        <Popover.Root>
+          <Popover.Trigger {...props}>Open</Popover.Trigger>
+        </Popover.Root>
+      ),
+    ],
+    [
+      'Menu',
+      (props: object) => (
+        <Menu.Root>
+          <Menu.Trigger {...props}>Open</Menu.Trigger>
+        </Menu.Root>
+      ),
+    ],
+  ])('%s.Trigger', (_name, renderTrigger) => {
+    // Default render: Button reads the props as its variants.
+    const { unmount } = render(renderTrigger({ ...buttonOnly }));
+    const button = screen.getByRole('button', { name: 'Open' });
+    expect(button.className).toMatch(/Button__root/);
+    expect(button.className).toMatch(/variant_primary/);
+    expect(button.className).toMatch(/size_sm/);
+    for (const name of leaked) expect(button.hasAttribute(name)).toBe(false);
+    unmount();
+
+    // Custom render: the props have no meaning and must not reach the DOM.
+    render(
+      renderTrigger({ ...buttonOnly, isDisabled: true, render: <button /> }),
+    );
+    const custom = screen.getByRole('button', { name: 'Open' });
+    expect(custom.className).not.toMatch(/Button__root/);
+    for (const name of leaked) expect(custom.hasAttribute(name)).toBe(false);
+    // isDisabled becomes Base UI's own disabled.
+    expect(custom.hasAttribute('disabled')).toBe(true);
+  });
 });
 
 describe('ADR-0004 authoring, Sidebar render prop', () => {

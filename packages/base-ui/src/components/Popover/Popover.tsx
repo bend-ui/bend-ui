@@ -10,23 +10,35 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import { popover } from '@bend-ui/styled-system/recipes';
 import {
   createSlotRecipeContext,
+  styled,
   type HTMLStyledProps,
 } from '@bend-ui/styled-system/jsx';
-import { Button } from '../Button';
+import type { ButtonProps } from '../Button';
+import { splitButtonTrigger } from '../../internal/button-trigger';
 import type { Assign } from '@bend-ui/styled-system/types';
 
 const { withRootProvider, withContext } = createSlotRecipeContext(popover);
 const PopoverRoot = withRootProvider(PopoverPrimitive.Root) as <Payload>(
   props: PopoverPrimitive.Root.Props<Payload>,
 ) => React.ReactElement;
-export type PopoverTriggerProps<Payload = unknown> =
-  PopoverPrimitive.Trigger.Props<Payload>;
+export type PopoverTriggerProps<Payload = unknown> = Assign<
+  ButtonProps,
+  PopoverPrimitive.Trigger.Props<Payload>
+>;
+// styled() keeps style props working when a custom `render` replaces Button;
+// the state helper keeps Base UI className callbacks.
+const StyledPopoverTrigger = withStateClassName(
+  PopoverPrimitive.Trigger,
+  (Bridge) => styled(Bridge),
+);
+
 const PopoverTrigger = React.forwardRef<HTMLButtonElement, PopoverTriggerProps>(
   function PopoverTrigger({ render, ...props }, ref) {
+    const [element, triggerProps] = splitButtonTrigger(render, props);
     return (
-      <PopoverPrimitive.Trigger
-        render={render ?? <Button />}
-        {...props}
+      <StyledPopoverTrigger
+        render={element}
+        {...(triggerProps as PopoverPrimitive.Trigger.Props)}
         ref={ref}
       />
     );

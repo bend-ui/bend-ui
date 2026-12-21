@@ -104,7 +104,7 @@ export const Metric = (props: MetricProps) => {
     <Surface className={cx(metric(), className)} {...rest}>
       <Stack gap="3">
         <Stack direction="row" align="center" justify="space-between" gap="3">
-          <Text as="span" color="text.weak" fontSize="sm" fontWeight="medium">
+          <Text color="text.weak" fontSize="sm" fontWeight="medium">
             {label}
           </Text>
           {icon ? (
@@ -115,7 +115,7 @@ export const Metric = (props: MetricProps) => {
         </Stack>
         <Stack gap="1">
           <Text
-            as="strong"
+            render={<strong />}
             color={tone === 'neutral' ? 'text' : `text.${tone}`}
             fontSize="3xl"
             lineHeight="1"
@@ -126,7 +126,7 @@ export const Metric = (props: MetricProps) => {
           {detail || trend ? (
             <Stack direction="row" align="center" gap="2" flexWrap="wrap">
               {detail ? (
-                <Text as="span" color="text.weak" fontSize="sm">
+                <Text color="text.weak" fontSize="sm">
                   {detail}
                 </Text>
               ) : null}
@@ -160,7 +160,6 @@ export const PageHeader = (props: PageHeaderProps) => {
       <Stack gap="1">
         {eyebrow ? (
           <Text
-            as="span"
             color="text.weak"
             fontSize="xs"
             fontWeight="semibold"
@@ -169,11 +168,15 @@ export const PageHeader = (props: PageHeaderProps) => {
             {eyebrow}
           </Text>
         ) : null}
-        <Heading as="h1" fontSize={{ base: '3xl', md: '4xl' }} lineHeight="1.1">
+        <Heading
+          render={<h1 />}
+          fontSize={{ base: '3xl', md: '4xl' }}
+          lineHeight="1.1"
+        >
           {title}
         </Heading>
         {description ? (
-          <Text as="p" color="text.weak" maxW="68ch">
+          <Text render={<p />} color="text.weak" maxW="68ch">
             {description}
           </Text>
         ) : null}
@@ -194,11 +197,9 @@ export const PanelHeader = (props: PanelHeaderProps) => {
   return (
     <Stack className={cx(panelHeader(), className)} {...rest}>
       <Stack gap="1">
-        <Heading as="h2" fontSize="xl">
-          {title}
-        </Heading>
+        <Heading fontSize="xl">{title}</Heading>
         {description ? (
-          <Text as="p" color="text.weak" fontSize="sm">
+          <Text render={<p />} color="text.weak" fontSize="sm">
             {description}
           </Text>
         ) : null}
@@ -273,17 +274,17 @@ export const TimelineItem = (props: TimelineItemProps) => {
       {lead}
       <Stack gap="1" flex="1" minW="0">
         <Stack direction="row" align="center" gap="2" flexWrap="wrap">
-          <Text as="strong" fontSize="sm">
+          <Text render={<strong />} fontSize="sm">
             {title}
           </Text>
           {metadata ? (
-            <Text as="span" color="text.weak" fontSize="xs">
+            <Text color="text.weak" fontSize="xs">
               {metadata}
             </Text>
           ) : null}
         </Stack>
         {description ? (
-          <Text as="span" color="text.weak" fontSize="sm">
+          <Text color="text.weak" fontSize="sm">
             {description}
           </Text>
         ) : null}
@@ -310,11 +311,11 @@ export const ActionItem = (props: ActionItemProps) => {
     >
       {icon ? <Box display="inline-flex">{icon}</Box> : null}
       <Stack gap="0" flex="1">
-        <Text as="span" fontSize="sm" fontWeight="medium">
+        <Text fontSize="sm" fontWeight="medium">
           {children}
         </Text>
         {description ? (
-          <Text as="span" color="text.weak" fontSize="sm">
+          <Text color="text.weak" fontSize="sm">
             {description}
           </Text>
         ) : null}

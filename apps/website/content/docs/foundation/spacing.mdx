@@ -27,8 +27,8 @@ import { Button, Heading, Stack, Text } from '@bend-ui/base-ui';
 export function EmptyState() {
   return (
     <Stack gap="4" alignItems="start">
-      <Heading as="h2">No projects yet</Heading>
-      <Text as="p">Create a project to begin.</Text>
+      <Heading>No projects yet</Heading>
+      <Text render={<p />}>Create a project to begin.</Text>
       <Button variant="primary">Create project</Button>
     </Stack>
   );
