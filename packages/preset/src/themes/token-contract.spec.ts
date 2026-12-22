@@ -26,12 +26,15 @@ describe('semantic token customization contract', () => {
   it('rebinds danger role trees within each selected Theme scope', () => {
     const palette = createTheme({ errorColor: 'purple' }).semanticTokens
       ?.colors as unknown as Record<string, Record<string, unknown>>;
-    for (const role of ['fill', 'text', 'stroke', 'icon'] as const) {
+    for (const role of ['text', 'stroke', 'icon'] as const) {
       expect(palette[role].danger).toEqual(colors[role].danger);
+    }
+    for (const role of ['fill', 'text', 'stroke', 'icon'] as const) {
       expect(palette.danger[role]).toEqual(colors.danger[role]);
     }
-    // Roles read the twelve-step scale; the Theme bridges steps to its ramp.
+    // The solid follows the Theme's ramp; legacy keys still read it.
     expect(palette.fill.danger).toMatchObject({
+      DEFAULT: { value: { base: '{colors.danger.9}' } },
       strong: { value: { base: '{colors.fill.danger.hover}' } },
     });
     expect(palette.stroke.danger).toMatchObject({
@@ -39,7 +42,9 @@ describe('semantic token customization contract', () => {
         value: { base: '{colors.fill.danger}', _dark: '{colors.danger.9}' },
       },
     });
-    expect(palette.danger['9']).toEqual({ value: '{colors.danger.500}' });
+    expect(palette.danger['9']).toMatchObject({
+      value: { base: '{colors.danger.500}' },
+    });
   });
 
   it('makes every tone-first leaf follow its canonical role-first override', () => {

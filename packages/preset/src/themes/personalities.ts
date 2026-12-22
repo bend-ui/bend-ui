@@ -430,6 +430,10 @@ const createPersonalityTheme = (
         },
         fill: {
           ...bridgedAccentTokens().fill,
+          accent: {
+            ...bridgedAccentTokens().fill['accent'],
+            foreground: { value: onPrimary },
+          },
           primary: {
             ...primaryFill,
             fill: {

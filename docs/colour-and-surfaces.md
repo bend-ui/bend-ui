@@ -27,14 +27,14 @@ Surfaces nest as in the reference designs: a tinted `surface.secondary` panel ho
 
 ## Contrast
 
-`createColorTokens({ contrast })` defaults to `'AA'`: solid fills are darkened until their foreground reaches 4.5:1, soft-tint text is adjusted to 4.5:1, and field borders reach 3:1. `'visual'` keeps the raw step 9 (white on the default blue is 3.3:1) and lighter field borders. [contrast.spec.ts](../packages/preset/src/semanticTokens/contrast.spec.ts) checks every role pair in both modes.
+`createColorTokens({ contrast })` (exported from `@bend-ui/preset`, with `createScale`) defaults to `'AA'`: solid fills are darkened until their foreground reaches 4.5:1, soft-tint text is adjusted to 4.5:1 on every tint and surface, and field borders reach 3:1 on every surface. Hover and pressed move away from the label colour, so they darken under white text and lighten under the dark warning label. `'visual'` keeps the raw step 9 (white on the default blue is 3.3:1) and lighter field borders. [contrast.spec.ts](../packages/preset/src/semanticTokens/contrast.spec.ts) checks the role pairs in both modes: text, links, soft labels (rest, hover and pressed tints) and field borders on every surface, solid labels on every state.
 
 ## Colour mode
 
-Reference tokens are re-declared under both colour-mode conditions, so a `data-color-mode` region nested inside the opposite mode resolves its roles correctly. Put `data-panda-theme` on an ancestor of such a region, not on the same element: Panda scopes themed modes as `[theme] :where(mode)`.
+Reference tokens are re-declared under both colour-mode conditions, so a `data-color-mode` region nested inside the opposite mode resolves its roles correctly. Put `data-panda-theme` on an ancestor of such a region, not on the same element: Panda scopes themed modes as `[theme] :where(mode)`. Known limit: when a `default` region sits inside a personality, both Themes' colour-mode rules match with equal specificity and Panda emits Themes alphabetically, so the personality's accent tokens (`accent.*`, `fill.accent`, `link`, `focus`) can win. The docs review page reads values from the preset for that reason.
 
 ## Migration
 
-The legacy `bg` roles and the extra `fill`, `text`, `stroke` and `icon` variants (`fill.weak`, `stroke.strong`, `fill.primary`, …) now read the scales, so every recipe has light and dark parity and the recipe `_dark` patches are gone. New recipes should use the roles above; existing recipes move over in a follow-up, then the legacy roles are removed. The `default` Theme re-declares the root roles, so `data-panda-theme="default"` resets a personality. Personalities and `createTheme` variants bridge their 50–950 ramps onto the steps (`rampScaleTokens`) until BEN-143.
+The legacy `bg` roles and the extra `fill`, `text`, `stroke` and `icon` variants (`fill.weak`, `stroke.strong`, `fill.primary`, …) now read the scales, so every recipe has light and dark parity and the recipe `_dark` patches are gone. New recipes should use the roles above; existing recipes move over in a follow-up, then the legacy roles are removed. The `default` Theme re-declares the root roles, so `data-panda-theme="default"` resets a personality. Personalities and `createTheme` variants bridge their 50–950 ramps onto the steps (`rampScaleTokens`, `bridgedToneTokens`), so accent and every status colour follow the Theme's palettes; their contrast is re-validated in BEN-143.
 
 Storybook: **Foundations / Colour and surfaces**. Docs site: **Foundation / Colour and surfaces**.

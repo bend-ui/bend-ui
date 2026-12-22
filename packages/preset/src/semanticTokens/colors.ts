@@ -2,6 +2,7 @@ import { defineSemanticTokens } from '@pandacss/dev';
 import { danger, info, neutral, primary, success, warning } from './tones';
 import { aliasScaleTokens, colorRoles } from './color-roles';
 import { scopeToColorMode } from '../utils/scope-to-color-mode';
+import { createColorScale } from '../utils/create-color-scale';
 
 /** Reference canonical role leaves, flattening DEFAULT to its containing path. */
 const aliasRole = <T extends object>(tokens: T, path: string): T =>
@@ -73,6 +74,8 @@ const roleTokens = defineSemanticTokens.colors({
     warning: warning.stroke,
     success: success.stroke,
     info: info.stroke,
+    // Canonical name for the brand edge; `stroke.primary` is the legacy one.
+    accent: aliasRole(primary.stroke, 'stroke.primary'),
     ...colorRoles.stroke,
   },
   icon: {
@@ -103,6 +106,12 @@ const roleTokens = defineSemanticTokens.colors({
   warning: { ...aliasTone('warning', warning), ...colorRoles.warning },
   success: { ...aliasTone('success', success), ...colorRoles.success },
   info: { ...aliasTone('info', info), ...colorRoles.info },
+  // Legacy `error` palette (createTheme's errorColor), kept on the default
+  // Theme so `data-panda-theme="default"` still resets it.
+  error: {
+    ...createColorScale('danger', '500'),
+    DEFAULT: { value: '{colors.fill.danger}' },
+  },
   shadow: {
     value: '{colors.neutral.a5}',
   },

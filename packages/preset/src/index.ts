@@ -95,6 +95,12 @@ export {
   type NeutralTintOptions,
 } from './themes/create-theme';
 export {
+  createColorTokens,
+  type ColorRoleOptions,
+  type ColorScales,
+} from './semanticTokens/color-roles';
+export { createScale, type ColorScale } from './utils/create-scale';
+export {
   createOklchRamp,
   type OklchRampOptions,
 } from './utils/create-oklch-ramp';

@@ -11,7 +11,7 @@ import {
   ToneCatalog,
 } from '../../../lib/colour-token-catalog';
 
-Every swatch on this page paints the live token, so it always shows what the preset generates. Each sample shows light on the left and dark on the right, whatever mode the site is in. Hover a chip to see its token name.
+Swatches show the Bend default theme as the preset generates it, even though this site uses the Stratus personality. Each sample shows light on the left and dark on the right, whatever mode the site is in. Hover a chip to see its token name.
 
 Names describe the job. `surface` is for large areas that hold content, such as cards, panels and popovers. `fill` is paint on small controls, such as buttons, chips, checkboxes and segments. `stroke` is for edges, and `text` and `foreground` are for text. This follows [Practical UI](https://www.practical-ui.com) and the surface and fill split in [Shopify Polaris](https://www.npmjs.com/package/@shopify/polaris-tokens). The values come from twelve-step scales (Radix Colors by default), with solids and soft text adjusted to meet WCAG AA.
 
@@ -66,7 +66,7 @@ Shadows are translucent black. In dark mode they add a top highlight and a hairl
 
 ## Contrast
 
-`createColorTokens({ contrast })` defaults to `'AA'`. Solid fills are darkened until their foreground reaches 4.5:1, soft text reaches 4.5:1 on its tint, and field borders and the focus ring reach 3:1 on every surface. `'visual'` keeps the raw scale values from the reference designs. A test checks every role pair in both modes.
+`createColorTokens({ contrast })` from `@bend-ui/preset` defaults to `'AA'`. Solid fills are darkened until their foreground reaches 4.5:1, and hover and pressed only add contrast. Soft text reaches 4.5:1 on its rest, hover and pressed tints over every surface. Field borders and the focus ring reach 3:1 on every surface. `'visual'` keeps the raw scale values from the reference designs. Tests check these pairs in light and dark. Themes built with `createTheme` or the personalities follow their own palettes and are not checked yet.
 
 ## Legacy names
 

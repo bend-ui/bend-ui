@@ -84,15 +84,21 @@ const cases: Array<{ fg: string; bg: string; min: number; on?: string }> = [
       min: 4.5,
     })),
   ),
-  // Legacy roles recipes use as control boundaries: input, checkbox and switch
+  // Field borders and legacy control boundaries: input, checkbox and switch
   // borders (stroke.focus), checked and focused borders (stroke.primary).
+  ...surfaces.flatMap((bg) =>
+    ['field.border', 'field.border.hover', 'stroke.focus'].map((fg) => ({
+      fg,
+      bg,
+      min: 3,
+    })),
+  ),
   ...['background', 'surface'].flatMap((bg) =>
-    [
-      'field.border',
-      'stroke.focus',
-      'stroke.primary',
-      'stroke.danger.strong',
-    ].map((fg) => ({ fg, bg, min: 3 })),
+    ['stroke.primary', 'stroke.danger.strong'].map((fg) => ({
+      fg,
+      bg,
+      min: 3,
+    })),
   ),
   { fg: 'text.weak', bg: 'bg.alternate', min: 4.5 },
   { fg: 'text.primary.inverse.strong', bg: 'fill.primary', min: 4.5 },
@@ -105,12 +111,14 @@ const cases: Array<{ fg: string; bg: string; min: number; on?: string }> = [
     })),
   ),
   ...solidTones.flatMap((tone) =>
-    ['soft', 'soft.hover'].map((state) => ({
-      fg: `${tone}.soft.foreground`,
-      bg: `${tone}.${state}`,
-      on: 'surface',
-      min: 4.5,
-    })),
+    ['soft', 'soft.hover', 'soft.active'].flatMap((state) =>
+      surfaces.map((on) => ({
+        fg: `${tone}.soft.foreground`,
+        bg: `${tone}.${state}`,
+        on,
+        min: 4.5,
+      })),
+    ),
   ),
   { fg: 'fill.foreground', bg: 'fill', on: 'surface', min: 4.5 },
   {
@@ -151,7 +159,9 @@ describe('interaction order', () => {
         const [rest, hover, active] = ['', '.hover', '.active'].map((s) =>
           contrastRatio(fg, paint(`${tone}${s}`, mode)),
         );
-        const order = tone === 'fill.warning' ? -1 : 1;
+        // Contrast with the foreground grows on hover and press, for light
+        // and dark foregrounds alike.
+        const order = 1;
         expect(Math.sign(hover - rest)).toBe(order);
         expect(Math.sign(active - hover)).toBe(order);
       }

@@ -8,6 +8,7 @@ import {
 import { scopeToColorMode } from '../utils/scope-to-color-mode';
 import {
   composite,
+  contrastRatio,
   darkenForContrast,
   parseColor,
   shiftLightness,
@@ -98,33 +99,68 @@ const accessibleSolid = (scale: ColorScale, foreground: string) => {
     light: darkenForContrast(scale.light[8], fg, 4.6),
     dark: darkenForContrast(scale.dark[8], fg, 4.6),
   };
-  // Light foregrounds need darker fills; dark foregrounds (warning) also stay
-  // readable because step 9 starts far above 4.5:1.
+  // Hover and pressed move away from the foreground so contrast only grows:
+  // darker under light text, lighter under dark text (warning).
+  const away =
+    contrastRatio(fg, '#ffffff') < contrastRatio(fg, '#000000') ? -1 : 1;
   const shift = (delta: number) =>
-    mode(shiftLightness(base.light, delta), shiftLightness(base.dark, delta));
+    mode(
+      shiftLightness(base.light, delta * away),
+      shiftLightness(base.dark, delta * away),
+    );
   return {
     DEFAULT: mode(base.light, base.dark),
-    hover: shift(-0.04),
-    active: shift(-0.08),
+    hover: shift(0.04),
+    active: shift(0.08),
   };
 };
 
+/** Opaque surface colours each mode promises contrast on. */
+const surfaceBackdrops = (neutral: ColorScale) => ({
+  // background, surface, surface.secondary, surface.tertiary, overlay
+  light: [neutral.light[1], '#ffffff', neutral.light[3], neutral.light[1]],
+  dark: [
+    neutral.dark[1],
+    neutral.dark[4],
+    neutral.dark[2],
+    neutral.dark[3],
+    neutral.dark[5],
+  ],
+});
+
 /**
- * Text on a soft tint. Light step 11 sits just under 4.5:1 on hovered tints,
- * so adjust it until it passes on the hover tint over the hardest common
- * backdrop (darker in light mode, lighter in dark mode).
+ * Adjust `color` until it reaches `minimum` against every backdrop: darker in
+ * light mode, lighter in dark mode.
  */
-const accessibleSoftForeground = (scale: ColorScale) => {
-  const worst = (m: 'light' | 'dark', panelStep: number) => {
-    const panel = parseColor(defaultScales.neutral[m][panelStep]);
+const meetAll = (
+  color: string,
+  backdrops: string[],
+  minimum: number,
+  direction: -1 | 1,
+) =>
+  backdrops.reduce(
+    (current, backdrop) =>
+      darkenForContrast(current, backdrop, minimum, direction),
+    color,
+  );
+
+/**
+ * Text on a soft tint. Checked on the rest, hover and pressed tints over every
+ * surface, so the label stays 4.5:1 wherever the control sits.
+ */
+const accessibleSoftForeground = (scale: ColorScale, neutral: ColorScale) => {
+  const tinted = (m: 'light' | 'dark') => {
     const alpha = m === 'light' ? scale.lightAlpha : scale.darkAlpha;
-    const tint = parseColor(alpha?.[3] ?? scale[m][3]);
-    return toHex(tint[3] < 1 ? composite(tint, panel) : tint);
+    return surfaceBackdrops(neutral)[m].flatMap((surface) =>
+      [2, 3, 4].map((n) => {
+        const tint = parseColor(alpha?.[n] ?? scale[m][n]);
+        return toHex(tint[3] < 1 ? composite(tint, parseColor(surface)) : tint);
+      }),
+    );
   };
-  // Hardest common backdrops: the tinted panel in light, the card in dark.
   return mode(
-    darkenForContrast(scale.light[10], worst('light', 3), 4.6),
-    darkenForContrast(scale.dark[10], worst('dark', 4), 4.6, 1),
+    meetAll(scale.light[10], tinted('light'), 4.6, -1),
+    meetAll(scale.dark[10], tinted('dark'), 4.6, 1),
   );
 };
 
@@ -134,6 +170,7 @@ const colorRole = (
   scale: ColorScale,
   foreground: string,
   contrast: 'AA' | 'visual',
+  neutral: ColorScale,
 ): Tokens => ({
   ...(contrast === 'AA'
     ? accessibleSolid(scale, foreground)
@@ -148,7 +185,9 @@ const colorRole = (
     hover: v(step(tone, 'a4')),
     active: v(step(tone, 'a5')),
     foreground:
-      contrast === 'AA' ? accessibleSoftForeground(scale) : v(step(tone, 11)),
+      contrast === 'AA'
+        ? accessibleSoftForeground(scale, neutral)
+        : v(step(tone, 11)),
   },
 });
 
@@ -160,7 +199,7 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
   const scales: ColorScales = { ...defaultScales, ...options.scales };
   const contrast = options.contrast ?? 'AA';
   const role = (tone: Exclude<ToneName, 'neutral'>) =>
-    colorRole(tone, scales[tone], onSolid[tone], contrast);
+    colorRole(tone, scales[tone], onSolid[tone], contrast, scales.neutral);
   const onSolid = {
     accent: '{colors.white}',
     danger: '{colors.white}',
@@ -168,6 +207,14 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
     info: '{colors.white}',
     warning: scales.warning.light[11],
     ...options.solidForeground,
+  };
+
+  const backdrops = surfaceBackdrops(scales.neutral);
+  // AA field borders: 3:1 on every surface, including the tinted panel and
+  // overlays.
+  const fieldBorder = {
+    light: meetAll(scales.neutral.light[8], backdrops.light, 3.1, -1),
+    dark: meetAll(scales.neutral.dark[9], backdrops.dark, 3.1, 1),
   };
 
   const tones = Object.fromEntries(
@@ -247,12 +294,8 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
     link:
       contrast === 'AA'
         ? mode(
-            darkenForContrast(
-              scales.accent.light[10],
-              defaultScales.neutral.light[3],
-              4.6,
-            ),
-            scales.accent.dark[10],
+            meetAll(scales.accent.light[10], backdrops.light, 4.6, -1),
+            meetAll(scales.accent.dark[10], backdrops.dark, 4.6, 1),
           )
         : v(step('accent', 11)),
 
@@ -277,11 +320,14 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
         // AA: 3:1 against every surface (dark surfaces sit higher on the scale).
         DEFAULT:
           contrast === 'AA'
-            ? mode(step('neutral', 9), step('neutral', 10))
+            ? mode(fieldBorder.light, fieldBorder.dark)
             : v(step('neutral', 8)),
         hover:
           contrast === 'AA'
-            ? mode(step('neutral', 10), step('neutral', 11))
+            ? mode(
+                shiftLightness(fieldBorder.light, -0.06),
+                shiftLightness(fieldBorder.dark, 0.06),
+              )
             : v(step('neutral', 9)),
         /** Focus ring: 3:1 on every surface (adjusted solid light, step 9 dark). */
         focus: mode('{colors.fill.accent}', step('accent', 9)),
@@ -298,17 +344,23 @@ export const colorRoles = createColorTokens();
  * soft-text, link and focus roles at those steps so the Theme's brand colour
  * reaches every role. Contrast for these Themes is re-validated in BEN-143.
  */
-export const bridgedAccentTokens = (ramp = 'primary') =>
+export const bridgedToneTokens = (tone: string, ramp: string = tone) =>
   scopeToColorMode({
-    accent: rampScaleTokens(ramp),
+    [tone]: rampScaleTokens(ramp),
     fill: {
-      accent: {
-        DEFAULT: v(step('accent', 9)),
-        hover: v(step('accent', 10)),
-        active: v(step('accent', 11)),
-        soft: { foreground: v(step('accent', 11)) },
+      [tone]: {
+        DEFAULT: v(step(tone, 9)),
+        hover: v(step(tone, 10)),
+        active: v(step(tone, 11)),
+        soft: { foreground: v(step(tone, 11)) },
       },
     },
+  }) as { fill: Record<string, Tokens> } & Record<string, Tokens>;
+
+export const bridgedAccentTokens = (ramp = 'primary') => ({
+  ...bridgedToneTokens('accent', ramp),
+  ...scopeToColorMode({
     link: v(step('accent', 11)),
     focus: v(step('accent', 9)),
-  });
+  }),
+});

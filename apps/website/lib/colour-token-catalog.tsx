@@ -1,5 +1,6 @@
 'use client';
 
+import { createColorTokens } from '@bend-ui/preset';
 import { css, cx } from '@bend-ui/styled-system/css';
 import {
   useEffect,
@@ -18,6 +19,49 @@ import {
 type Mode = 'light' | 'dark';
 
 const colorVar = (path: string) => `var(--colors-${path.replace(/\./g, '-')})`;
+
+/*
+ * Swatches read the Bend default values straight from the preset, so the page
+ * shows the default theme even though the site itself uses Stratus. (A theme
+ * nested inside another can't fully reset colour-mode tokens in CSS.) Tokens
+ * outside the canonical roles fall back to the live CSS variable.
+ */
+type TokenNode = { value?: unknown; [key: string]: unknown };
+const roleTree = createColorTokens() as unknown as TokenNode;
+const literals: Record<string, string> = { white: '#ffffff', black: '#000000' };
+
+const lookup = (path: string): TokenNode | undefined => {
+  let node: unknown = roleTree;
+  for (const key of path.split('.')) {
+    if (!node || typeof node !== 'object') return undefined;
+    node = (node as TokenNode)[key];
+  }
+  if (node && typeof node === 'object' && !('value' in node)) {
+    node = (node as TokenNode)['DEFAULT'];
+  }
+  return node as TokenNode | undefined;
+};
+
+const resolveToken = (
+  path: string,
+  mode: Mode,
+  depth = 0,
+): string | undefined => {
+  if (literals[path]) return literals[path];
+  const node = lookup(path);
+  if (!node || depth > 12) return undefined;
+  const raw = node.value;
+  const value =
+    raw && typeof raw === 'object'
+      ? ((raw as Record<string, string>)[`_${mode}`] ??
+        (raw as Record<string, string>)['base'])
+      : (raw as string);
+  const ref = typeof value === 'string' && value.match(/^\{colors\.(.+)\}$/);
+  return ref ? resolveToken(ref[1], mode, depth + 1) : value;
+};
+
+const paint = (path: string, mode: Mode) =>
+  resolveToken(path, mode) ?? colorVar(path);
 const shadowVar = (path: string) =>
   `var(--shadows-${path.replace(/\./g, '-')})`;
 
@@ -236,9 +280,9 @@ const tokenName = css({
 const meta = css({ color: 'muted', fontSize: 'xs', overflowWrap: 'anywhere' });
 
 const lineTokens = new Set([
-  'border',
-  'border.secondary',
-  'border.tertiary',
+  'stroke',
+  'stroke.secondary',
+  'stroke.tertiary',
   'separator',
   'focus',
 ]);
@@ -254,7 +298,7 @@ const borderTokens = new Set([
   'field.border.focus',
 ]);
 
-function RoleSwatch({ token, on, note }: RoleRow) {
+function RoleSwatch({ token, on, note, mode }: RoleRow & { mode: Mode }) {
   const isText = textTokens.has(token);
   const isLine = lineTokens.has(token) || borderTokens.has(token);
   const [ref, value] = useResolved<HTMLDivElement>(
@@ -264,17 +308,17 @@ function RoleSwatch({ token, on, note }: RoleRow) {
 
   let style: CSSProperties;
   if (isText) {
-    style = { background: colorVar('surface'), color: colorVar(token) };
+    style = { background: paint('surface', mode), color: paint(token, mode) };
   } else if (isLine) {
     style = {
-      background: colorVar('surface'),
-      border: `${lineTokens.has(token) && token !== 'focus' ? 1 : 2}px solid ${colorVar(token)}`,
+      background: paint('surface', mode),
+      border: `${lineTokens.has(token) && token !== 'focus' ? 1 : 2}px solid ${paint(token, mode)}`,
       boxShadow: 'none',
     };
   } else {
     style = {
-      background: colorVar(token),
-      color: on ? colorVar(on) : undefined,
+      background: paint(token, mode),
+      color: on ? paint(on, mode) : undefined,
     };
   }
 
@@ -287,7 +331,7 @@ function RoleSwatch({ token, on, note }: RoleRow) {
           <span
             ref={textRef}
             hidden
-            style={{ backgroundColor: colorVar(token) }}
+            style={{ backgroundColor: paint(token, mode) }}
           />
         )}
       </div>
@@ -311,7 +355,7 @@ const groupTitle = css({
 export function ColourRoleCatalog() {
   return (
     <Sheet>
-      {() =>
+      {(mode) =>
         roleGroups.map((group) => (
           <div
             key={group.title}
@@ -319,7 +363,7 @@ export function ColourRoleCatalog() {
           >
             <span className={groupTitle}>{group.title}</span>
             {group.rows.map((item) => (
-              <RoleSwatch key={item.token} {...item} />
+              <RoleSwatch key={item.token} mode={mode} {...item} />
             ))}
           </div>
         ))
@@ -384,7 +428,7 @@ const label = css({ fontFamily: 'mono', fontSize: 'xs', color: 'muted' });
 export function SurfaceStack() {
   return (
     <Sheet>
-      {() => (
+      {(mode) => (
         <>
           <span className={label}>background</span>
           <div className={stackPanel}>
@@ -427,9 +471,9 @@ const chip = css({
   whiteSpace: 'nowrap',
 });
 
-const softChip = (tone: string, state: string) => ({
-  background: colorVar(state ? `${tone}.soft.${state}` : `${tone}.soft`),
-  color: colorVar(`${tone}.soft.foreground`),
+const softChip = (tone: string, state: string, mode: Mode) => ({
+  background: paint(state ? `${tone}.soft.${state}` : `${tone}.soft`, mode),
+  color: paint(`${tone}.soft.foreground`, mode),
 });
 
 const states = ['', 'hover', 'active'];
@@ -442,7 +486,7 @@ const triple = css({
 export function ToneCatalog() {
   return (
     <Sheet>
-      {() => (
+      {(mode) => (
         <>
           <div className={cx(toneRow, meta)}>
             <span />
@@ -462,8 +506,11 @@ export function ToneCatalog() {
                       className={chip}
                       title={state ? `${tone}.${state}` : tone}
                       style={{
-                        background: colorVar(state ? `${tone}.${state}` : tone),
-                        color: colorVar(`${tone}.foreground`),
+                        background: paint(
+                          state ? `${tone}.${state}` : tone,
+                          mode,
+                        ),
+                        color: paint(`${tone}.foreground`, mode),
                       }}
                     >
                       Aa
@@ -476,7 +523,7 @@ export function ToneCatalog() {
                       key={state}
                       className={chip}
                       title={state ? `${tone}.soft.${state}` : `${tone}.soft`}
-                      style={softChip(tone, state)}
+                      style={softChip(tone, state, mode)}
                     >
                       Aa
                     </span>
@@ -486,8 +533,8 @@ export function ToneCatalog() {
                   className={chip}
                   title={name ? `stroke.${name}` : 'stroke'}
                   style={{
-                    border: `1px solid ${colorVar(name ? `stroke.${name}` : 'stroke')}`,
-                    color: colorVar(`${tone}.soft.foreground`),
+                    border: `1px solid ${paint(name ? `stroke.${name}` : 'stroke', mode)}`,
+                    color: paint(`${tone}.soft.foreground`, mode),
                   }}
                 >
                   Aa
@@ -517,7 +564,7 @@ const step = css({ height: '7', borderRadius: 'sm' });
 export function ScaleCatalog() {
   return (
     <Sheet>
-      {() => (
+      {(mode) => (
         <>
           <div className={cx(scaleRow, meta)}>
             <span />
@@ -536,7 +583,7 @@ export function ScaleCatalog() {
                     key={n}
                     className={step}
                     title={`${scale}.${n}`}
-                    style={{ background: colorVar(`${scale}.${n}`) }}
+                    style={{ background: paint(`${scale}.${n}`, mode) }}
                   />
                 ))}
               </div>
@@ -547,7 +594,7 @@ export function ScaleCatalog() {
                     key={n}
                     className={step}
                     title={`${scale}.a${n}`}
-                    style={{ background: colorVar(`${scale}.a${n}`) }}
+                    style={{ background: paint(`${scale}.a${n}`, mode) }}
                   />
                 ))}
               </div>
@@ -574,7 +621,7 @@ const shadowTokens = [
 export function ShadowCatalog() {
   return (
     <Sheet>
-      {() => (
+      {(mode) => (
         <div
           className={css({
             display: 'grid',
