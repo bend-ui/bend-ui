@@ -1,0 +1,84 @@
+---
+title: Colour and surfaces
+description: Review the Bend default colour roles, surfaces, tones, scales and shadows in light and dark
+---
+
+import {
+  ColourRoleCatalog,
+  ScaleCatalog,
+  ShadowCatalog,
+  SurfaceStack,
+  ToneCatalog,
+} from '../../../lib/colour-token-catalog';
+
+Swatches show the Bend default theme as the preset generates it, even though this site uses the Stratus personality. Each sample shows light on the left and dark on the right, whatever mode the site is in. Hover a chip to see its token name.
+
+Names describe the job. `surface` is for large areas that hold content, such as cards, panels and popovers. `fill` is paint on small controls, such as buttons, chips, checkboxes and segments. `stroke` is for edges, and `text` and `foreground` are for text. This follows [Practical UI](https://www.practical-ui.com) and the surface and fill split in [Shopify Polaris](https://www.npmjs.com/package/@shopify/polaris-tokens). The values come from twelve-step scales (Radix Colors by default), with solids and soft text adjusted to meet WCAG AA.
+
+## Surface stack
+
+Surfaces nest the same way in both modes. A tinted `surface.secondary` panel holds `surface` cards, which can hold a `surface.tertiary` well. Light mode separates levels by tint, dark mode by lightness. `overlay` is the highest level.
+
+<SurfaceStack />
+
+## Roles
+
+Use these names in recipes and product code. Each row shows the token, what it is for and its resolved value.
+
+<ColourRoleCatalog />
+
+## Fills
+
+Fills paint controls. The plain `fill` is the quiet neutral used by secondary buttons, chips and segments. Each tone (`fill.accent`, `fill.success`, `fill.warning`, `fill.danger`, `fill.info`) has a solid (`DEFAULT`, `hover`, `active`) with its `foreground`, and a soft tint (`soft`, `soft.hover`, `soft.active`) with `soft.foreground`. The matching edge is `stroke.<tone>`, which reaches 3:1 for invalid and selected borders.
+
+<ToneCatalog />
+
+```tsx
+import { css } from 'styled-system/css';
+
+const badge = css({
+  background: 'fill.success.soft',
+  color: 'fill.success.soft.foreground',
+});
+const button = css({
+  background: 'fill.accent',
+  color: 'fill.accent.foreground',
+  _hover: { background: 'fill.accent.hover' },
+});
+const card = css({
+  background: 'surface',
+  borderColor: 'stroke',
+  borderWidth: '1px',
+});
+```
+
+## Scales
+
+Roles read these scales. Each step has one job: 1 and 2 are app backgrounds, 3 to 5 component backgrounds (rest, hover, pressed), 6 to 8 borders, 9 and 10 solids, 11 and 12 text. The alpha row (`a1` to `a12`) is translucent and is used for borders and tints that sit on any surface.
+
+<ScaleCatalog />
+
+## Shadows
+
+Shadows are translucent black. In dark mode they add a top highlight and a hairline so cards still read against a dark canvas.
+
+<ShadowCatalog />
+
+## Contrast
+
+`createColorTokens({ contrast })` from `@bend-ui/preset` defaults to `'AA'`. Solid fills are darkened until their foreground reaches 4.5:1, and hover and pressed only add contrast. Soft text reaches 4.5:1 on its rest, hover and pressed tints over every surface. Field borders and the focus ring reach 3:1 on every surface. `'visual'` keeps the raw scale values from the reference designs. Tests check these pairs in light and dark. Themes built with `createTheme` or the personalities follow their own palettes and are not checked yet.
+
+## Legacy names
+
+The older `bg` names and the extra `fill`, `text`, `stroke` and `icon` variants (such as `fill.weak` or `stroke.strong`) still work and now read the same scales, so existing recipes have light and dark parity. They will be removed once recipes move to the roles above.
+
+| Legacy                       | Role                               |
+| ---------------------------- | ---------------------------------- |
+| `bg`, `bg.page`              | `background`                       |
+| `bg.raised`                  | `surface`                          |
+| `bg.overlay`                 | `overlay`                          |
+| `bg.sunken`                  | `surface.tertiary`                 |
+| `bg.alternate`, `bg.weak`    | `surface.secondary`                |
+| `bg.inverse`                 | `background.inverse`               |
+| `input.fill`, `input.stroke` | `field.background`, `field.border` |
+| `divider.stroke`             | `separator`                        |

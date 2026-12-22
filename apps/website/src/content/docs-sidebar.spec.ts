@@ -62,6 +62,7 @@ describe('docs sidebar', () => {
     expect(readMeta('foundation').pages).toEqual([
       'design-tokens',
       'colors',
+      'colour-and-surfaces',
       'typography',
       'spacing',
       'themes',

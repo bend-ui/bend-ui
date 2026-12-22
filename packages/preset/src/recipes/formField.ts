@@ -11,7 +11,7 @@ export const formFieldRecipe = defineSlotRecipe({
     },
     description: { color: 'text', fontSize: 'sm' },
     helper: { color: 'text', fontSize: 'sm' },
-    error: { color: 'text.danger', fontSize: 'sm', _dark: { color: 'text' } },
+    error: { color: 'text.danger', fontSize: 'sm' },
     label: {
       fontSize: 'sm',
       fontWeight: 'medium',

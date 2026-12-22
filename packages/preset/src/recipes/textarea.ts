@@ -15,7 +15,6 @@ export const textareaRecipe = defineSlotRecipe({
       },
       '&:has([data-invalid], [aria-invalid="true"])': {
         borderColor: 'stroke.danger.strong',
-        _dark: { borderColor: 'stroke.danger' },
       },
       '&:has(:disabled, [data-disabled])': { opacity: 'state.disabled' },
     },
@@ -61,7 +60,6 @@ export const textareaRecipe = defineSlotRecipe({
           borderColor: 'transparent',
           '&:has([data-invalid], [aria-invalid="true"])': {
             borderColor: 'stroke.danger.strong',
-            _dark: { borderColor: 'stroke.danger' },
           },
         },
       },

@@ -26,15 +26,24 @@ describe('semantic token customization contract', () => {
   it('rebinds danger role trees within each selected Theme scope', () => {
     const palette = createTheme({ errorColor: 'purple' }).semanticTokens
       ?.colors as unknown as Record<string, Record<string, unknown>>;
-    for (const role of ['fill', 'text', 'stroke', 'icon'] as const) {
+    for (const role of ['text', 'stroke', 'icon'] as const) {
       expect(palette[role].danger).toEqual(colors[role].danger);
+    }
+    for (const role of ['fill', 'text', 'stroke', 'icon'] as const) {
       expect(palette.danger[role]).toEqual(colors.danger[role]);
     }
+    // The solid follows the Theme's ramp; legacy keys still read it.
     expect(palette.fill.danger).toMatchObject({
-      DEFAULT: { value: '{colors.danger.500}' },
+      DEFAULT: { value: { base: '{colors.danger.9}' } },
+      strong: { value: { base: '{colors.fill.danger.hover}' } },
     });
     expect(palette.stroke.danger).toMatchObject({
-      DEFAULT: { value: '{colors.danger.500}' },
+      DEFAULT: {
+        value: { base: '{colors.fill.danger}', _dark: '{colors.danger.9}' },
+      },
+    });
+    expect(palette.danger['9']).toMatchObject({
+      value: { base: '{colors.danger.500}' },
     });
   });
 
@@ -55,9 +64,12 @@ describe('semantic token customization contract', () => {
         const check = (tree: TokenTree, path: string[]) => {
           for (const [key, token] of Object.entries(tree)) {
             const next = key === 'DEFAULT' ? path : [...path, key];
-            if ('value' in token)
-              expect(token.value).toBe(`{${next.join('.')}}`);
-            else check(token as TokenTree, next);
+            if ('value' in token) {
+              // Reference tokens are re-declared per colour mode.
+              const value = token.value as string | { base: string };
+              const ref = typeof value === 'string' ? value : value.base;
+              expect(ref).toBe(`{${next.join('.')}}`);
+            } else check(token as TokenTree, next);
           }
         };
         check(tokens[tone][role], [

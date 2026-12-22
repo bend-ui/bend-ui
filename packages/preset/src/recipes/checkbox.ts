@@ -34,7 +34,6 @@ export const checkboxRecipe = defineSlotRecipe({
       // checked and indeterminate so a checked invalid control shows the danger border.
       '&:is([data-invalid], [aria-invalid="true"])': {
         borderColor: 'stroke.danger.strong',
-        _dark: { borderColor: 'stroke.danger' },
       },
     },
     indicator: { _indeterminate: { color: 'text.primary.inverse.strong' } },

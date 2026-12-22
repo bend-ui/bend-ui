@@ -29,7 +29,6 @@ export const switchRecipe = defineSlotRecipe({
       // Keep invalid after checked: Panda applies conditions in the order written.
       _invalid: {
         borderColor: 'stroke.danger.strong',
-        _dark: { borderColor: 'stroke.danger' },
       },
     },
     thumb: {
