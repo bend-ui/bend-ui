@@ -135,7 +135,7 @@ export const createTheme = (options: ThemeOptions = {}): ThemeVariant => {
         // Retain the legacy ramp while danger owns the status palette.
         error: {
           ...createColorScale('danger', defaultErrorColor),
-          DEFAULT: { value: '{colors.fill.danger}' },
+          DEFAULT: { value: '{colors.danger}' },
         },
         info: statusPalette('info', infoColor, defaultInfoColor),
         neutral: {

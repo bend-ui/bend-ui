@@ -20,7 +20,7 @@ describe('semantic token customization contract', () => {
       expect(palette.danger[shade].value).toBe(`{colors.purple.${shade}}`);
       expect(palette.error[shade].value).toBe(`{colors.danger.${shade}}`);
     }
-    expect(palette.error.DEFAULT.value).toBe('{colors.fill.danger}');
+    expect(palette.error.DEFAULT.value).toBe('{colors.danger}');
   });
 
   it('rebinds danger role trees within each selected Theme scope', () => {
