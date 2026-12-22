@@ -31,17 +31,20 @@ export interface DefineToneOptions {
  * recipe-level `_dark` patches. Rest, hover and pressed move one way from the
  * fill: solid → hover → active for solids, 3 → 4 → 5 for weak fills.
  *
- * New recipes should use the HeroUI-style roles (`accent`, `accent.soft`,
- * `surface`, `foreground`, …); these remain until recipes migrate.
+ * New recipes should use the canonical roles (`fill.accent`,
+ * `fill.accent.soft`, `surface`, `foreground`, …); these remain until recipes
+ * migrate.
  */
 const generateDefaultTokens = (tone: string, onSolid: string) => {
+  // The legacy brand tone is `primary`; its canonical roles live on `accent`.
+  const role = `fill.${tone === 'primary' ? 'accent' : tone}`;
   const step = (n: number) => ({ value: `{colors.${tone}.${n}}` });
   // Coloured tones read their solid roles (contrast-adjusted, see
   // color-roles.ts); neutral has no solid role and reads its steps.
-  const solid = (role?: 'hover' | 'active') =>
+  const solid = (state?: 'hover' | 'active') =>
     tone === 'neutral'
-      ? step(role === 'active' ? 11 : role === 'hover' ? 10 : 9)
-      : { value: `{colors.${tone}${role ? `.${role}` : ''}}` };
+      ? step(state === 'active' ? 11 : state === 'hover' ? 10 : 9)
+      : { value: `{colors.${role}${state ? `.${state}` : ''}}` };
   // Control boundaries: the solid in light mode, a lighter step in dark mode,
   // where the darkened solid would sink into dark surfaces.
   const boundary = (darkStep: number) => ({
@@ -76,7 +79,7 @@ const generateDefaultTokens = (tone: string, onSolid: string) => {
       DEFAULT:
         tone === 'neutral'
           ? step(12)
-          : { value: `{colors.${tone}.soft.foreground}` },
+          : { value: `{colors.${role}.soft.foreground}` },
       strong: step(12),
       weak: step(11),
       weaker: step(11),

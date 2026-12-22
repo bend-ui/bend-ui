@@ -143,7 +143,6 @@ const colorRole = (
         active: v(step(tone, 11)),
       }),
   foreground: v(foreground),
-  border: v(step(tone, 7)),
   soft: {
     DEFAULT: v(step(tone, 'a3')),
     hover: v(step(tone, 'a4')),
@@ -179,19 +178,15 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
   ) as Record<ToneName, Tokens>;
 
   return {
-    neutral: tones.neutral,
-    accent: { ...tones.accent, ...role('accent') },
-    danger: { ...tones.danger, ...role('danger') },
-    warning: {
-      ...tones.warning,
-      ...role('warning'),
-      onSolid: v(onSolid.warning),
-    },
-    success: { ...tones.success, ...role('success') },
-    info: { ...tones.info, ...role('info') },
+    // Twelve-step scales (1–12, a1–a12) per tone.
+    ...tones,
 
-    /** Quiet neutral control paint (secondary buttons, chips, segments). */
-    default: {
+    /**
+     * Paint on controls: buttons, chips, segments, checkboxes. The bare
+     * `fill` is the quiet neutral; each tone adds a solid and a soft tint.
+     * Large areas that hold content use `surface` instead.
+     */
+    fill: {
       DEFAULT: v(step('neutral', 'a3')),
       hover: v(step('neutral', 'a4')),
       active: v(step('neutral', 'a5')),
@@ -202,6 +197,11 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
         active: v(step('neutral', 'a4')),
         foreground: v(step('neutral', 11)),
       },
+      accent: role('accent'),
+      danger: role('danger'),
+      warning: role('warning'),
+      success: role('success'),
+      info: role('info'),
     },
 
     /** The app canvas. */
@@ -256,7 +256,8 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
           )
         : v(step('accent', 11)),
 
-    border: {
+    /** Edges of containers and controls (translucent, so they sit on any surface). */
+    stroke: {
       DEFAULT: v(step('neutral', 'a5')),
       /** Interactive boundaries. */
       secondary: v(step('neutral', 'a7')),
@@ -265,7 +266,7 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
     },
     separator: v(step('neutral', 'a4')),
     /** Focus ring: 3:1 on every surface (adjusted solid light, step 9 dark). */
-    focus: mode('{colors.accent}', step('accent', 9)),
+    focus: mode('{colors.fill.accent}', step('accent', 9)),
     backdrop: mode('oklch(0 0 0 / 0.4)', 'oklch(0 0 0 / 0.6)'),
 
     field: {
@@ -283,7 +284,7 @@ export const createColorTokens = (options: ColorRoleOptions = {}) => {
             ? mode(step('neutral', 10), step('neutral', 11))
             : v(step('neutral', 9)),
         /** Focus ring: 3:1 on every surface (adjusted solid light, step 9 dark). */
-    focus: mode('{colors.accent}', step('accent', 9)),
+        focus: mode('{colors.fill.accent}', step('accent', 9)),
       },
     },
   };
@@ -299,12 +300,14 @@ export const colorRoles = createColorTokens();
  */
 export const bridgedAccentTokens = (ramp = 'primary') =>
   scopeToColorMode({
-    accent: {
-      ...rampScaleTokens(ramp),
-      DEFAULT: v(step('accent', 9)),
-      hover: v(step('accent', 10)),
-      active: v(step('accent', 11)),
-      soft: { foreground: v(step('accent', 11)) },
+    accent: rampScaleTokens(ramp),
+    fill: {
+      accent: {
+        DEFAULT: v(step('accent', 9)),
+        hover: v(step('accent', 10)),
+        active: v(step('accent', 11)),
+        soft: { foreground: v(step('accent', 11)) },
+      },
     },
     link: v(step('accent', 11)),
     focus: v(step('accent', 9)),

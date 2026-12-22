@@ -75,11 +75,14 @@ export const roleGroups: Array<{ title: string; rows: RoleRow[] }> = [
     ],
   },
   {
-    title: 'Lines and focus',
+    title: 'Strokes and focus',
     rows: [
-      { token: 'border', note: 'Default container border' },
-      { token: 'border.secondary', note: 'Interactive boundaries' },
-      { token: 'border.tertiary', note: 'Faint edges' },
+      { token: 'stroke', note: 'Default edge for containers and controls' },
+      {
+        token: 'stroke.secondary',
+        note: 'Stronger edge for interactive boundaries',
+      },
+      { token: 'stroke.tertiary', note: 'Faint edges' },
       { token: 'separator', note: 'Dividers' },
       { token: 'focus', note: 'Focus ring, 3:1 on every surface' },
     ],
@@ -96,13 +99,14 @@ export const roleGroups: Array<{ title: string; rows: RoleRow[] }> = [
   },
 ];
 
+/** `fill` alone is the quiet neutral; tones live under `fill.<tone>`. */
 export const tones = [
-  'default',
-  'accent',
-  'success',
-  'warning',
-  'danger',
-  'info',
+  'fill',
+  'fill.accent',
+  'fill.success',
+  'fill.warning',
+  'fill.danger',
+  'fill.info',
 ] as const;
 export const scales = [
   'neutral',
@@ -408,7 +412,7 @@ export function SurfaceStack() {
 
 const toneRow = css({
   display: 'grid',
-  gridTemplateColumns: '5rem repeat(3, 1fr)',
+  gridTemplateColumns: '6.5rem repeat(3, 1fr)',
   gap: '2',
   alignItems: 'center',
 });
@@ -428,6 +432,13 @@ const softChip = (tone: string, state: string) => ({
   color: colorVar(`${tone}.soft.foreground`),
 });
 
+const states = ['', 'hover', 'active'];
+const triple = css({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, 1fr)',
+  gap: '1',
+});
+
 export function ToneCatalog() {
   return (
     <Sheet>
@@ -437,66 +448,53 @@ export function ToneCatalog() {
             <span />
             <span>DEFAULT / hover / active</span>
             <span>soft / hover / active</span>
-            <span>border</span>
+            <span>stroke</span>
           </div>
-          {tones.map((tone) => (
-            <div key={tone} className={toneRow}>
-              <span className={tokenName}>{tone}</span>
-              <div
-                className={css({
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  gap: '1',
-                })}
-              >
-                {['', 'hover', 'active'].map((state) => (
-                  <span
-                    key={state}
-                    className={chip}
-                    title={state ? `${tone}.${state}` : tone}
-                    style={{
-                      background: colorVar(state ? `${tone}.${state}` : tone),
-                      color: colorVar(`${tone}.foreground`),
-                    }}
-                  >
-                    Aa
-                  </span>
-                ))}
-              </div>
-              <div
-                className={css({
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  gap: '1',
-                })}
-              >
-                {['', 'hover', 'active'].map((state) => (
-                  <span
-                    key={state}
-                    className={chip}
-                    title={state ? `${tone}.soft.${state}` : `${tone}.soft`}
-                    style={softChip(tone, state)}
-                  >
-                    Aa
-                  </span>
-                ))}
-              </div>
-              {tone === 'default' ? (
-                <span className={meta}>n/a</span>
-              ) : (
+          {tones.map((tone) => {
+            const name = tone.replace(/^fill\.?/, '');
+            return (
+              <div key={tone} className={toneRow}>
+                <span className={tokenName}>{tone}</span>
+                <div className={triple}>
+                  {states.map((state) => (
+                    <span
+                      key={state}
+                      className={chip}
+                      title={state ? `${tone}.${state}` : tone}
+                      style={{
+                        background: colorVar(state ? `${tone}.${state}` : tone),
+                        color: colorVar(`${tone}.foreground`),
+                      }}
+                    >
+                      Aa
+                    </span>
+                  ))}
+                </div>
+                <div className={triple}>
+                  {states.map((state) => (
+                    <span
+                      key={state}
+                      className={chip}
+                      title={state ? `${tone}.soft.${state}` : `${tone}.soft`}
+                      style={softChip(tone, state)}
+                    >
+                      Aa
+                    </span>
+                  ))}
+                </div>
                 <span
                   className={chip}
-                  title={`${tone}.border`}
+                  title={name ? `stroke.${name}` : 'stroke'}
                   style={{
-                    border: `1px solid ${colorVar(`${tone}.border`)}`,
+                    border: `1px solid ${colorVar(name ? `stroke.${name}` : 'stroke')}`,
                     color: colorVar(`${tone}.soft.foreground`),
                   }}
                 >
                   Aa
                 </span>
-              )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </>
       )}
     </Sheet>

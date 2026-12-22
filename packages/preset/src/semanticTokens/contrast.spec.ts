@@ -63,7 +63,9 @@ const surfaces = [
   'surface.tertiary',
   'overlay',
 ];
-const solidTones = ['accent', 'danger', 'warning', 'success', 'info'];
+const solidTones = ['accent', 'danger', 'warning', 'success', 'info'].map(
+  (tone) => `fill.${tone}`,
+);
 
 const cases: Array<{ fg: string; bg: string; min: number; on?: string }> = [
   ...surfaces.flatMap((bg) =>
@@ -76,16 +78,21 @@ const cases: Array<{ fg: string; bg: string; min: number; on?: string }> = [
   ...surfaces.map((bg) => ({ fg: 'link', bg, min: 4.5 })),
   ...surfaces.map((bg) => ({ fg: 'focus', bg, min: 3 })),
   ...['background', 'surface'].flatMap((bg) =>
-    ['text.danger', 'text.primary', 'text.success', 'text.info'].map(
-      (fg) => ({ fg, bg, min: 4.5 }),
-    ),
+    ['text.danger', 'text.primary', 'text.success', 'text.info'].map((fg) => ({
+      fg,
+      bg,
+      min: 4.5,
+    })),
   ),
   // Legacy roles recipes use as control boundaries: input, checkbox and switch
   // borders (stroke.focus), checked and focused borders (stroke.primary).
   ...['background', 'surface'].flatMap((bg) =>
-    ['field.border', 'stroke.focus', 'stroke.primary', 'stroke.danger.strong'].map(
-      (fg) => ({ fg, bg, min: 3 }),
-    ),
+    [
+      'field.border',
+      'stroke.focus',
+      'stroke.primary',
+      'stroke.danger.strong',
+    ].map((fg) => ({ fg, bg, min: 3 })),
   ),
   { fg: 'text.weak', bg: 'bg.alternate', min: 4.5 },
   { fg: 'text.primary.inverse.strong', bg: 'fill.primary', min: 4.5 },
@@ -105,10 +112,10 @@ const cases: Array<{ fg: string; bg: string; min: number; on?: string }> = [
       min: 4.5,
     })),
   ),
-  { fg: 'default.foreground', bg: 'default', on: 'surface', min: 4.5 },
+  { fg: 'fill.foreground', bg: 'fill', on: 'surface', min: 4.5 },
   {
-    fg: 'default.soft.foreground',
-    bg: 'default.soft',
+    fg: 'fill.soft.foreground',
+    bg: 'fill.soft',
     on: 'surface',
     min: 4.5,
   },
@@ -144,7 +151,7 @@ describe('interaction order', () => {
         const [rest, hover, active] = ['', '.hover', '.active'].map((s) =>
           contrastRatio(fg, paint(`${tone}${s}`, mode)),
         );
-        const order = tone === 'warning' ? -1 : 1;
+        const order = tone === 'fill.warning' ? -1 : 1;
         expect(Math.sign(hover - rest)).toBe(order);
         expect(Math.sign(active - hover)).toBe(order);
       }

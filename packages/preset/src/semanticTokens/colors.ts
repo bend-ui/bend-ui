@@ -29,7 +29,7 @@ const aliasTone = (name: string, tone: typeof primary) => ({
 });
 
 const roleTokens = defineSemanticTokens.colors({
-  // HeroUI-style roles and the twelve-step scales they read (color-roles.ts).
+  // Canonical roles and the twelve-step scales they read (color-roles.ts).
   ...colorRoles,
   // Legacy surface names, kept until recipes move to the roles above.
   bg: {
@@ -42,19 +42,21 @@ const roleTokens = defineSemanticTokens.colors({
     weak: { value: '{colors.surface.secondary}' },
     inverse: { value: '{colors.background.inverse}' },
   },
+  // Legacy fill/stroke keys share the canonical trees; canonical keys win.
   fill: {
     ...neutral.fill,
     primary: primary.fill,
-    danger: danger.fill,
-    warning: warning.fill,
-    success: success.fill,
-    info: info.fill,
     white: {
       value: '{colors.white}',
     },
     yellow: {
       value: '{colors.yellow.500}',
     },
+    ...colorRoles.fill,
+    danger: { ...danger.fill, ...colorRoles.fill.danger },
+    warning: { ...warning.fill, ...colorRoles.fill.warning },
+    success: { ...success.fill, ...colorRoles.fill.success },
+    info: { ...info.fill, ...colorRoles.fill.info },
   },
   text: {
     ...neutral.text,
@@ -71,6 +73,7 @@ const roleTokens = defineSemanticTokens.colors({
     warning: warning.stroke,
     success: success.stroke,
     info: info.stroke,
+    ...colorRoles.stroke,
   },
   icon: {
     ...neutral.icon,
@@ -85,15 +88,15 @@ const roleTokens = defineSemanticTokens.colors({
   primary: {
     ...aliasTone('primary', primary),
     ...aliasScaleTokens('accent'),
-    DEFAULT: { value: '{colors.accent}' },
-    hover: { value: '{colors.accent.hover}' },
-    active: { value: '{colors.accent.active}' },
-    foreground: { value: '{colors.accent.foreground}' },
+    DEFAULT: { value: '{colors.fill.accent}' },
+    hover: { value: '{colors.fill.accent.hover}' },
+    active: { value: '{colors.fill.accent.active}' },
+    foreground: { value: '{colors.fill.accent.foreground}' },
     soft: {
-      DEFAULT: { value: '{colors.accent.soft}' },
-      hover: { value: '{colors.accent.soft.hover}' },
-      active: { value: '{colors.accent.soft.active}' },
-      foreground: { value: '{colors.accent.soft.foreground}' },
+      DEFAULT: { value: '{colors.fill.accent.soft}' },
+      hover: { value: '{colors.fill.accent.soft.hover}' },
+      active: { value: '{colors.fill.accent.soft.active}' },
+      foreground: { value: '{colors.fill.accent.soft.foreground}' },
     },
   },
   danger: { ...aliasTone('danger', danger), ...colorRoles.danger },

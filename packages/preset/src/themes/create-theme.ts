@@ -97,14 +97,14 @@ export const createTheme = (options: ThemeOptions = {}): ThemeVariant => {
         },
         // Bridge this Theme's 50–950 ramps onto the twelve-step roles (BEN-143).
         ...bridgedAccentTokens(),
-        fill: { danger: colors.fill.danger },
+        fill: { ...bridgedAccentTokens().fill, danger: colors.fill.danger },
         text: { danger: colors.text.danger },
         stroke: { danger: colors.stroke.danger },
         icon: { danger: colors.icon.danger },
         // Retain the legacy ramp while danger owns the status palette.
         error: {
           ...createColorScale('danger', defaultErrorColor),
-          DEFAULT: { value: '{colors.danger}' },
+          DEFAULT: { value: '{colors.fill.danger}' },
         },
         info: createColorScale(infoColor, defaultInfoColor),
         neutral: {

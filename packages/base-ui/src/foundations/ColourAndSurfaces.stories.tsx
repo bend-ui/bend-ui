@@ -38,7 +38,13 @@ const panel = css({
   flexDirection: 'column',
 });
 
-const panelHeader = css({ px: '5', pt: '4', pb: '4', display: 'grid', gap: '2' });
+const panelHeader = css({
+  px: '5',
+  pt: '4',
+  pb: '4',
+  display: 'grid',
+  gap: '2',
+});
 
 const card = css({
   layerStyle: 'surface',
@@ -69,11 +75,11 @@ const buttonBase = css({
 const solidButton = cx(
   buttonBase,
   css({
-    bg: 'accent',
-    color: 'accent.foreground',
+    bg: 'fill.accent',
+    color: 'fill.accent.foreground',
     boxShadow: 'highlight',
-    _hover: { bg: 'accent.hover' },
-    _active: { bg: 'accent.active' },
+    _hover: { bg: 'fill.accent.hover' },
+    _active: { bg: 'fill.accent.active' },
   }),
 );
 
@@ -88,19 +94,19 @@ const tactileButton = cx(
 const defaultButton = cx(
   buttonBase,
   css({
-    bg: 'default',
-    color: 'default.foreground',
-    _hover: { bg: 'default.hover' },
-    _active: { bg: 'default.active' },
+    bg: 'fill',
+    color: 'fill.foreground',
+    _hover: { bg: 'fill.hover' },
+    _active: { bg: 'fill.active' },
   }),
 );
 
 const softButton = cx(
   buttonBase,
   css({
-    bg: 'accent.soft',
-    color: 'accent.soft.foreground',
-    _hover: { bg: 'accent.soft.hover' },
+    bg: 'fill.accent.soft',
+    color: 'fill.accent.soft.foreground',
+    _hover: { bg: 'fill.accent.soft.hover' },
   }),
 );
 
@@ -136,17 +142,23 @@ const badge = css({
 });
 
 const badgeTone = {
-  accent: css({ bg: 'accent.soft', color: 'accent.soft.foreground' }),
-  danger: css({ bg: 'danger.soft', color: 'danger.soft.foreground' }),
-  warning: css({ bg: 'warning.soft', color: 'warning.soft.foreground' }),
-  success: css({ bg: 'success.soft', color: 'success.soft.foreground' }),
+  accent: css({ bg: 'fill.accent.soft', color: 'fill.accent.soft.foreground' }),
+  danger: css({ bg: 'fill.danger.soft', color: 'fill.danger.soft.foreground' }),
+  warning: css({
+    bg: 'fill.warning.soft',
+    color: 'fill.warning.soft.foreground',
+  }),
+  success: css({
+    bg: 'fill.success.soft',
+    color: 'fill.success.soft.foreground',
+  }),
 };
 
 const solidTone = {
-  accent: css({ bg: 'accent', color: 'accent.foreground' }),
-  danger: css({ bg: 'danger', color: 'danger.foreground' }),
-  warning: css({ bg: 'warning', color: 'warning.foreground' }),
-  success: css({ bg: 'success', color: 'success.foreground' }),
+  accent: css({ bg: 'fill.accent', color: 'fill.accent.foreground' }),
+  danger: css({ bg: 'fill.danger', color: 'fill.danger.foreground' }),
+  warning: css({ bg: 'fill.warning', color: 'fill.warning.foreground' }),
+  success: css({ bg: 'fill.success', color: 'fill.success.foreground' }),
 };
 
 const swatchRow = css({
@@ -186,19 +198,32 @@ const swatchColors = {
   ],
 };
 
-const Pane = ({ mode, children }: { mode: 'light' | 'dark'; children: ReactNode }) => (
+const Pane = ({
+  mode,
+  children,
+}: {
+  mode: 'light' | 'dark';
+  children: ReactNode;
+}) => (
   <div data-color-mode={mode} className={cx(mode, pane)}>
     {children}
   </div>
 );
 
-const Sheet = ({ children }: { children: (mode: 'light' | 'dark') => ReactNode }) => (
+const Sheet = ({
+  children,
+}: {
+  children: (mode: 'light' | 'dark') => ReactNode;
+}) => (
   // The Theme sits on an ancestor of the colour-mode regions: Panda matches
   // `[theme] :where(mode)`, so a mode set on the Theme element itself would
   // lose to the page's mode.
   <div
     data-panda-theme="default"
-    className={css({ display: 'grid', gridTemplateColumns: { base: '1fr', lg: '1fr 1fr' } })}
+    className={css({
+      display: 'grid',
+      gridTemplateColumns: { base: '1fr', lg: '1fr 1fr' },
+    })}
   >
     <Pane mode="light">{children('light')}</Pane>
     <Pane mode="dark">{children('dark')}</Pane>
@@ -214,7 +239,8 @@ export const InsetCardOnPanel: Story = {
           <div className={panelHeader}>
             <span className={title}>Project API keys</span>
             <span className={muted}>
-              Your API is secured behind a gateway that requires a key for every request.
+              Your API is secured behind a gateway that requires a key for every
+              request.
             </span>
             <button type="button" className={tactileButton}>
               Client docs
@@ -223,18 +249,35 @@ export const InsetCardOnPanel: Story = {
           <div className={card}>
             <div className={cardSection}>
               <span className={title}>Public key</span>
-              <span className={muted}>Safe to use in a browser with row level security on.</span>
-              <input className={field} aria-label="Public key" defaultValue="eyJpc3MiOiJzdXBhYmFzZSJ9" readOnly />
+              <span className={muted}>
+                Safe to use in a browser with row level security on.
+              </span>
+              <input
+                className={field}
+                aria-label="Public key"
+                defaultValue="eyJpc3MiOiJzdXBhYmFzZSJ9"
+                readOnly
+              />
             </div>
             <div className={cardSection}>
               <span className={title}>Secret key</span>
-              <span className={muted}>Bypasses row level security. Never share it publicly.</span>
-              <input className={field} aria-label="Secret key" placeholder="Reveal to copy" />
+              <span className={muted}>
+                Bypasses row level security. Never share it publicly.
+              </span>
+              <input
+                className={field}
+                aria-label="Secret key"
+                placeholder="Reveal to copy"
+              />
             </div>
           </div>
           <div className={panelHeader}>
-            <span className={cx(badge, badgeTone.warning)}>Upcoming change</span>
-            <span className={muted}>Keys will change to publishable and secret keys.</span>
+            <span className={cx(badge, badgeTone.warning)}>
+              Upcoming change
+            </span>
+            <span className={muted}>
+              Keys will change to publishable and secret keys.
+            </span>
           </div>
         </section>
       )}
@@ -276,7 +319,11 @@ export const ControlsAndBadges: Story = {
               </span>
             ))}
           </div>
-          <input className={field} aria-label="Email" placeholder="john@doe.com" />
+          <input
+            className={field}
+            aria-label="Email"
+            placeholder="john@doe.com"
+          />
         </div>
       )}
     </Sheet>

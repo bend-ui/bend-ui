@@ -429,6 +429,7 @@ const createPersonalityTheme = (
           },
         },
         fill: {
+          ...bridgedAccentTokens().fill,
           primary: {
             ...primaryFill,
             fill: {

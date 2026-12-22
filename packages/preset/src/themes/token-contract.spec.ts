@@ -20,7 +20,7 @@ describe('semantic token customization contract', () => {
       expect(palette.danger[shade].value).toBe(`{colors.purple.${shade}}`);
       expect(palette.error[shade].value).toBe(`{colors.danger.${shade}}`);
     }
-    expect(palette.error.DEFAULT.value).toBe('{colors.danger}');
+    expect(palette.error.DEFAULT.value).toBe('{colors.fill.danger}');
   });
 
   it('rebinds danger role trees within each selected Theme scope', () => {
@@ -32,10 +32,12 @@ describe('semantic token customization contract', () => {
     }
     // Roles read the twelve-step scale; the Theme bridges steps to its ramp.
     expect(palette.fill.danger).toMatchObject({
-      DEFAULT: { value: { base: '{colors.danger}' } },
+      strong: { value: { base: '{colors.fill.danger.hover}' } },
     });
     expect(palette.stroke.danger).toMatchObject({
-      DEFAULT: { value: { base: '{colors.danger}', _dark: '{colors.danger.9}' } },
+      DEFAULT: {
+        value: { base: '{colors.fill.danger}', _dark: '{colors.danger.9}' },
+      },
     });
     expect(palette.danger['9']).toEqual({ value: '{colors.danger.500}' });
   });

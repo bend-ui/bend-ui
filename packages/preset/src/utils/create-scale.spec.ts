@@ -53,7 +53,10 @@ describe('contrast modes', () => {
   it('keeps raw step 9 solids in visual mode', () => {
     const tokens = createColorTokens({
       contrast: 'visual',
-    }) as unknown as Record<string, Record<string, { value: unknown }>>;
-    expect(tokens['accent']['DEFAULT'].value).toBe('{colors.accent.9}');
+    }) as unknown as Record<
+      string,
+      Record<string, Record<string, { value: unknown }>>
+    >;
+    expect(tokens['fill']['accent']['DEFAULT'].value).toBe('{colors.accent.9}');
   });
 });
